@@ -1360,6 +1360,68 @@
       "nom": {
         "fr": "Birch et Swinnerton-Dyer",
         "en": "Birch and Swinnerton-Dyer"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Conjecture de Birch et Swinnerton-Dyer",
+          "en": "Birch and Swinnerton-Dyer conjecture"
+        },
+        "fr": {
+          "savoir": [
+            "Une courbe elliptique est donnée par une équation du type y² = x³ + ax + b. Ses solutions en nombres rationnels peuvent être en nombre fini ou infini.",
+            "Bryan Birch et Peter Swinnerton-Dyer ont conjecturé, à partir de calculs sur ordinateur, que ce nombre se lit sur une fonction associée à la courbe, la fonction L.",
+            "La conjecture est établie dans des cas particuliers, quand le « rang » de la courbe vaut 0 ou 1, grâce aux travaux de Gross, Zagier et Kolyvagin."
+          ],
+          "ignore": [
+            "Si la conjecture est vraie en général, en particulier pour les courbes de rang 2 ou plus.",
+            "Comment calculer en toute généralité le rang d'une courbe elliptique."
+          ],
+          "dur": [
+            "Elle relie deux objets de nature très différente : des solutions d'équations et une fonction analytique.",
+            "Les méthodes qui marchent pour les petits rangs ne s'étendent pas aux rangs plus élevés."
+          ],
+          "enjeu": "C'est l'un des sept problèmes du prix du millénaire de l'Institut Clay. Les courbes elliptiques servent aussi en cryptographie.",
+          "commencer": [
+            "La théorie des nombres et la géométrie arithmétique.",
+            "Un premier pas : comprendre comment deux points rationnels d'une courbe elliptique en donnent un troisième.",
+            "Les références ci-dessous : le théorème de Gross et Zagier, un résultat de Bhargava et Shankar sur le rang moyen, et la page de l'Institut Clay."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/BF01388809",
+            "t": "Heegner points and derivatives of L-series"
+          },
+          {
+            "doi": "10.4007/annals.2015.181.1.3"
+          },
+          {
+            "url": "https://www.claymath.org/millennium-problems/",
+            "t": "Les problèmes du prix du millénaire",
+            "a": "Clay Mathematics Institute"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "An elliptic curve is given by an equation of the form y² = x³ + ax + b. Its solutions in rational numbers may be finite or infinite in number.",
+            "Bryan Birch and Peter Swinnerton-Dyer conjectured, from computer calculations, that this number can be read off a function attached to the curve, the L-function.",
+            "The conjecture is established in special cases, when the “rank” of the curve is 0 or 1, thanks to the work of Gross, Zagier and Kolyvagin."
+          ],
+          "ignore": [
+            "Whether the conjecture is true in general, in particular for curves of rank 2 or more.",
+            "How to compute the rank of an elliptic curve in full generality."
+          ],
+          "dur": [
+            "It links two objects of a very different nature: solutions of equations and an analytic function.",
+            "The methods that work for small ranks do not extend to higher ranks."
+          ],
+          "enjeu": "It is one of the seven Millennium Prize Problems of the Clay Institute. Elliptic curves are also used in cryptography.",
+          "commencer": [
+            "Number theory and arithmetic geometry.",
+            "A first step: understand how two rational points of an elliptic curve give a third one.",
+            "The references below: the Gross–Zagier theorem, a result by Bhargava and Shankar on the average rank, and the Clay Institute page."
+          ]
+        }
       }
     },
     {
@@ -1756,6 +1818,64 @@
       "nom": {
         "fr": "Empilement de sphères",
         "en": "Sphere packing"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Empilement de sphères",
+          "en": "Sphere packing"
+        },
+        "fr": {
+          "savoir": [
+            "Le problème : comment ranger des boules identiques pour en mettre le plus possible dans un espace donné. En dimension 3, c'est l'empilement des oranges chez le marchand.",
+            "En dimension 3, la réponse, conjecturée par Kepler, a été établie par Thomas Hales avec l'aide de l'ordinateur.",
+            "Maryna Viazovska a résolu la dimension 8, puis avec des collègues la dimension 24, grâce à des fonctions très particulières , ce qui lui a valu la médaille Fields."
+          ],
+          "ignore": [
+            "Le meilleur empilement dans toutes les autres dimensions, dès la dimension 4.",
+            "Si, en grande dimension, les meilleurs empilements sont réguliers comme un cristal ou désordonnés."
+          ],
+          "dur": [
+            "Le nombre de façons d'arranger les boules explose avec la dimension, et l'intuition géométrique ne suit plus.",
+            "La méthode de Viazovska marche parce que les dimensions 8 et 24 ont des structures exceptionnelles qu'on ne retrouve pas ailleurs."
+          ],
+          "enjeu": "Les empilements de sphères en grande dimension servent à concevoir des codes correcteurs d'erreurs pour les communications.",
+          "commencer": [
+            "La géométrie, la théorie des nombres et l'analyse.",
+            "Un premier pas : comparer à la main des rangements de pièces de monnaie sur une table (dimension 2).",
+            "Les deux articles ci-dessous : la preuve en dimension 8, et celle en dimension 24."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.4007/annals.2017.185.3.7",
+            "t": "The sphere packing problem in dimension 8"
+          },
+          {
+            "doi": "10.4007/annals.2017.185.3.8",
+            "t": "The sphere packing problem in dimension 24"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The problem: how to arrange identical balls so as to fit as many as possible in a given space. In dimension 3, it is the stacking of oranges at the market.",
+            "In dimension 3, the answer, conjectured by Kepler, was established by Thomas Hales with the help of a computer.",
+            "Maryna Viazovska solved dimension 8, then with colleagues dimension 24, using very special functions, work for which she received the Fields Medal."
+          ],
+          "ignore": [
+            "The best packing in all other dimensions, starting from dimension 4.",
+            "Whether, in high dimensions, the best packings are regular like a crystal or disordered."
+          ],
+          "dur": [
+            "The number of ways to arrange the balls explodes with the dimension, and geometric intuition no longer follows.",
+            "Viazovska's method works because dimensions 8 and 24 have exceptional structures found nowhere else."
+          ],
+          "enjeu": "Sphere packings in high dimensions are used to design error-correcting codes for communications.",
+          "commencer": [
+            "Geometry, number theory and analysis.",
+            "A first step: compare by hand ways of arranging coins on a table (dimension 2).",
+            "The two articles below: the proof in dimension 8, and the one in dimension 24."
+          ]
+        }
       }
     },
     {
@@ -1916,6 +2036,60 @@
       "nom": {
         "fr": "Multiplication de grands nombres",
         "en": "Multiplying large numbers"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Algorithme de multiplication",
+          "en": "Multiplication algorithm"
+        },
+        "fr": {
+          "savoir": [
+            "La méthode apprise à l'école demande un nombre d'opérations qui croît comme le carré du nombre de chiffres.",
+            "Anatoli Karatsouba a trouvé une méthode plus rapide, puis d'autres ont suivi, fondées notamment sur la transformée de Fourier.",
+            "En 2019, David Harvey et Joris van der Hoeven ont publié un algorithme en n log n opérations, la vitesse que l'on soupçonnait être la meilleure possible."
+          ],
+          "ignore": [
+            "Si l'on peut faire mieux que n log n : aucune preuve ne l'interdit.",
+            "Si l'algorithme de Harvey et van der Hoeven peut devenir utile en pratique : il ne gagne que pour des nombres d'une taille astronomique."
+          ],
+          "dur": [
+            "Prouver qu'aucun algorithme ne peut faire mieux est un problème de borne inférieure, et ces problèmes sont parmi les plus difficiles de l'informatique.",
+            "Les méthodes asymptotiquement rapides ont des coûts cachés qui les rendent lentes sur des nombres de taille courante."
+          ],
+          "enjeu": "La multiplication est au cœur du calcul scientifique, de la cryptographie et du calcul de constantes comme pi.",
+          "commencer": [
+            "L'algorithmique et la théorie de la complexité.",
+            "Un premier pas : refaire à la main l'astuce de Karatsouba sur deux nombres à deux chiffres.",
+            "L'article ci-dessous : l'algorithme de Harvey et van der Hoeven."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.4007/annals.2021.193.2.4",
+            "t": "Integer multiplication in time O(n log n)"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The method learned at school takes a number of operations that grows like the square of the number of digits.",
+            "Anatoly Karatsuba found a faster method, and others followed, based in particular on the Fourier transform.",
+            "In 2019, David Harvey and Joris van der Hoeven published an algorithm in n log n operations, the speed long suspected to be the best possible."
+          ],
+          "ignore": [
+            "Whether one can do better than n log n: no proof rules it out.",
+            "Whether the Harvey and van der Hoeven algorithm can become useful in practice: it only wins for numbers of astronomical size."
+          ],
+          "dur": [
+            "Proving that no algorithm can do better is a lower-bound problem, and such problems are among the hardest in computer science.",
+            "Asymptotically fast methods have hidden costs that make them slow on numbers of everyday size."
+          ],
+          "enjeu": "Multiplication is at the heart of scientific computing, cryptography and the computation of constants such as pi.",
+          "commencer": [
+            "Algorithms and complexity theory.",
+            "A first step: redo by hand Karatsuba's trick on two two-digit numbers.",
+            "The article below: the Harvey and van der Hoeven algorithm."
+          ]
+        }
       }
     },
     {
@@ -1977,6 +2151,64 @@
       "nom": {
         "fr": "Ordinateur quantique",
         "en": "Quantum computer"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Calculateur quantique",
+          "en": "Quantum computing"
+        },
+        "fr": {
+          "savoir": [
+            "Un ordinateur quantique calcule avec des qubits, qui peuvent être dans une superposition d'états. Pour certains problèmes, il serait bien plus rapide qu'un ordinateur classique.",
+            "Peter Shor a montré qu'un tel ordinateur pourrait factoriser de grands nombres rapidement, ce qui casserait une grande partie de la cryptographie actuelle.",
+            "La correction d'erreurs quantique permet en principe de corriger les erreurs si les qubits sont assez bons ; des expériences récentes montrent que l'erreur baisse quand on ajoute des qubits de correction."
+          ],
+          "ignore": [
+            "Si l'on saura assembler et contrôler les très nombreux qubits nécessaires à des calculs utiles, et en combien de temps.",
+            "Quelle technologie l'emportera : circuits supraconducteurs, ions piégés, atomes neutres, photons ou autre.",
+            "Pour quels problèmes pratiques l'avantage quantique sera réel."
+          ],
+          "dur": [
+            "Les qubits perdent leur état quantique au moindre contact avec l'environnement.",
+            "Corriger les erreurs demande beaucoup de qubits physiques pour chaque qubit logique fiable."
+          ],
+          "enjeu": "Simuler la chimie et les matériaux, et peut-être casser des codes actuels : d'où le besoin d'une cryptographie résistante.",
+          "commencer": [
+            "La physique quantique, l'informatique et l'ingénierie.",
+            "Un premier pas : comprendre ce qu'est un qubit et pourquoi la mesure le perturbe.",
+            "Les deux articles ci-dessous : l'algorithme de Shor, et une expérience de correction d'erreurs sous le seuil."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1137/S0097539795293172"
+          },
+          {
+            "doi": "10.1038/s41586-024-08449-y"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "A quantum computer computes with qubits, which can be in a superposition of states. For some problems, it would be far faster than a classical computer.",
+            "Peter Shor showed that such a computer could factor large numbers quickly, which would break much of today's cryptography.",
+            "Quantum error correction can in principle fix errors if the qubits are good enough; recent experiments show that the error drops when correction qubits are added."
+          ],
+          "ignore": [
+            "Whether we will manage to assemble and control the very many qubits needed for useful computations, and how long it will take.",
+            "Which technology will win: superconducting circuits, trapped ions, neutral atoms, photons or something else.",
+            "For which practical problems the quantum advantage will be real."
+          ],
+          "dur": [
+            "Qubits lose their quantum state at the slightest contact with the environment.",
+            "Correcting errors takes many physical qubits for each reliable logical qubit."
+          ],
+          "enjeu": "Simulating chemistry and materials, and perhaps breaking current codes: hence the need for resistant cryptography.",
+          "commencer": [
+            "Quantum physics, computer science and engineering.",
+            "A first step: understand what a qubit is and why measuring it disturbs it.",
+            "The two articles below: Shor's algorithm, and an experiment of error correction below threshold."
+          ]
+        }
       }
     },
     {
@@ -1997,6 +2229,64 @@
       "nom": {
         "fr": "Inflation cosmique",
         "en": "Cosmic inflation"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Inflation cosmique",
+          "en": "Inflation (cosmology)"
+        },
+        "fr": {
+          "savoir": [
+            "Alan Guth a proposé en 1981 que l'univers ait connu, dans sa toute première fraction de seconde, une expansion extrêmement rapide.",
+            "Cette idée explique pourquoi des régions très éloignées du ciel ont presque la même température, et pourquoi l'espace paraît plat.",
+            "Elle prévoit aussi de petites variations de densité, semences des galaxies ; les mesures du fond diffus cosmologique leur ressemblent."
+          ],
+          "ignore": [
+            "Si l'inflation a vraiment eu lieu, ou si une autre histoire de l'univers primitif explique les mêmes observations.",
+            "Ce qui l'aurait causée : la nature du champ, appelé inflaton, reste inconnue, et de nombreux modèles différents existent.",
+            "Si elle produit d'autres univers ailleurs (l'inflation éternelle), une idée qu'on ne sait pas tester."
+          ],
+          "dur": [
+            "Les modèles sont si nombreux et souples qu'il est difficile de les réfuter.",
+            "Le signal le plus attendu, des ondes gravitationnelles primordiales imprimées dans la polarisation du fond diffus, n'a pas été détecté à ce jour."
+          ],
+          "enjeu": "Savoir comment l'univers a commencé, et relier la physique des particules aux plus grandes structures du ciel.",
+          "commencer": [
+            "La cosmologie et la physique théorique.",
+            "Un premier pas : comprendre le problème de l'horizon, la raison d'être de l'inflation.",
+            "Les deux articles ci-dessous : la proposition de Guth, et la « nouvelle inflation » de Linde."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1103/PhysRevD.23.347"
+          },
+          {
+            "doi": "10.1016/0370-2693(82)91219-9"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Alan Guth proposed in 1981 that the universe went through an extremely fast expansion in its very first fraction of a second.",
+            "This idea explains why very distant regions of the sky have almost the same temperature, and why space looks flat.",
+            "It also predicts small density variations, the seeds of galaxies; measurements of the cosmic microwave background look like them."
+          ],
+          "ignore": [
+            "Whether inflation really happened, or whether another history of the early universe explains the same observations.",
+            "What caused it: the nature of the field, called the inflaton, is unknown, and many different models exist.",
+            "Whether it produces other universes elsewhere (eternal inflation), an idea no one knows how to test."
+          ],
+          "dur": [
+            "The models are so many and so flexible that they are hard to refute.",
+            "The most awaited signal, primordial gravitational waves printed in the polarisation of the microwave background, has not been detected to date."
+          ],
+          "enjeu": "Knowing how the universe began, and linking particle physics to the largest structures in the sky.",
+          "commencer": [
+            "Cosmology and theoretical physics.",
+            "A first step: understand the horizon problem, the reason inflation was proposed.",
+            "The two articles below: Guth's proposal, and Linde's “new inflation”."
+          ]
+        }
       }
     },
     {
@@ -2017,6 +2307,63 @@
       "nom": {
         "fr": "Matière et antimatière",
         "en": "Matter and antimatter"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Asymétrie baryonique",
+          "en": "Baryon asymmetry"
+        },
+        "fr": {
+          "savoir": [
+            "Chaque particule a une antiparticule de même masse et de charge opposée. Quand elles se rencontrent, elles s'annihilent en lumière.",
+            "L'univers observable est fait presque entièrement de matière : on ne voit pas de grandes régions d'antimatière, qui trahiraient leur présence par la lumière des annihilations à leurs frontières.",
+            "Andreï Sakharov a énoncé trois conditions nécessaires pour qu'un excès de matière apparaisse ; la physique connue les remplit en partie."
+          ],
+          "ignore": [
+            "Le mécanisme réel qui a produit l'excès de matière : plusieurs scénarios existent (grande unification, leptogenèse, transition électrofaible), aucun n'est confirmé.",
+            "Si la différence de comportement entre matière et antimatière mesurée en laboratoire peut suffire : dans le modèle standard, elle paraît bien trop faible."
+          ],
+          "dur": [
+            "Le phénomène s'est produit dans les tout premiers instants de l'univers, à des énergies hors de portée des accélérateurs.",
+            "Les effets à mesurer en laboratoire sont minuscules et demandent des expériences très précises."
+          ],
+          "enjeu": "Comprendre pourquoi il existe quelque chose plutôt que rien : sans cet excès, la matière se serait annihilée et il n'y aurait ni étoiles ni planètes.",
+          "commencer": [
+            "La physique des particules et la cosmologie.",
+            "Un premier pas : comprendre ce qu'est la violation de la symétrie CP.",
+            "Les deux articles ci-dessous : le texte fondateur de Sakharov, et une revue des scénarios."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1070/PU1991v034n05ABEH002497",
+            "t": "Violation of CP invariance, C asymmetry, and baryon asymmetry of the universe"
+          },
+          {
+            "doi": "10.1088/1367-2630/14/9/095012"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Every particle has an antiparticle of the same mass and opposite charge. When they meet, they annihilate into light.",
+            "The observable universe is made almost entirely of matter: no large regions of antimatter are seen, which would give themselves away by the light of annihilations at their borders.",
+            "Andrei Sakharov stated three conditions needed for an excess of matter to appear; known physics partly meets them."
+          ],
+          "ignore": [
+            "The actual mechanism that produced the excess of matter: several scenarios exist (grand unification, leptogenesis, electroweak transition), none is confirmed.",
+            "Whether the difference in behaviour between matter and antimatter measured in the laboratory can be enough: in the standard model, it seems far too small."
+          ],
+          "dur": [
+            "It happened in the very first moments of the universe, at energies out of reach of accelerators.",
+            "The effects to measure in the laboratory are tiny and require very precise experiments."
+          ],
+          "enjeu": "Understanding why there is something rather than nothing: without this excess, matter would have annihilated and there would be no stars or planets.",
+          "commencer": [
+            "Particle physics and cosmology.",
+            "A first step: understand what CP symmetry violation is.",
+            "The two articles below: Sakharov's founding text, and a review of the scenarios."
+          ]
+        }
       }
     },
     {
@@ -2206,6 +2553,62 @@
       "nom": {
         "fr": "Stabilité du proton",
         "en": "Proton stability"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Désintégration du proton",
+          "en": "Proton decay"
+        },
+        "fr": {
+          "savoir": [
+            "Le proton est un constituant de tous les noyaux d'atomes. Dans le modèle standard, il est stable.",
+            "Les théories de grande unification, qui rassemblent les forces nucléaires et électromagnétique, prévoient au contraire qu'il finisse par se désintégrer, avec une durée de vie immense.",
+            "De grands détecteurs souterrains, comme Super-Kamiokande au Japon, surveillent d'énormes quantités d'eau ; ils n'ont observé aucune désintégration, ce qui écarte les modèles les plus simples."
+          ],
+          "ignore": [
+            "Si le proton se désintègre, et avec quelle durée de vie.",
+            "Si les forces de la nature s'unifient à très haute énergie, comme le suggèrent ces théories."
+          ],
+          "dur": [
+            "La durée de vie cherchée dépasse de très loin l'âge de l'univers : il faut observer un très grand nombre de protons pendant des années pour espérer voir un seul événement.",
+            "Les détecteurs doivent distinguer ce signal rare du bruit dû aux neutrinos et aux rayons cosmiques."
+          ],
+          "enjeu": "Tester l'unification des forces, à des énergies qu'aucun accélérateur ne pourra atteindre, et savoir si la matière ordinaire est éternelle.",
+          "commencer": [
+            "La physique des particules et la physique des détecteurs.",
+            "Un premier pas : comprendre pourquoi observer beaucoup de protons permet de mesurer une durée de vie bien plus longue que l'expérience.",
+            "Les deux articles ci-dessous : une recherche de Super-Kamiokande, et une revue théorique."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1103/PhysRevD.95.012004"
+          },
+          {
+            "doi": "10.1016/j.physrep.2007.02.010"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The proton is a constituent of every atomic nucleus. In the standard model, it is stable.",
+            "Grand unified theories, which bring together the nuclear and electromagnetic forces, predict instead that it eventually decays, with an immense lifetime.",
+            "Large underground detectors, such as Super-Kamiokande in Japan, watch huge amounts of water; they have observed no decay, which rules out the simplest models."
+          ],
+          "ignore": [
+            "Whether the proton decays, and with what lifetime.",
+            "Whether the forces of nature unify at very high energy, as these theories suggest."
+          ],
+          "dur": [
+            "The lifetime sought is far longer than the age of the universe: a very large number of protons must be watched for years to hope to see a single event.",
+            "Detectors must tell this rare signal apart from the background due to neutrinos and cosmic rays."
+          ],
+          "enjeu": "Testing the unification of forces, at energies no accelerator will reach, and knowing whether ordinary matter is eternal.",
+          "commencer": [
+            "Particle physics and detector physics.",
+            "A first step: understand why watching many protons makes it possible to measure a lifetime far longer than the experiment.",
+            "The two articles below: a Super-Kamiokande search, and a theoretical review."
+          ]
+        }
       }
     },
     {
@@ -2516,6 +2919,64 @@
       "nom": {
         "fr": "Sens magnétique",
         "en": "Magnetic sense"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Magnétoréception",
+          "en": "Magnetoreception"
+        },
+        "fr": {
+          "savoir": [
+            "Des oiseaux migrateurs, des tortues, des poissons et d'autres animaux se servent du champ magnétique terrestre pour s'orienter.",
+            "Chez les oiseaux, cette « boussole » dépend de la lumière et réagit à l'inclinaison des lignes de champ plutôt qu'à leur sens.",
+            "Hypothèse principale : une réaction chimique dans l'œil, impliquant une protéine appelée cryptochrome, dont l'issue dépend du champ magnétique par un effet quantique (paires de radicaux)."
+          ],
+          "ignore": [
+            "Si le cryptochrome est vraiment le capteur chez l'animal vivant, et comment le signal arrive au cerveau.",
+            "S'il existe aussi un sens fondé sur de petits cristaux magnétiques, et chez quelles espèces.",
+            "Comment un effet aussi faible résiste au bruit thermique dans une cellule."
+          ],
+          "dur": [
+            "Le champ terrestre est très faible et ses effets sur les molécules sont minuscules.",
+            "Les expériences de comportement sont difficiles à reproduire, et le bruit électromagnétique ambiant peut les perturber."
+          ],
+          "enjeu": "Comprendre un sens que nous n'avons pas, et un possible exemple d'effet quantique utilisé par le vivant.",
+          "commencer": [
+            "La biologie sensorielle, la biophysique et la chimie quantique.",
+            "Un premier pas : comprendre ce qu'est un radical libre.",
+            "Les deux articles ci-dessous : une revue du mécanisme des paires de radicaux, et une mesure sur le cryptochrome d'un oiseau migrateur."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1146/annurev-biophys-032116-094545"
+          },
+          {
+            "doi": "10.1038/s41586-021-03618-9"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Migratory birds, turtles, fish and other animals use the Earth's magnetic field to find their way.",
+            "In birds, this “compass” depends on light and responds to the tilt of the field lines rather than their direction.",
+            "Main hypothesis: a chemical reaction in the eye, involving a protein called cryptochrome, whose outcome depends on the magnetic field through a quantum effect (radical pairs)."
+          ],
+          "ignore": [
+            "Whether cryptochrome really is the sensor in the living animal, and how the signal reaches the brain.",
+            "Whether there is also a sense based on tiny magnetic crystals, and in which species.",
+            "How such a weak effect survives thermal noise in a cell."
+          ],
+          "dur": [
+            "The Earth's field is very weak and its effects on molecules are tiny.",
+            "Behavioural experiments are hard to reproduce, and ambient electromagnetic noise can disturb them."
+          ],
+          "enjeu": "Understanding a sense we lack, and a possible example of a quantum effect used by living things.",
+          "commencer": [
+            "Sensory biology, biophysics and quantum chemistry.",
+            "A first step: understand what a free radical is.",
+            "The two articles below: a review of the radical-pair mechanism, and a measurement on the cryptochrome of a migratory bird."
+          ]
+        }
       }
     },
     {
@@ -2536,6 +2997,62 @@
       "nom": {
         "fr": "Chauffage de la couronne",
         "en": "Coronal heating"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Couronne solaire",
+          "en": "Stellar corona"
+        },
+        "fr": {
+          "savoir": [
+            "La surface visible du Soleil est à quelques milliers de degrés ; sa couronne, l'atmosphère ténue visible pendant les éclipses, dépasse le million de degrés.",
+            "L'énergie vient du champ magnétique, qui est brassé par les mouvements du gaz sous la surface.",
+            "Deux grandes familles d'explications existent : des ondes qui transportent l'énergie vers le haut, et de petites éruptions répétées (les « nanoflares » d'Eugene Parker)."
+          ],
+          "ignore": [
+            "Quelle part revient aux ondes et quelle part aux petites éruptions, et si la réponse change selon les régions de la couronne.",
+            "Comment l'énergie magnétique est convertie en chaleur à très petite échelle."
+          ],
+          "dur": [
+            "Les processus décisifs se jouent à des échelles bien plus petites que ce que les télescopes distinguent.",
+            "On ne peut pas reproduire en laboratoire un plasma de cette taille."
+          ],
+          "enjeu": "Comprendre le vent solaire et les tempêtes qui perturbent satellites et réseaux électriques, et les atmosphères des autres étoiles.",
+          "commencer": [
+            "La physique solaire et la physique des plasmas.",
+            "Un premier pas : comprendre comment un champ magnétique peut stocker de l'énergie dans un gaz.",
+            "Les deux articles ci-dessous : une revue du problème, et la proposition des nanoflares."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/s11207-006-0055-z"
+          },
+          {
+            "doi": "10.1086/166485"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The visible surface of the Sun is at a few thousand degrees; its corona, the thin atmosphere seen during eclipses, exceeds a million degrees.",
+            "The energy comes from the magnetic field, which is stirred by the motions of gas beneath the surface.",
+            "Two broad families of explanations exist: waves that carry energy upward, and small repeated eruptions (Eugene Parker's “nanoflares”)."
+          ],
+          "ignore": [
+            "How much is due to waves and how much to small eruptions, and whether the answer differs between regions of the corona.",
+            "How magnetic energy is turned into heat at very small scales."
+          ],
+          "dur": [
+            "The decisive processes take place at scales much smaller than what telescopes can resolve.",
+            "A plasma of this size cannot be reproduced in the laboratory."
+          ],
+          "enjeu": "Understanding the solar wind and the storms that disturb satellites and power grids, and the atmospheres of other stars.",
+          "commencer": [
+            "Solar physics and plasma physics.",
+            "A first step: understand how a magnetic field can store energy in a gas.",
+            "The two articles below: a review of the problem, and the nanoflare proposal."
+          ]
+        }
       }
     },
     {
@@ -2556,6 +3073,62 @@
       "nom": {
         "fr": "Cycle solaire",
         "en": "Solar cycle"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Cycle solaire",
+          "en": "Solar cycle"
+        },
+        "fr": {
+          "savoir": [
+            "Le nombre de taches solaires monte et descend selon un cycle d'environ onze ans ; à chaque cycle, le champ magnétique global du Soleil s'inverse.",
+            "Ce cycle est attribué à une « dynamo » : les mouvements du gaz conducteur à l'intérieur du Soleil, et sa rotation plus rapide à l'équateur qu'aux pôles, entretiennent le champ.",
+            "Le cycle n'est pas régulier : au XVIIe siècle, les taches ont presque disparu pendant des décennies (le minimum de Maunder)."
+          ],
+          "ignore": [
+            "Où et comment la dynamo opère exactement dans le Soleil.",
+            "Pourquoi l'intensité des cycles varie autant, et comment prévoir le prochain longtemps à l'avance."
+          ],
+          "dur": [
+            "On ne voit que la surface : l'intérieur n'est sondé qu'indirectement, par les vibrations du Soleil.",
+            "Les simulations ne peuvent pas atteindre les conditions réelles de turbulence du Soleil."
+          ],
+          "enjeu": "Prévoir l'activité solaire, qui affecte satellites, communications et réseaux électriques, et comprendre le magnétisme des étoiles.",
+          "commencer": [
+            "La physique solaire et la magnétohydrodynamique.",
+            "Un premier pas : comprendre ce qu'est une tache solaire.",
+            "Les deux articles ci-dessous : une revue du cycle solaire, et une revue des modèles de dynamo."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/lrsp-2015-4"
+          },
+          {
+            "doi": "10.12942/lrsp-2010-3"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The number of sunspots rises and falls in a cycle of about eleven years; at each cycle, the Sun's global magnetic field flips.",
+            "The cycle is attributed to a “dynamo”: motions of conducting gas inside the Sun, and its faster rotation at the equator than at the poles, sustain the field.",
+            "The cycle is not regular: in the 17th century, sunspots almost vanished for decades (the Maunder minimum)."
+          ],
+          "ignore": [
+            "Where and how exactly the dynamo operates inside the Sun.",
+            "Why the strength of cycles varies so much, and how to forecast the next one long in advance."
+          ],
+          "dur": [
+            "Only the surface is seen: the interior is probed only indirectly, through the Sun's vibrations.",
+            "Simulations cannot reach the real turbulence conditions of the Sun."
+          ],
+          "enjeu": "Forecasting solar activity, which affects satellites, communications and power grids, and understanding the magnetism of stars.",
+          "commencer": [
+            "Solar physics and magnetohydrodynamics.",
+            "A first step: understand what a sunspot is.",
+            "The two articles below: a review of the solar cycle, and a review of dynamo models."
+          ]
+        }
       }
     },
     {
@@ -2575,6 +3148,67 @@
       "nom": {
         "fr": "Sursauts radio rapides",
         "en": "Fast radio bursts"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Sursaut radio rapide",
+          "en": "Fast radio burst"
+        },
+        "fr": {
+          "savoir": [
+            "Le premier sursaut radio rapide a été repéré en 2007 par Duncan Lorimer dans des données d'archives d'un radiotélescope.",
+            "Leur signal est étalé en fréquence d'une façon qui montre qu'il a traversé beaucoup de gaz : la plupart viennent d'autres galaxies.",
+            "En 2020, un sursaut a été observé venant d'un magnétar de notre galaxie, une étoile à neutrons au champ magnétique extrême : au moins certains sursauts ont donc cette origine."
+          ],
+          "ignore": [
+            "Si tous les sursauts viennent de magnétars, ou s'il existe plusieurs familles de sources.",
+            "Pourquoi certaines sources se répètent et d'autres semblent n'émettre qu'une fois.",
+            "Le mécanisme physique qui produit une émission radio aussi brève et intense."
+          ],
+          "dur": [
+            "Les sursauts durent quelques millisecondes et arrivent sans prévenir : il faut surveiller de grandes portions du ciel en continu.",
+            "Les sources sont souvent trop lointaines pour être observées en détail par d'autres télescopes."
+          ],
+          "enjeu": "Comprendre des objets extrêmes de l'univers, et utiliser ces signaux pour peser la matière ordinaire diffuse entre les galaxies.",
+          "commencer": [
+            "L'astrophysique et la radioastronomie.",
+            "Un premier pas : comprendre comment la dispersion du signal en fréquence indique la distance.",
+            "Les articles ci-dessous : la découverte de Lorimer, une revue, et le sursaut venu d'un magnétar."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1126/science.1147532"
+          },
+          {
+            "doi": "10.1007/s00159-019-0116-6"
+          },
+          {
+            "doi": "10.1038/s41586-020-2863-y"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The first fast radio burst was spotted in 2007 by Duncan Lorimer in archival data from a radio telescope.",
+            "Their signal is spread in frequency in a way that shows it crossed a lot of gas: most come from other galaxies.",
+            "In 2020, a burst was observed coming from a magnetar in our galaxy, a neutron star with an extreme magnetic field: at least some bursts therefore have this origin."
+          ],
+          "ignore": [
+            "Whether all bursts come from magnetars, or whether there are several families of sources.",
+            "Why some sources repeat and others seem to emit only once.",
+            "The physical mechanism that produces such a brief and intense radio emission."
+          ],
+          "dur": [
+            "Bursts last a few milliseconds and arrive without warning: large parts of the sky must be watched continuously.",
+            "The sources are often too distant to be observed in detail by other telescopes."
+          ],
+          "enjeu": "Understanding extreme objects in the universe, and using these signals to weigh the diffuse ordinary matter between galaxies.",
+          "commencer": [
+            "Astrophysics and radio astronomy.",
+            "A first step: understand how the spread of the signal in frequency indicates distance.",
+            "The articles below: Lorimer's discovery, a review, and the burst from a magnetar."
+          ]
+        }
       }
     },
     {
@@ -2614,6 +3248,62 @@
       "nom": {
         "fr": "Trous noirs supermassifs",
         "en": "Supermassive black holes"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Trou noir supermassif",
+          "en": "Supermassive black hole"
+        },
+        "fr": {
+          "savoir": [
+            "Au centre de la plupart des grandes galaxies se trouve un trou noir de millions à milliards de fois la masse du Soleil.",
+            "Des quasars très lointains montrent que de tels trous noirs existaient déjà quand l'univers avait moins d'un milliard d'années.",
+            "Le télescope James-Webb trouve des trous noirs actifs encore plus tôt, et parfois plus nombreux que prévu."
+          ],
+          "ignore": [
+            "De quelles « graines » ils sont partis : restes d'étoiles de première génération, ou effondrement direct de gros nuages de gaz.",
+            "Comment ils ont pu avaler de la matière assez vite pour grossir à ce point en si peu de temps."
+          ],
+          "dur": [
+            "Ces objets sont extrêmement lointains et leurs premières phases sont trop faibles pour être vues.",
+            "Les simulations doivent couvrir à la fois l'échelle d'une galaxie et celle du trou noir, ce qui est très coûteux."
+          ],
+          "enjeu": "Comprendre comment les galaxies et leurs trous noirs se sont formés ensemble dans l'univers jeune.",
+          "commencer": [
+            "L'astrophysique et la cosmologie.",
+            "Un premier pas : comprendre la limite d'Eddington, qui freine la croissance d'un trou noir.",
+            "Les deux articles ci-dessous : un quasar très lointain, et une revue sur la formation des premiers trous noirs massifs."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature25180"
+          },
+          {
+            "doi": "10.1146/annurev-astro-120419-014455"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "At the centre of most large galaxies lies a black hole of millions to billions of times the mass of the Sun.",
+            "Very distant quasars show that such black holes already existed when the universe was less than a billion years old.",
+            "The James Webb telescope finds active black holes even earlier, and sometimes more numerous than expected."
+          ],
+          "ignore": [
+            "What “seeds” they started from: remnants of first-generation stars, or the direct collapse of large gas clouds.",
+            "How they could swallow matter fast enough to grow so much in so little time."
+          ],
+          "dur": [
+            "These objects are extremely distant and their first phases are too faint to be seen.",
+            "Simulations must cover both the scale of a galaxy and that of the black hole, which is very costly."
+          ],
+          "enjeu": "Understanding how galaxies and their black holes formed together in the young universe.",
+          "commencer": [
+            "Astrophysics and cosmology.",
+            "A first step: understand the Eddington limit, which slows down a black hole's growth.",
+            "The two articles below: a very distant quasar, and a review on the formation of the first massive black holes."
+          ]
+        }
       }
     },
     {
@@ -2633,6 +3323,62 @@
       "nom": {
         "fr": "Mécanisme des supernovas",
         "en": "How supernovae explode"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Supernova à effondrement de cœur",
+          "en": "Core-collapse supernova"
+        },
+        "fr": {
+          "savoir": [
+            "Quand une étoile massive a épuisé son combustible, son cœur de fer s'effondre en une fraction de seconde en une étoile à neutrons.",
+            "La matière qui tombe rebondit sur ce cœur, mais l'onde de choc s'arrête vite : il faut une source d'énergie supplémentaire pour faire exploser l'étoile.",
+            "L'idée dominante : les neutrinos émis en masse par le cœur chauffent la matière derrière le choc et le relancent. Les neutrinos captés lors d'une supernova dans une galaxie voisine ont confirmé ce flux énorme."
+          ],
+          "ignore": [
+            "Si ce mécanisme suffit dans tous les cas, et pourquoi certaines étoiles explosent et d'autres s'effondrent en trou noir sans bruit.",
+            "Quel rôle jouent la rotation, le champ magnétique et la turbulence."
+          ],
+          "dur": [
+            "Il faut simuler l'explosion en trois dimensions avec la physique des neutrinos, ce qui demande les plus gros supercalculateurs.",
+            "Une supernova proche, observable en détail, ne survient dans notre galaxie que rarement."
+          ],
+          "enjeu": "Comprendre d'où viennent beaucoup des éléments chimiques qui nous composent, et la naissance des étoiles à neutrons et des trous noirs.",
+          "commencer": [
+            "L'astrophysique nucléaire et la simulation numérique.",
+            "Un premier pas : comprendre pourquoi la fusion s'arrête au fer.",
+            "Les deux articles ci-dessous : deux revues sur le mécanisme d'explosion."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1146/annurev-nucl-102711-094901"
+          },
+          {
+            "doi": "10.1038/s41586-020-03059-w"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "When a massive star has used up its fuel, its iron core collapses within a fraction of a second into a neutron star.",
+            "Infalling matter bounces off this core, but the shock wave soon stalls: an extra energy source is needed to blow the star apart.",
+            "The leading idea: neutrinos emitted in huge numbers by the core heat the matter behind the shock and revive it. Neutrinos caught from a supernova in a neighbouring galaxy confirmed this enormous flux."
+          ],
+          "ignore": [
+            "Whether this mechanism suffices in every case, and why some stars explode while others collapse quietly into a black hole.",
+            "What role rotation, magnetic fields and turbulence play."
+          ],
+          "dur": [
+            "The explosion must be simulated in three dimensions with neutrino physics, which takes the largest supercomputers.",
+            "A nearby supernova, observable in detail, occurs in our galaxy only rarely."
+          ],
+          "enjeu": "Understanding where many of the chemical elements we are made of come from, and the birth of neutron stars and black holes.",
+          "commencer": [
+            "Nuclear astrophysics and numerical simulation.",
+            "A first step: understand why fusion stops at iron.",
+            "The two articles below: two reviews of the explosion mechanism."
+          ]
+        }
       }
     },
     {
@@ -2693,6 +3439,62 @@
       "nom": {
         "fr": "Chiralité du vivant",
         "en": "Handedness of life"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Homochiralité",
+          "en": "Homochirality"
+        },
+        "fr": {
+          "savoir": [
+            "Beaucoup de molécules existent en deux formes images l'une de l'autre dans un miroir, comme nos deux mains.",
+            "La chimie ordinaire produit les deux formes en quantités égales, mais le vivant n'en utilise qu'une : acides aminés « gauches », sucres « droits ».",
+            "Des réactions capables d'amplifier un petit déséquilibre initial ont été découvertes en laboratoire, comme la réaction de Soai."
+          ],
+          "ignore": [
+            "D'où vient le tout premier déséquilibre : hasard, lumière polarisée dans l'espace, minéraux, ou effet physique fondamental.",
+            "Si le choix a eu lieu avant la vie ou pendant ses débuts, et pourquoi cette forme plutôt que l'autre."
+          ],
+          "dur": [
+            "Les conditions de la Terre primitive sont mal connues et les traces chimiques ont disparu.",
+            "Les mécanismes d'amplification connus en laboratoire marchent dans des conditions bien particulières."
+          ],
+          "enjeu": "Comprendre l'origine de la vie, et savoir quoi chercher comme signature de vie ailleurs.",
+          "commencer": [
+            "La chimie organique et l'astrobiologie.",
+            "Un premier pas : comprendre ce qu'est une molécule chirale.",
+            "Les deux articles ci-dessous : une revue sur l'origine de l'homochiralité, et la réaction autocatalytique de Soai."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1101/cshperspect.a002147"
+          },
+          {
+            "doi": "10.1038/378767a0"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Many molecules exist in two forms that are mirror images of each other, like our two hands.",
+            "Ordinary chemistry produces both forms in equal amounts, but life uses only one: “left-handed” amino acids, “right-handed” sugars.",
+            "Reactions able to amplify a small initial imbalance have been found in the laboratory, such as the Soai reaction."
+          ],
+          "ignore": [
+            "Where the very first imbalance came from: chance, polarised light in space, minerals, or a fundamental physical effect.",
+            "Whether the choice happened before life or during its beginnings, and why this form rather than the other."
+          ],
+          "dur": [
+            "Conditions on the early Earth are poorly known and the chemical traces have disappeared.",
+            "The amplification mechanisms known in the laboratory work under very particular conditions."
+          ],
+          "enjeu": "Understanding the origin of life, and knowing what to look for as a signature of life elsewhere.",
+          "commencer": [
+            "Organic chemistry and astrobiology.",
+            "A first step: understand what a chiral molecule is.",
+            "The two articles below: a review of the origin of homochirality, and Soai's autocatalytic reaction."
+          ]
+        }
       }
     },
     {
@@ -2713,6 +3515,64 @@
       "nom": {
         "fr": "Éléments superlourds",
         "en": "Superheavy elements"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Îlot de stabilité",
+          "en": "Island of stability"
+        },
+        "fr": {
+          "savoir": [
+            "Les éléments les plus lourds n'existent pas dans la nature : on les fabrique un atome à la fois en faisant entrer des noyaux en collision dans des accélérateurs.",
+            "Le plus lourd connu, l'oganesson (élément 118), a été obtenu à Doubna par une équipe russo-américaine ; ses atomes se désintègrent en une fraction de seconde.",
+            "La théorie prévoit un « îlot de stabilité » : des noyaux superlourds, avec certains nombres de protons et de neutrons, qui pourraient vivre bien plus longtemps."
+          ],
+          "ignore": [
+            "Combien d'éléments peuvent exister avant que les noyaux ou les atomes cessent d'avoir un sens physique.",
+            "Si l'îlot de stabilité existe, et à quel point ses noyaux seraient stables.",
+            "Si les éléments très lourds suivent encore la logique du tableau : les effets de la relativité modifient leur chimie."
+          ],
+          "dur": [
+            "Il faut des semaines de faisceau pour produire quelques atomes, et les cibles nécessaires sont rarissimes.",
+            "Les noyaux de l'îlot demanderaient plus de neutrons que les combinaisons accessibles n'en fournissent."
+          ],
+          "enjeu": "Savoir jusqu'où va la matière, et tester nos théories du noyau et de l'atome dans des conditions extrêmes.",
+          "commencer": [
+            "La physique nucléaire et la chimie théorique.",
+            "Un premier pas : comprendre pourquoi un noyau a besoin de neutrons pour tenir.",
+            "Les deux articles ci-dessous : la synthèse de l'élément 118, et un tableau périodique théorique étendu."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1103/PhysRevC.74.044602"
+          },
+          {
+            "doi": "10.1039/C0CP01575J"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The heaviest elements do not exist in nature: they are made one atom at a time by colliding nuclei in accelerators.",
+            "The heaviest known, oganesson (element 118), was obtained in Dubna by a Russian-American team; its atoms decay within a fraction of a second.",
+            "Theory predicts an “island of stability”: superheavy nuclei, with certain numbers of protons and neutrons, that could live much longer."
+          ],
+          "ignore": [
+            "How many elements can exist before nuclei or atoms stop making physical sense.",
+            "Whether the island of stability exists, and how stable its nuclei would be.",
+            "Whether very heavy elements still follow the logic of the table: relativity changes their chemistry."
+          ],
+          "dur": [
+            "Weeks of beam are needed to produce a few atoms, and the required targets are extremely rare.",
+            "Nuclei of the island would need more neutrons than the accessible combinations supply."
+          ],
+          "enjeu": "Knowing how far matter goes, and testing our theories of the nucleus and the atom in extreme conditions.",
+          "commencer": [
+            "Nuclear physics and theoretical chemistry.",
+            "A first step: understand why a nucleus needs neutrons to hold together.",
+            "The two articles below: the synthesis of element 118, and an extended theoretical periodic table."
+          ]
+        }
       }
     },
     {
@@ -2872,6 +3732,62 @@
       "nom": {
         "fr": "Reproduction sexuée",
         "en": "Sexual reproduction"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Évolution de la reproduction sexuée",
+          "en": "Evolution of sexual reproduction"
+        },
+        "fr": {
+          "savoir": [
+            "Une femelle asexuée transmet tous ses gènes et tous ses descendants peuvent pondre : en théorie, les clones devraient vite l'emporter. C'est le « double coût » du sexe.",
+            "Pourtant presque tous les animaux et plantes se reproduisent sexuellement, au moins de temps en temps.",
+            "Deux grandes familles d'explications : le brassage des gènes aide à éliminer les mutations nuisibles, et à suivre des parasites qui évoluent sans cesse (la « Reine rouge »)."
+          ],
+          "ignore": [
+            "Quelle explication pèse le plus, et si elles suffisent à compenser le coût du sexe.",
+            "Comment le sexe est apparu chez les premiers eucaryotes."
+          ],
+          "dur": [
+            "Il faut mesurer des avantages faibles sur de très nombreuses générations.",
+            "Les expériences ne sont possibles qu'avec des organismes à vie courte, dont les résultats ne se transposent pas forcément."
+          ],
+          "enjeu": "Comprendre une caractéristique centrale du vivant, et pourquoi la diversité génétique protège des maladies.",
+          "commencer": [
+            "La biologie évolutive et la génétique des populations.",
+            "Un premier pas : comprendre le « double coût » du sexe avec un petit calcul de descendants.",
+            "Les deux articles ci-dessous : une revue théorique, et une expérience sur des vers face à un parasite."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nrg761"
+          },
+          {
+            "doi": "10.1126/science.1206360"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "An asexual female passes on all her genes and all her offspring can bear young: in theory, clones should quickly win. This is the “twofold cost” of sex.",
+            "Yet almost all animals and plants reproduce sexually, at least from time to time.",
+            "Two broad families of explanations: gene shuffling helps clear harmful mutations, and keep up with ever-evolving parasites (the “Red Queen”)."
+          ],
+          "ignore": [
+            "Which explanation weighs most, and whether they are enough to offset the cost of sex.",
+            "How sex appeared in the first eukaryotes."
+          ],
+          "dur": [
+            "Small advantages must be measured over a great many generations.",
+            "Experiments are only possible with short-lived organisms, whose results do not necessarily carry over."
+          ],
+          "enjeu": "Understanding a central feature of life, and why genetic diversity protects against disease.",
+          "commencer": [
+            "Evolutionary biology and population genetics.",
+            "A first step: understand the “twofold cost” of sex with a small count of descendants.",
+            "The two articles below: a theoretical review, and an experiment on worms facing a parasite."
+          ]
+        }
       }
     },
     {
@@ -2892,6 +3808,62 @@
       "nom": {
         "fr": "Origine des virus",
         "en": "Origin of viruses"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Virus",
+          "en": "Viral evolution"
+        },
+        "fr": {
+          "savoir": [
+            "Les virus infectent tous les groupes du vivant, des bactéries aux humains. Ils ne laissent pas de fossiles.",
+            "Trois scénarios classiques : des virus plus anciens que les cellules, des cellules simplifiées à l'extrême, ou des morceaux de génome qui se sont échappés de cellules.",
+            "Certains gènes, comme ceux des capsides, se retrouvent chez des virus très différents, ce qui suggère des lignées très anciennes."
+          ],
+          "ignore": [
+            "Quel scénario est le bon, ou si chaque grand groupe de virus a une origine différente.",
+            "Si les virus géants, aussi gros que certaines bactéries, sont des cellules réduites ou des virus qui ont accumulé des gènes."
+          ],
+          "dur": [
+            "Les virus évoluent vite et échangent des gènes avec leurs hôtes, ce qui efface les traces anciennes.",
+            "Ils n'ont pas de gène commun à tous qui permettrait de construire un seul arbre."
+          ],
+          "enjeu": "Comprendre le rôle des virus dans l'histoire du vivant : une partie de notre propre génome vient d'eux.",
+          "commencer": [
+            "La virologie et la biologie évolutive.",
+            "Un premier pas : comprendre ce qu'est une capside.",
+            "Les deux articles ci-dessous : deux propositions sur l'origine ancienne des virus."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1186/1745-6150-1-29"
+          },
+          {
+            "doi": "10.1038/s41579-019-0205-6"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Viruses infect every group of living things, from bacteria to humans. They leave no fossils.",
+            "Three classic scenarios: viruses older than cells, cells simplified to the extreme, or pieces of genome that escaped from cells.",
+            "Some genes, such as those of capsids, are found in very different viruses, which suggests very old lineages."
+          ],
+          "ignore": [
+            "Which scenario is right, or whether each major group of viruses has a different origin.",
+            "Whether giant viruses, as large as some bacteria, are reduced cells or viruses that accumulated genes."
+          ],
+          "dur": [
+            "Viruses evolve fast and swap genes with their hosts, which erases old traces.",
+            "They have no gene shared by all that would allow a single tree to be built."
+          ],
+          "enjeu": "Understanding the role of viruses in the history of life: part of our own genome comes from them.",
+          "commencer": [
+            "Virology and evolutionary biology.",
+            "A first step: understand what a capsid is.",
+            "The two articles below: two proposals on the ancient origin of viruses."
+          ]
+        }
       }
     },
     {
@@ -2913,6 +3885,62 @@
       "nom": {
         "fr": "Origine des cellules à noyau",
         "en": "Origin of complex cells"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Eucaryogenèse",
+          "en": "Eukaryogenesis"
+        },
+        "fr": {
+          "savoir": [
+            "Les eucaryotes (animaux, plantes, champignons…) ont des cellules à noyau, bien plus complexes que celles des bactéries et des archées.",
+            "Leurs mitochondries descendent d'une bactérie qui a été englobée par une autre cellule, il y a très longtemps.",
+            "Cette cellule hôte appartenait aux archées : les archées d'Asgard, découvertes par leur ADN dans des sédiments, sont les plus proches parentes connues des eucaryotes. Une première a été cultivée au Japon."
+          ],
+          "ignore": [
+            "Dans quel ordre sont apparus le noyau, les membranes internes et la mitochondrie.",
+            "Comment l'association entre l'archée et la bactérie a commencé, et pourquoi elle n'a réussi apparemment qu'une seule fois."
+          ],
+          "dur": [
+            "Aucune forme intermédiaire n'a survécu, et les fossiles de cette époque sont rares et peu parlants.",
+            "Ces archées vivent dans des milieux extrêmes et poussent très lentement en laboratoire."
+          ],
+          "enjeu": "Comprendre comment la vie complexe, dont la nôtre, est apparue, et si elle pourrait apparaître ailleurs.",
+          "commencer": [
+            "La biologie évolutive et la microbiologie.",
+            "Un premier pas : comprendre la théorie de l'endosymbiose.",
+            "Les deux articles ci-dessous : la découverte des archées d'Asgard, et la première culture de l'une d'elles."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature21031"
+          },
+          {
+            "doi": "10.1038/s41586-019-1916-6"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Eukaryotes (animals, plants, fungi…) have cells with a nucleus, far more complex than those of bacteria and archaea.",
+            "Their mitochondria descend from a bacterium that was engulfed by another cell, a very long time ago.",
+            "This host cell belonged to the archaea: the Asgard archaea, discovered through their DNA in sediments, are the closest known relatives of eukaryotes. A first one was grown in Japan."
+          ],
+          "ignore": [
+            "In what order the nucleus, the internal membranes and the mitochondrion appeared.",
+            "How the partnership between the archaeon and the bacterium began, and why it apparently succeeded only once."
+          ],
+          "dur": [
+            "No intermediate form has survived, and fossils from that time are rare and say little.",
+            "These archaea live in extreme environments and grow very slowly in the laboratory."
+          ],
+          "enjeu": "Understanding how complex life, including ours, appeared, and whether it could appear elsewhere.",
+          "commencer": [
+            "Evolutionary biology and microbiology.",
+            "A first step: understand the theory of endosymbiosis.",
+            "The two articles below: the discovery of the Asgard archaea, and the first culture of one of them."
+          ]
+        }
       }
     },
     {
@@ -2933,6 +3961,64 @@
       "nom": {
         "fr": "Ancêtre commun",
         "en": "Last common ancestor"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Dernier ancêtre commun universel",
+          "en": "Last universal common ancestor"
+        },
+        "fr": {
+          "savoir": [
+            "Tous les êtres vivants partagent le même code génétique et de nombreuses protéines : ils descendent d'une population ancestrale commune, appelée LUCA.",
+            "En comparant les génomes actuels, on reconstruit les gènes que LUCA possédait probablement.",
+            "Ces reconstructions suggèrent un organisme déjà complexe, vivant sans oxygène et peut-être près de sources chaudes."
+          ],
+          "ignore": [
+            "Quand LUCA a vécu, et dans quel milieu.",
+            "Quels gènes il avait vraiment : les échanges de gènes entre lignées brouillent les arbres de parenté.",
+            "S'il s'agissait d'un organisme unique ou d'une communauté qui échangeait des gènes."
+          ],
+          "dur": [
+            "Aucun fossile ne permet de l'identifier : tout repose sur la comparaison des génomes actuels.",
+            "Les transferts de gènes entre espèces au fil du temps rendent les reconstructions incertaines."
+          ],
+          "enjeu": "Comprendre les débuts de la vie sur Terre, et ce qui était déjà en place avant la séparation des grandes lignées.",
+          "commencer": [
+            "La biologie évolutive et la bioinformatique.",
+            "Un premier pas : comprendre comment on construit un arbre de parenté à partir de séquences d'ADN.",
+            "Les deux articles ci-dessous : deux reconstructions de LUCA."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nmicrobiol.2016.116"
+          },
+          {
+            "doi": "10.1038/s41559-024-02461-1"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "All living things share the same genetic code and many proteins: they descend from a common ancestral population, called LUCA.",
+            "By comparing today's genomes, the genes LUCA probably had are reconstructed.",
+            "These reconstructions suggest an organism that was already complex, living without oxygen and perhaps near hot springs."
+          ],
+          "ignore": [
+            "When LUCA lived, and in what environment.",
+            "Which genes it really had: gene exchanges between lineages blur the family trees.",
+            "Whether it was a single organism or a community that exchanged genes."
+          ],
+          "dur": [
+            "No fossil can identify it: everything relies on comparing today's genomes.",
+            "Gene transfers between species over time make the reconstructions uncertain."
+          ],
+          "enjeu": "Understanding the beginnings of life on Earth, and what was already in place before the great lineages split.",
+          "commencer": [
+            "Evolutionary biology and bioinformatics.",
+            "A first step: understand how a family tree is built from DNA sequences.",
+            "The two articles below: two reconstructions of LUCA."
+          ]
+        }
       }
     },
     {
@@ -3186,6 +4272,62 @@
       "nom": {
         "fr": "Origine des fleurs",
         "en": "Origin of flowers"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Angiospermes",
+          "en": "Flowering plant"
+        },
+        "fr": {
+          "savoir": [
+            "Les plantes à fleurs dominent aujourd'hui la végétation terrestre, mais elles apparaissent tard dans les fossiles, au Crétacé, et se diversifient très vite.",
+            "Darwin trouvait cette apparition soudaine si gênante qu'il parlait d'un « abominable mystère ».",
+            "Les arbres de parenté fondés sur l'ADN placent l'Amborella, un arbuste de Nouvelle-Calédonie, à la base des plantes à fleurs actuelles. On a reconstruit à quoi ressemblait la fleur ancestrale."
+          ],
+          "ignore": [
+            "De quelles plantes les plantes à fleurs descendent : leurs plus proches parents fossiles ne sont pas identifiés.",
+            "Pourquoi elles se sont diversifiées si vite, et si leur origine est bien plus ancienne que les premiers fossiles."
+          ],
+          "dur": [
+            "Les fleurs sont fragiles et se fossilisent mal.",
+            "Les datations par l'ADN et celles par les fossiles ne concordent pas toujours."
+          ],
+          "enjeu": "Comprendre l'origine des plantes dont dépendent presque toute notre alimentation et une grande partie des écosystèmes.",
+          "commencer": [
+            "La botanique, la paléontologie et la phylogénie.",
+            "Un premier pas : comprendre ce qui distingue une plante à fleurs d'un conifère.",
+            "Les deux articles ci-dessous : le sens du « mystère » de Darwin, et la reconstruction de la fleur ancestrale."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.3732/ajb.0800150"
+          },
+          {
+            "doi": "10.1038/ncomms16047"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Flowering plants dominate land vegetation today, but they appear late in the fossil record, in the Cretaceous, and diversify very fast.",
+            "Darwin found this sudden appearance so troubling that he called it an “abominable mystery”.",
+            "DNA-based family trees place Amborella, a shrub from New Caledonia, at the base of today's flowering plants. What the ancestral flower looked like has been reconstructed."
+          ],
+          "ignore": [
+            "Which plants flowering plants descend from: their closest fossil relatives are not identified.",
+            "Why they diversified so fast, and whether their origin is much older than the first fossils."
+          ],
+          "dur": [
+            "Flowers are fragile and fossilise poorly.",
+            "DNA-based and fossil-based dates do not always agree."
+          ],
+          "enjeu": "Understanding the origin of the plants on which almost all our food and much of the ecosystems depend.",
+          "commencer": [
+            "Botany, palaeontology and phylogenetics.",
+            "A first step: understand what sets a flowering plant apart from a conifer.",
+            "The two articles below: the meaning of Darwin's “mystery”, and the reconstruction of the ancestral flower."
+          ]
+        }
       }
     },
     {
@@ -3207,6 +4349,62 @@
       "nom": {
         "fr": "Disparition de Néandertal",
         "en": "Neanderthal extinction"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Extinction des Néandertaliens",
+          "en": "Neanderthal extinction"
+        },
+        "fr": {
+          "savoir": [
+            "Néandertal a vécu en Europe et en Asie occidentale pendant des centaines de milliers d'années, puis a disparu peu après l'arrivée d'Homo sapiens.",
+            "Les datations montrent que les deux espèces ont cohabité en Europe pendant plusieurs milliers d'années.",
+            "La lecture de son génome montre que les humains actuels hors d'Afrique portent un peu d'ADN néandertalien : les deux espèces se sont croisées."
+          ],
+          "ignore": [
+            "Pourquoi Néandertal a disparu : concurrence avec Homo sapiens, changements de climat, petites populations fragiles, maladies, ou absorption par métissage.",
+            "Pourquoi les autres espèces humaines, comme les Dénisoviens, ont aussi disparu."
+          ],
+          "dur": [
+            "Les restes de cette époque sont rares, et la datation au radiocarbone devient imprécise à ces âges.",
+            "Plusieurs causes ont pu agir ensemble, ce qui rend difficile de peser chacune."
+          ],
+          "enjeu": "Comprendre comment notre espèce est devenue la seule humaine sur Terre.",
+          "commencer": [
+            "La paléoanthropologie, l'archéologie et la génétique ancienne.",
+            "Un premier pas : comprendre comment on extrait de l'ADN d'os anciens.",
+            "Les deux articles ci-dessous : une datation de la disparition, et le premier génome néandertalien."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature13621"
+          },
+          {
+            "doi": "10.1126/science.1188021"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Neanderthals lived in Europe and western Asia for hundreds of thousands of years, then disappeared shortly after Homo sapiens arrived.",
+            "Dating shows that the two species lived side by side in Europe for several thousand years.",
+            "Reading its genome shows that people today outside Africa carry a little Neanderthal DNA: the two species interbred."
+          ],
+          "ignore": [
+            "Why Neanderthals disappeared: competition with Homo sapiens, climate change, small fragile populations, disease, or absorption through interbreeding.",
+            "Why other human species, such as the Denisovans, also disappeared."
+          ],
+          "dur": [
+            "Remains from this period are rare, and radiocarbon dating becomes imprecise at these ages.",
+            "Several causes may have acted together, which makes it hard to weigh each one."
+          ],
+          "enjeu": "Understanding how our species became the only human one on Earth.",
+          "commencer": [
+            "Palaeoanthropology, archaeology and ancient genetics.",
+            "A first step: understand how DNA is extracted from ancient bones.",
+            "The two articles below: a dating of the disappearance, and the first Neanderthal genome."
+          ]
+        }
       }
     },
     {
@@ -3408,6 +4606,62 @@
       "nom": {
         "fr": "Origine de la Lune",
         "en": "Origin of the Moon"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Hypothèse de l'impact géant",
+          "en": "Giant-impact hypothesis"
+        },
+        "fr": {
+          "savoir": [
+            "Selon l'hypothèse dominante, la Lune s'est formée à partir des débris d'une collision entre la jeune Terre et un corps de la taille de Mars, appelé Théia.",
+            "Elle explique que la Lune ait un petit noyau de fer et que le système Terre-Lune tourne aussi vite.",
+            "Les roches lunaires rapportées par les missions Apollo ont une composition chimique et isotopique presque identique à celle du manteau terrestre."
+          ],
+          "ignore": [
+            "Pourquoi la Lune ressemble autant à la Terre, alors que les simulations classiques la forment surtout à partir de Théia.",
+            "Quelle version de l'impact est la bonne : choc rasant, collision plus violente, Terre en rotation rapide, ou plusieurs impacts."
+          ],
+          "dur": [
+            "L'événement est très ancien et ses traces directes ont été effacées.",
+            "Les simulations dépendent de nombreuses hypothèses (masses, vitesses, angles) qu'on ne peut pas mesurer."
+          ],
+          "enjeu": "Comprendre comment se forment les planètes et leurs satellites, et l'histoire précoce de la Terre.",
+          "commencer": [
+            "Les sciences planétaires et la géochimie.",
+            "Un premier pas : comprendre comment les isotopes servent d'« empreintes digitales » aux roches.",
+            "Les deux articles ci-dessous : une simulation de l'impact géant, et une variante avec une Terre en rotation rapide."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/35089010"
+          },
+          {
+            "doi": "10.1126/science.1225542"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "According to the leading hypothesis, the Moon formed from the debris of a collision between the young Earth and a Mars-sized body called Theia.",
+            "It explains why the Moon has a small iron core and why the Earth-Moon system spins so fast.",
+            "Lunar rocks brought back by the Apollo missions have a chemical and isotopic composition almost identical to that of the Earth's mantle."
+          ],
+          "ignore": [
+            "Why the Moon resembles the Earth so much, when classic simulations build it mostly from Theia.",
+            "Which version of the impact is right: grazing blow, more violent collision, fast-spinning Earth, or several impacts."
+          ],
+          "dur": [
+            "The event is very old and its direct traces have been erased.",
+            "Simulations depend on many assumptions (masses, speeds, angles) that cannot be measured."
+          ],
+          "enjeu": "Understanding how planets and their moons form, and the early history of the Earth.",
+          "commencer": [
+            "Planetary science and geochemistry.",
+            "A first step: understand how isotopes serve as “fingerprints” for rocks.",
+            "The two articles below: a simulation of the giant impact, and a variant with a fast-spinning Earth."
+          ]
+        }
       }
     },
     {
@@ -3428,6 +4682,62 @@
       "nom": {
         "fr": "Noyau de la Terre",
         "en": "Earth's core"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Noyau terrestre",
+          "en": "Earth's outer core"
+        },
+        "fr": {
+          "savoir": [
+            "Le noyau, au centre de la Terre, comprend une partie externe liquide et une graine solide. On le connaît surtout grâce aux ondes des séismes.",
+            "Francis Birch a montré que le noyau est un peu moins dense que du fer pur à la même pression : il contient donc des éléments plus légers.",
+            "Les mouvements du fer liquide produisent le champ magnétique terrestre."
+          ],
+          "ignore": [
+            "Quels éléments légers il contient (soufre, silicium, oxygène, carbone, hydrogène) et en quelles proportions.",
+            "L'âge de la graine solide, et sa température exacte."
+          ],
+          "dur": [
+            "On ne peut pas l'échantillonner : tout vient de mesures indirectes.",
+            "Reproduire en laboratoire les pressions et températures du centre de la Terre est à la limite de ce que l'on sait faire."
+          ],
+          "enjeu": "Comprendre la formation de la Terre, et combien de temps son champ magnétique, qui nous protège, va durer.",
+          "commencer": [
+            "La géophysique et la physique des minéraux.",
+            "Un premier pas : comprendre comment les ondes sismiques révèlent l'intérieur de la Terre.",
+            "Les deux articles ci-dessous : l'article fondateur de Birch, et une revue récente."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1029/JZ057i002p00227"
+          },
+          {
+            "doi": "10.1146/annurev-earth-050212-124007"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The core, at the centre of the Earth, has a liquid outer part and a solid inner core. It is known mainly through earthquake waves.",
+            "Francis Birch showed that the core is slightly less dense than pure iron at the same pressure: it therefore contains lighter elements.",
+            "The motions of liquid iron produce the Earth's magnetic field."
+          ],
+          "ignore": [
+            "Which light elements it contains (sulphur, silicon, oxygen, carbon, hydrogen) and in what proportions.",
+            "The age of the solid inner core, and its exact temperature."
+          ],
+          "dur": [
+            "It cannot be sampled: everything comes from indirect measurements.",
+            "Reproducing in the laboratory the pressures and temperatures of the Earth's centre is at the limit of what can be done."
+          ],
+          "enjeu": "Understanding how the Earth formed, and how long its magnetic field, which protects us, will last.",
+          "commencer": [
+            "Geophysics and mineral physics.",
+            "A first step: understand how seismic waves reveal the interior of the Earth.",
+            "The two articles below: Birch's founding article, and a recent review."
+          ]
+        }
       }
     },
     {
@@ -3448,6 +4758,64 @@
       "nom": {
         "fr": "El Niño",
         "en": "El Niño"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "El Niño",
+          "en": "El Niño–Southern Oscillation"
+        },
+        "fr": {
+          "savoir": [
+            "El Niño est un réchauffement des eaux de surface du Pacifique équatorial, qui revient tous les quelques années ; La Niña est la phase froide.",
+            "Il naît d'une interaction entre l'océan et les vents : des alizés plus faibles laissent l'eau chaude s'étaler vers l'est, ce qui affaiblit encore les vents.",
+            "Ses effets touchent le monde entier : sécheresses, inondations, récoltes, pêche."
+          ],
+          "ignore": [
+            "Pourquoi les épisodes arrivent de façon irrégulière, avec des intensités et des formes très différentes.",
+            "Comment le réchauffement climatique modifiera El Niño.",
+            "Pourquoi les prévisions restent peu fiables plus de quelques mois à l'avance."
+          ],
+          "dur": [
+            "Le système mêle océan et atmosphère à de nombreuses échelles, avec une part de hasard dû à la météo.",
+            "Les relevés précis ne couvrent que quelques dizaines d'épisodes : trop peu pour des statistiques solides."
+          ],
+          "enjeu": "Mieux prévoir les sécheresses et les inondations qui touchent des centaines de millions de personnes.",
+          "commencer": [
+            "L'océanographie et la climatologie.",
+            "Un premier pas : comprendre comment les alizés poussent l'eau chaude vers l'ouest du Pacifique.",
+            "Les deux articles ci-dessous : une revue sur la complexité d'El Niño, et une vue d'ensemble."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/s41586-018-0252-6"
+          },
+          {
+            "doi": "10.1126/science.1132588"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "El Niño is a warming of the surface waters of the equatorial Pacific that returns every few years; La Niña is the cold phase.",
+            "It arises from an interaction between ocean and winds: weaker trade winds let warm water spread east, which weakens the winds further.",
+            "Its effects reach the whole world: droughts, floods, harvests, fisheries."
+          ],
+          "ignore": [
+            "Why episodes arrive irregularly, with very different strengths and patterns.",
+            "How global warming will change El Niño.",
+            "Why forecasts remain unreliable more than a few months ahead."
+          ],
+          "dur": [
+            "The system mixes ocean and atmosphere at many scales, with a share of randomness due to weather.",
+            "Precise records cover only a few dozen episodes: too few for solid statistics."
+          ],
+          "enjeu": "Better forecasting the droughts and floods that affect hundreds of millions of people.",
+          "commencer": [
+            "Oceanography and climatology.",
+            "A first step: understand how the trade winds push warm water to the western Pacific.",
+            "The two articles below: a review of El Niño's complexity, and an overview."
+          ]
+        }
       }
     },
     {

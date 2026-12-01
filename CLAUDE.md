@@ -35,4 +35,4 @@ An open atlas of unresolved questions of science, placed on a measured map of wo
 
 ## Next (see `TODO.md`)
 
-150 questions done, 29 fiches of 150. Remaining: write the other 121 fiches, find named reviewers (needs the author), confirm the licences, set the repository secret for the weekly workflow, analytics without cookies.
+150 questions done, 53 fiches of 150. Remaining: write the other 97 fiches, find named reviewers (needs the author), confirm the licences, set the repository secret for the weekly workflow, analytics without cookies.
