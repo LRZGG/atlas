@@ -65,7 +65,7 @@ Rule: nothing decorative; every effect encodes a datum or a source.
 
 ## Claims and forecasts
 
-- [ ] Deploy the forecast API (`api/README.md`) and set the `FC_API` repository variable. Until then forecasts stay on the device.
+- [~] Deploy the forecast API: Cloudflare Worker + D1, deployed by `.github/workflows/api.yml`. **Author to do**: Cloudflare account with `unknownpedia.org`, secret `CLOUDFLARE_API_TOKEN`, then variable `FC_API` (`api/README.md`). Until then forecasts stay on the device.
 - [ ] Read the primary sources behind each ladder (OpenAI's pages return 403 to our tools; the note on alpo.ge was not readable).
 - [ ] Turn good candidates of `claims-inbox.json` into claims with a ladder each week; resolve forecasts by setting `outcome` in `ia.json`.
 - [ ] Named reviewers (maths, physics, biology) for the ladders: without them "established" only means "as the sources we read say".

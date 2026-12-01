@@ -21,14 +21,18 @@ The site works without it: forecasts then stay on the visitor's device and the p
 5. Medians, not means; nothing shown below 10 participants.
 6. "Unusual activity" flag when more than half of the votes come from devices first seen in the last 24 h and most of those sit at the extremes.
 
-What it cannot stop: a patient attacker who builds a track record on many devices over months, or buys many networks. Without accounts there is no perfect answer. The site shows both numbers and says which one to rely on. Run `node api/test.mjs` to see a simulated 40-device bot burst (raw median pushed to 99 %, weighted estimate held at 20 %).
+What it cannot stop: a patient attacker who builds a track record on many devices over months, or buys many networks. Without accounts there is no perfect answer. The site shows both numbers and says which one to rely on. Run `node api/test.mjs` to see a simulated 40-device bot burst (raw median pushed to 99 %, weighted estimate held at 20 %), and `node api/d1-test.mjs` (Node 22+) to test the D1 storage layer.
 
 ## Deploy on Cloudflare Workers (free tier is enough)
 
-1. Create a KV namespace, bind it as `FC` to a new Worker whose code is `api/worker.js` (with `handler.mjs` and `pow.js` next to it).
-2. Add a secret `FC_SECRET` (any long random string) and a variable `SITE=https://unknownpedia.org`.
-3. Attach the Worker to a first-party hostname, for example `api.unknownpedia.org` (the visitor's browser then never contacts a third-party origin).
-4. In the repository, add the variable `FC_API=https://api.unknownpedia.org` (Settings, Secrets and variables, Actions, Variables). The weekly workflow passes it to the build. For a manual build: `FC_API=https://api.unknownpedia.org BASE=https://unknownpedia.org node build-directions.mjs`.
+Storage is a Cloudflare D1 database (SQLite): strongly consistent, so simultaneous votes are not lost, and 100,000 writes a day on the free tier (Workers KV allows only 1,000, about 200 votes). The workflow `.github/workflows/api.yml` runs the tests, creates the database on its first run, applies `schema.sql`, deploys the Worker on `api.unknownpedia.org` and creates the signing secret `FC_SECRET` once.
+
+One-time setup:
+
+1. Add `unknownpedia.org` to a free Cloudflare account (its name servers move to Cloudflare; GitHub Pages keeps serving the site).
+2. Create an API token with the permissions Workers Scripts Edit and D1 Edit (account), Workers Routes Edit and DNS Edit (zone `unknownpedia.org`). Save it as the repository secret `CLOUDFLARE_API_TOKEN` (Settings, Secrets and variables, Actions). If the token can see several accounts, also add the secret `CLOUDFLARE_ACCOUNT_ID`.
+3. Run the "Forecast API" workflow (Actions tab), then check `https://api.unknownpedia.org/api/challenge`.
+4. Add the repository variable `FC_API=https://api.unknownpedia.org` (same page, Variables tab). The weekly workflow passes it to the build. For a manual build: `FC_API=https://api.unknownpedia.org BASE=https://unknownpedia.org node build-directions.mjs`.
 
 ## Local test
 

@@ -1,0 +1,53 @@
+# Deploys the forecast API (api/) to Cloudflare Workers with a D1 database, on every change to api/ and by hand.
+# One-time setup: repository secret CLOUDFLARE_API_TOKEN (permissions: Workers Scripts Edit, D1 Edit, and for the zone
+# unknownpedia.org: Workers Routes Edit and DNS Edit). If the token can see several accounts, also add the secret CLOUDFLARE_ACCOUNT_ID.
+# Then set the repository VARIABLE FC_API=https://api.unknownpedia.org so the weekly build turns the API on in the site.
+name: Forecast API
+on:
+  push:
+    branches: [main]
+    paths: ["api/**", ".github/workflows/api.yml"]
+  workflow_dispatch:
+concurrency:
+  group: api
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER: npx --yes wrangler@4.45.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: |
+          node test.mjs
+          node d1-test.mjs
+      - name: Skip when Cloudflare is not set up
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::notice::No CLOUDFLARE_API_TOKEN secret, the API is not deployed (see api/README.md)."
+      - name: Create the D1 database if needed
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          id() { $WRANGLER d1 list --json | jq -r '.[] | select(.name=="unknownpedia-api") | .uuid'; }
+          DB=$(id)
+          if [ -z "$DB" ]; then $WRANGLER d1 create unknownpedia-api; DB=$(id); fi
+          test -n "$DB"
+          sed -i "s/DATABASE_ID/$DB/" wrangler.toml
+          $WRANGLER d1 execute unknownpedia-api --remote --yes --file schema.sql
+      - name: Deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: $WRANGLER deploy
+      - name: Create the signing secret once
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          if ! $WRANGLER secret list --format json | jq -e '.[] | select(.name=="FC_SECRET")' > /dev/null; then
+            openssl rand -hex 32 | $WRANGLER secret put FC_SECRET
+          fi

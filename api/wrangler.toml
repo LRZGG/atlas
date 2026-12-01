@@ -1,0 +1,17 @@
+# Cloudflare Worker for the forecast API. Deployed by .github/workflows/api.yml (needs the CLOUDFLARE_API_TOKEN repository secret).
+# The workflow creates the D1 database on first run and fills in database_id below before deploying; nothing here is secret.
+name = "unknownpedia-api"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+workers_dev = false
+
+# First-party hostname: unknownpedia.org must be a zone of the same Cloudflare account.
+routes = [{ pattern = "api.unknownpedia.org", custom_domain = true }]
+
+[vars]
+SITE = "https://unknownpedia.org"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "unknownpedia-api"
+database_id = "DATABASE_ID"
