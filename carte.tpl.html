@@ -473,7 +473,7 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--acc); out
 #mast { grid-row:1; z-index:7; border-bottom:3px double var(--ink); padding-top:6px; }
 #brand { margin-right:auto; font:400 clamp(25px,2.2vw,35px)/1 var(--serif); letter-spacing:-.06em; }
 #mast .ov, #mast #dfbtn, #mast #prbtn, #mast #stbtn, #mast #rndbtn, #colophon .ov, #margin .ov { position:relative; inset:auto; transform:none; }
-#mast #search { flex:0 1 220px; width:auto; max-width:none; }
+#mast #search { flex:0 1 270px; width:auto; max-width:none; }
 #search::before { content:''; position:absolute; width:10px;height:10px;border:1.4px solid var(--ink);border-radius:50%;top:50%;left:2px;transform:translateY(-65%);pointer-events:none; }
 #search::after { content:''; position:absolute; width:6px;height:1px;left:11px;top:calc(50% + 4px);background:var(--ink);transform:rotate(48deg);pointer-events:none; }
 #sq { background:transparent; border:0; border-bottom:1px solid var(--rule); padding:8px 20px; font-size:15px; letter-spacing:0; }
@@ -2347,7 +2347,7 @@ function draw(dt) {
     for (const r of DOMC.runs) { ctx.globalAlpha = al * (litDomain<0 || litDomain===r.d ? .95 : .27); ctx.lineWidth = litDomain===r.d ? 2 : .8; const g = .012; ctx.beginPath(); ctx.arc(hc[0], hc[1], R, r.a0 + g, r.a1 - g); ctx.stroke();
       for (const e of [r.a0 + g, r.a1 - g]) { const c = Math.cos(e), n = Math.sin(e); ctx.beginPath(); ctx.moveTo(hc[0] + (R - 4) * c, hc[1] + (R - 4) * n); ctx.lineTo(hc[0] + (R + 5) * c, hc[1] + (R + 5) * n); ctx.stroke(); }
       if (DOMC.best[r.d] !== r) continue; const mid = (r.a0 + r.a1) / 2, txt = loc(DATA.D[r.d]).toUpperCase(); let sz = size, ws; const meas = () => { ctx.font = `${sz}px "IM Fell DW Pica", serif`; ws = [...txt].map(c => ctx.measureText(c).width + sz * .25); return ws.reduce((a, b) => a + b, 0) - sz * .25; };
-      let tot = meas(); const arc = (r.a1 - r.a0 - .06) * (R + 12); if (tot > arc) { sz = Math.max(10, sz * arc / tot); tot = meas(); }
+      let tot = meas(); const arc = (r.a1 - r.a0 - .06) * (R + 12); if (tot > arc) { sz = Math.max(10, sz * arc / tot); tot = meas(); } if (tot > arc * 1.04) continue; // too long for its run (small screens): skip rather than overlap the next domain's name
       const up = Math.sin(mid) <= 0, rt = up ? R + 10 : R + 10 + sz * .7; let th = mid + (up ? -1 : 1) * tot / 2 / rt;
       for (let i = 0; i < ws.length; i++) { const step = ws[i] / rt, m2 = th + (up ? 1 : -1) * step / 2; ctx.save(); ctx.translate(hc[0] + rt * Math.cos(m2), hc[1] + rt * Math.sin(m2)); ctx.rotate(m2 + (up ? Math.PI / 2 : -Math.PI / 2)); ctx.fillText([...txt][i], 0, 0); ctx.restore(); th += (up ? 1 : -1) * step; } }
     ctx.restore(); } }
