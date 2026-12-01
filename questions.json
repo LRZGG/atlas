@@ -334,6 +334,62 @@
       "nom": {
         "fr": "Peu de gènes",
         "en": "So few genes"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Génome humain",
+          "en": "Human genome"
+        },
+        "fr": {
+          "savoir": [
+            "Le séquençage du génome humain a montré que nous avons bien moins de gènes codant des protéines qu'on ne le pensait, à peu près autant qu'une petite plante à fleurs.",
+            "La complexité vient en grande partie de la régulation : quand, où et en quelle quantité chaque gène est exprimé, et comment ses messages sont découpés de plusieurs façons.",
+            "Le projet ENCODE a montré qu'une grande partie de l'ADN, en dehors des gènes, porte des signaux biochimiques liés à la régulation."
+          ],
+          "ignore": [
+            "Quelle part de ces régions non codantes a réellement une fonction, et laquelle n'est que du bruit.",
+            "Comment le réseau de régulation produit des centaines de types de cellules différents à partir du même génome."
+          ],
+          "dur": [
+            "Une activité biochimique mesurée ne prouve pas une fonction utile à l'organisme.",
+            "Les régulations agissent souvent à distance et en combinaison, ce qui les rend difficiles à cartographier."
+          ],
+          "enjeu": "Comprendre comment le génome fabrique un organisme, et pourquoi tant de variations liées aux maladies se trouvent hors des gènes.",
+          "commencer": [
+            "La génomique et la biologie moléculaire.",
+            "Un premier pas : comprendre la différence entre un gène et sa régulation.",
+            "Les deux articles ci-dessous : la séquence achevée du génome humain, et l'encyclopédie de ses éléments fonctionnels."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature03001"
+          },
+          {
+            "doi": "10.1038/nature11247"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Sequencing the human genome showed that we have far fewer protein-coding genes than expected, about as many as a small flowering plant.",
+            "Much of the complexity comes from regulation: when, where and how much each gene is expressed, and how its messages are spliced in several ways.",
+            "The ENCODE project showed that a large part of the DNA outside genes carries biochemical signals linked to regulation."
+          ],
+          "ignore": [
+            "How much of these non-coding regions really has a function, and how much is just noise.",
+            "How the regulatory network produces hundreds of different cell types from the same genome."
+          ],
+          "dur": [
+            "A measured biochemical activity does not prove a function useful to the organism.",
+            "Regulation often acts at a distance and in combination, which makes it hard to map."
+          ],
+          "enjeu": "Understanding how the genome builds an organism, and why so many disease-linked variants lie outside genes.",
+          "commencer": [
+            "Genomics and molecular biology.",
+            "A first step: understand the difference between a gene and its regulation.",
+            "The two articles below: the finished sequence of the human genome, and the encyclopedia of its functional elements."
+          ]
+        }
       }
     },
     {
@@ -355,6 +411,64 @@
       "nom": {
         "fr": "Génétique et santé",
         "en": "Genetics and health"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Étude d'association pangénomique",
+          "en": "Genome-wide association study"
+        },
+        "fr": {
+          "savoir": [
+            "Les études d'association pangénomiques comparent le génome de très nombreuses personnes, malades et non malades, pour repérer les variations liées à une maladie.",
+            "Elles ont trouvé des milliers de variations associées aux maladies courantes (diabète, maladies du cœur, troubles psychiatriques), chacune avec un effet très faible.",
+            "Mises ensemble, ces variations expliquent souvent moins que ce que prévoient les études de jumeaux : c'est le problème de « l'héritabilité manquante »."
+          ],
+          "ignore": [
+            "Où se cache le reste de l'héritabilité : variations rares, interactions entre gènes, effets de l'environnement, ou estimations trop élevées au départ.",
+            "Comment une variation donnée agit dans le corps pour augmenter le risque.",
+            "Dans quelle mesure les scores de risque génétique servent vraiment à la prévention individuelle."
+          ],
+          "dur": [
+            "Les effets sont minuscules et nombreux, et il faut des cohortes immenses pour les détecter.",
+            "La plupart des cohortes sont d'ascendance européenne, ce qui limite la portée des résultats."
+          ],
+          "enjeu": "Prévoir et prévenir les maladies courantes, et comprendre leurs mécanismes.",
+          "commencer": [
+            "La génétique humaine, l'épidémiologie et les statistiques.",
+            "Un premier pas : comprendre ce qu'est l'héritabilité, et ce qu'elle ne dit pas.",
+            "Les deux articles ci-dessous : le problème de l'héritabilité manquante, et un bilan de ces études."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature08494"
+          },
+          {
+            "doi": "10.1016/j.ajhg.2017.06.005"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Genome-wide association studies compare the genomes of very many people, ill and healthy, to spot variants linked to a disease.",
+            "They have found thousands of variants associated with common diseases (diabetes, heart disease, psychiatric disorders), each with a very small effect.",
+            "Taken together, these variants often explain less than twin studies predict: this is the “missing heritability” problem."
+          ],
+          "ignore": [
+            "Where the rest of the heritability hides: rare variants, interactions between genes, environmental effects, or estimates that were too high to begin with.",
+            "How a given variant acts in the body to raise risk.",
+            "How far genetic risk scores are really useful for individual prevention."
+          ],
+          "dur": [
+            "Effects are tiny and numerous, and huge cohorts are needed to detect them.",
+            "Most cohorts are of European ancestry, which limits the reach of the results."
+          ],
+          "enjeu": "Predicting and preventing common diseases, and understanding their mechanisms.",
+          "commencer": [
+            "Human genetics, epidemiology and statistics.",
+            "A first step: understand what heritability is, and what it does not say.",
+            "The two articles below: the missing heritability problem, and a review of these studies."
+          ]
+        }
       }
     },
     {
@@ -375,6 +489,62 @@
       "nom": {
         "fr": "Unification de la physique",
         "en": "Unifying physics"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Gravité quantique",
+          "en": "Quantum gravity"
+        },
+        "fr": {
+          "savoir": [
+            "La relativité générale décrit la gravité comme une courbure de l'espace-temps ; la mécanique quantique décrit les autres forces. Chacune marche très bien dans son domaine.",
+            "Les deux théories deviennent incompatibles dans des situations extrêmes, comme le centre d'un trou noir ou le tout début de l'univers.",
+            "Plusieurs pistes existent, dont la théorie des cordes et la gravité quantique à boucles. Juan Maldacena a trouvé une correspondance précise entre une théorie avec gravité et une théorie sans gravité."
+          ],
+          "ignore": [
+            "Quelle théorie, s'il y en a une, décrit correctement la gravité à l'échelle quantique.",
+            "Si l'espace et le temps sont fondamentaux, ou s'ils émergent de quelque chose de plus profond."
+          ],
+          "dur": [
+            "Les effets attendus n'apparaissent qu'à des énergies immensément supérieures à celles des accélérateurs.",
+            "Aucune des théories candidates n'a encore fait de prédiction testable qui la distingue des autres."
+          ],
+          "enjeu": "Comprendre les trous noirs, le Big Bang et la nature de l'espace-temps.",
+          "commencer": [
+            "La physique théorique et les mathématiques.",
+            "Un premier pas : comprendre pourquoi la gravité est une géométrie en relativité générale.",
+            "Les deux articles ci-dessous : une revue de la gravité quantique à boucles, et la correspondance de Maldacena."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.12942/lrr-2008-5"
+          },
+          {
+            "doi": "10.1023/A:1026654312961"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "General relativity describes gravity as a curvature of spacetime; quantum mechanics describes the other forces. Each works very well in its own domain.",
+            "The two theories become incompatible in extreme situations, such as the centre of a black hole or the very beginning of the universe.",
+            "Several routes exist, including string theory and loop quantum gravity. Juan Maldacena found a precise correspondence between a theory with gravity and one without."
+          ],
+          "ignore": [
+            "Which theory, if any, correctly describes gravity at the quantum scale.",
+            "Whether space and time are fundamental, or emerge from something deeper."
+          ],
+          "dur": [
+            "The expected effects appear only at energies immensely higher than those of accelerators.",
+            "None of the candidate theories has yet made a testable prediction that sets it apart from the others."
+          ],
+          "enjeu": "Understanding black holes, the Big Bang and the nature of spacetime.",
+          "commencer": [
+            "Theoretical physics and mathematics.",
+            "A first step: understand why gravity is geometry in general relativity.",
+            "The two articles below: a review of loop quantum gravity, and Maldacena's correspondence."
+          ]
+        }
       }
     },
     {
@@ -469,6 +639,62 @@
       "nom": {
         "fr": "Régénération des organes",
         "en": "Organ regeneration"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Régénération (biologie)",
+          "en": "Regeneration (biology)"
+        },
+        "fr": {
+          "savoir": [
+            "Les planaires, les salamandres ou les poissons-zèbres peuvent refaire des organes entiers ; les mammifères ne régénèrent bien que quelques tissus, comme le foie ou la peau.",
+            "Chez la salamandre, une masse de cellules appelée blastème se forme au niveau de la blessure et reconstruit le membre manquant.",
+            "Les souris épineuses africaines régénèrent leur peau sans cicatrice, ce qui montre que certains mammifères en sont capables."
+          ],
+          "ignore": [
+            "Pourquoi la plupart des mammifères cicatrisent au lieu de régénérer, et si cette capacité perdue peut être réveillée.",
+            "Comment les cellules savent quelle partie du corps elles doivent reconstruire."
+          ],
+          "dur": [
+            "La régénération mobilise à la fois l'immunité, les nerfs, la mémoire de position des cellules et la croissance, qui interagissent.",
+            "Les animaux les plus doués sont éloignés de nous, et leurs outils génétiques sont moins développés."
+          ],
+          "enjeu": "Réparer des organes ou des membres chez l'humain, et comprendre le lien entre régénération et cancer.",
+          "commencer": [
+            "La biologie du développement et la médecine régénérative.",
+            "Un premier pas : comprendre ce qu'est un blastème.",
+            "Les deux articles ci-dessous : une revue sur les bases cellulaires de la régénération, et la régénération chez la souris épineuse."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1016/j.devcel.2011.06.016"
+          },
+          {
+            "doi": "10.1038/nature11499"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Planarians, salamanders and zebrafish can rebuild whole organs; mammals regenerate only a few tissues well, such as the liver or skin.",
+            "In the salamander, a mass of cells called a blastema forms at the wound and rebuilds the missing limb.",
+            "African spiny mice regenerate their skin without scarring, which shows that some mammals are capable of it."
+          ],
+          "ignore": [
+            "Why most mammals scar instead of regenerating, and whether this lost ability can be reawakened.",
+            "How cells know which part of the body they must rebuild."
+          ],
+          "dur": [
+            "Regeneration involves immunity, nerves, cells' memory of position and growth, all interacting.",
+            "The most gifted animals are distant from us, and their genetic tools are less developed."
+          ],
+          "enjeu": "Repairing organs or limbs in humans, and understanding the link between regeneration and cancer.",
+          "commencer": [
+            "Developmental biology and regenerative medicine.",
+            "A first step: understand what a blastema is.",
+            "The two articles below: a review of the cellular basis of regeneration, and regeneration in the spiny mouse."
+          ]
+        }
       }
     },
     {
@@ -495,6 +721,64 @@
       "nom": {
         "fr": "Reprogrammer les cellules",
         "en": "Reprogramming cells"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Cellule souche pluripotente induite",
+          "en": "Induced pluripotent stem cell"
+        },
+        "fr": {
+          "savoir": [
+            "En 2006, Shinya Yamanaka a montré qu'en activant quatre gènes, on peut ramener une cellule de peau de souris à un état embryonnaire, capable de devenir n'importe quelle cellule.",
+            "En 2010, une équipe de Stanford a transformé directement des cellules de peau en neurones, sans passer par cet état embryonnaire.",
+            "L'identité d'une cellule adulte n'est donc pas figée : elle est maintenue en permanence par un réseau de régulation."
+          ],
+          "ignore": [
+            "Pourquoi la reprogrammation marche si mal : seule une petite partie des cellules y parvient.",
+            "Si les cellules obtenues sont vraiment équivalentes aux cellules naturelles, et sans danger une fois greffées.",
+            "Comment l'âge d'une cellule est effacé, ou non, pendant la reprogrammation."
+          ],
+          "dur": [
+            "Le processus passe par de nombreux états intermédiaires difficiles à suivre.",
+            "Les cellules reprogrammées peuvent garder une mémoire de leur origine ou former des tumeurs."
+          ],
+          "enjeu": "Produire des cellules de remplacement à partir du patient lui-même, et étudier les maladies dans une boîte de culture.",
+          "commencer": [
+            "La biologie cellulaire et la médecine régénérative.",
+            "Un premier pas : comprendre ce qu'est un facteur de transcription.",
+            "Les deux articles ci-dessous : la découverte de Yamanaka, et la conversion directe en neurones."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1016/j.cell.2006.07.024"
+          },
+          {
+            "doi": "10.1038/nature08797"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "In 2006, Shinya Yamanaka showed that by switching on four genes, a mouse skin cell can be brought back to an embryonic state, able to become any cell.",
+            "In 2010, a Stanford team turned skin cells directly into neurons, without going through that embryonic state.",
+            "The identity of an adult cell is therefore not fixed: it is constantly maintained by a regulatory network."
+          ],
+          "ignore": [
+            "Why reprogramming works so poorly: only a small fraction of cells succeed.",
+            "Whether the cells obtained are truly equivalent to natural cells, and safe once grafted.",
+            "How a cell's age is erased, or not, during reprogramming."
+          ],
+          "dur": [
+            "The process goes through many intermediate states that are hard to follow.",
+            "Reprogrammed cells may keep a memory of their origin or form tumours."
+          ],
+          "enjeu": "Producing replacement cells from the patients themselves, and studying diseases in a dish.",
+          "commencer": [
+            "Cell biology and regenerative medicine.",
+            "A first step: understand what a transcription factor is.",
+            "The two articles below: Yamanaka's discovery, and the direct conversion into neurons."
+          ]
+        }
       }
     },
     {
@@ -515,6 +799,62 @@
       "nom": {
         "fr": "De la cellule à la plante",
         "en": "From cell to plant"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Totipotence",
+          "en": "Plant tissue culture"
+        },
+        "fr": {
+          "savoir": [
+            "Chez beaucoup de plantes, un morceau de feuille ou de tige mis en culture peut reformer une plante entière : c'est la base du bouturage et de la culture in vitro.",
+            "Les jardiniers et les biologistes savent depuis longtemps piloter ce processus avec deux hormones, l'auxine et la cytokinine.",
+            "Le tissu qui se forme d'abord, le cal, ressemble à l'extrémité d'une racine : la régénération emprunte une voie du développement normal."
+          ],
+          "ignore": [
+            "Comment une cellule spécialisée « décide » de redevenir capable de tout refaire.",
+            "Pourquoi certaines espèces ou variétés se régénèrent bien et d'autres presque pas."
+          ],
+          "dur": [
+            "Le processus dépend de nombreux signaux qui varient selon l'espèce, le tissu et les conditions de culture.",
+            "On observe le résultat final, mais les premières étapes concernent peu de cellules et sont difficiles à suivre."
+          ],
+          "enjeu": "Multiplier et améliorer les plantes cultivées, et comprendre la plasticité des cellules en général.",
+          "commencer": [
+            "La biologie végétale et la biologie du développement.",
+            "Un premier pas : comprendre le rôle de l'auxine et de la cytokinine.",
+            "Les deux articles ci-dessous : une revue sur le cal, et la voie racinaire de la régénération."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1105/tpc.113.116053"
+          },
+          {
+            "doi": "10.1016/j.devcel.2010.02.004"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "In many plants, a piece of leaf or stem placed in culture can re-form a whole plant: this is the basis of cuttings and in vitro culture.",
+            "Gardeners and biologists have long steered this process with two hormones, auxin and cytokinin.",
+            "The tissue that forms first, the callus, resembles a root tip: regeneration borrows a path from normal development."
+          ],
+          "ignore": [
+            "How a specialised cell “decides” to become able to rebuild everything again.",
+            "Why some species or varieties regenerate well and others hardly at all."
+          ],
+          "dur": [
+            "The process depends on many signals that vary with species, tissue and culture conditions.",
+            "The final result is seen, but the first steps involve few cells and are hard to follow."
+          ],
+          "enjeu": "Propagating and improving crops, and understanding the plasticity of cells in general.",
+          "commencer": [
+            "Plant biology and developmental biology.",
+            "A first step: understand the roles of auxin and cytokinin.",
+            "The two articles below: a review of the callus, and the root pathway of regeneration."
+          ]
+        }
       }
     },
     {
@@ -535,6 +875,62 @@
       "nom": {
         "fr": "Intérieur de la Terre",
         "en": "Earth's interior"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Structure interne de la Terre",
+          "en": "Internal structure of Earth"
+        },
+        "fr": {
+          "savoir": [
+            "La Terre est faite de couches : croûte, manteau rocheux, noyau liquide puis solide. On les a découvertes grâce aux ondes des séismes qui les traversent.",
+            "Le modèle PREM d'Adam Dziewonski et Don Anderson donne depuis 1981 la densité et la vitesse des ondes à chaque profondeur.",
+            "La tomographie sismique révèle des structures dans le manteau, comme de larges panaches qui montent de sa base sous des points chauds tels qu'Hawaï."
+          ],
+          "ignore": [
+            "Comment le manteau circule exactement, et si sa convection mélange tout ou garde des couches séparées.",
+            "La nature des deux énormes zones à faible vitesse sismique à la base du manteau, sous l'Afrique et le Pacifique."
+          ],
+          "dur": [
+            "On ne peut pas aller voir : le forage le plus profond n'atteint qu'une petite fraction de la croûte.",
+            "Les séismes et les stations sismiques sont mal répartis, surtout sous les océans."
+          ],
+          "enjeu": "Comprendre la tectonique des plaques, les volcans et le champ magnétique terrestre.",
+          "commencer": [
+            "La géophysique et la sismologie.",
+            "Un premier pas : comprendre comment les ondes sismiques se réfractent dans la Terre.",
+            "Les deux articles ci-dessous : le modèle de référence PREM, et les panaches sous les points chauds."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1016/0031-9201(81)90046-7"
+          },
+          {
+            "doi": "10.1038/nature14876"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The Earth is made of layers: crust, rocky mantle, liquid then solid core. They were discovered through earthquake waves passing through them.",
+            "Adam Dziewonski and Don Anderson's PREM model has given, since 1981, the density and wave speed at each depth.",
+            "Seismic tomography reveals structures in the mantle, such as broad plumes rising from its base beneath hotspots like Hawaii."
+          ],
+          "ignore": [
+            "How exactly the mantle flows, and whether its convection mixes everything or keeps separate layers.",
+            "The nature of the two huge zones of low seismic speed at the base of the mantle, beneath Africa and the Pacific."
+          ],
+          "dur": [
+            "No one can go there: the deepest borehole reaches only a small fraction of the crust.",
+            "Earthquakes and seismic stations are unevenly spread, especially beneath the oceans."
+          ],
+          "enjeu": "Understanding plate tectonics, volcanoes and the Earth's magnetic field.",
+          "commencer": [
+            "Geophysics and seismology.",
+            "A first step: understand how seismic waves bend inside the Earth.",
+            "The two articles below: the PREM reference model, and plumes beneath hotspots."
+          ]
+        }
       }
     },
     {
@@ -555,6 +951,62 @@
       "nom": {
         "fr": "Vie ailleurs",
         "en": "Life elsewhere"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Vie extraterrestre",
+          "en": "Extraterrestrial life"
+        },
+        "fr": {
+          "savoir": [
+            "On connaît aujourd'hui des milliers de planètes autour d'autres étoiles, dont certaines à une distance où l'eau pourrait être liquide.",
+            "On cherche la vie de deux façons : des traces chimiques dans l'atmosphère des planètes (biosignatures), et des signaux artificiels (programme SETI).",
+            "Dans le système solaire, Mars et des lunes à océan caché comme Europe ou Encelade sont des cibles."
+          ],
+          "ignore": [
+            "Si la vie apparaît facilement là où les conditions le permettent, ou si elle est rarissime.",
+            "Quels signes seraient vraiment convaincants, sans explication non biologique possible."
+          ],
+          "dur": [
+            "Les planètes lointaines sont minuscules et noyées dans la lumière de leur étoile.",
+            "Avec un seul exemple de vie, il est difficile de savoir ce qui est général et ce qui est propre à la Terre."
+          ],
+          "enjeu": "Savoir si nous sommes seuls, l'une des plus vieilles questions de l'humanité.",
+          "commencer": [
+            "L'astrobiologie, l'astronomie et la chimie.",
+            "Un premier pas : comprendre comment on analyse la lumière d'une atmosphère lointaine.",
+            "Les deux articles ci-dessous : une revue des biosignatures, et une revue du programme SETI."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1089/ast.2017.1729"
+          },
+          {
+            "doi": "10.1146/annurev.astro.39.1.511"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Thousands of planets are now known around other stars, some at a distance where water could be liquid.",
+            "Life is sought in two ways: chemical traces in planetary atmospheres (biosignatures), and artificial signals (the SETI programme).",
+            "In the solar system, Mars and moons with hidden oceans such as Europa or Enceladus are targets."
+          ],
+          "ignore": [
+            "Whether life appears easily where conditions allow, or is extremely rare.",
+            "Which signs would be truly convincing, with no possible non-biological explanation."
+          ],
+          "dur": [
+            "Distant planets are tiny and drowned in the light of their star.",
+            "With a single example of life, it is hard to know what is general and what is specific to Earth."
+          ],
+          "enjeu": "Knowing whether we are alone, one of humanity's oldest questions.",
+          "commencer": [
+            "Astrobiology, astronomy and chemistry.",
+            "A first step: understand how the light of a distant atmosphere is analysed.",
+            "The two articles below: a review of biosignatures, and a review of the SETI programme."
+          ]
+        }
       }
     },
     {
@@ -655,6 +1107,62 @@
       "nom": {
         "fr": "Diversité des espèces",
         "en": "Species diversity"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Biodiversité",
+          "en": "Latitudinal gradients in species diversity"
+        },
+        "fr": {
+          "savoir": [
+            "Le nombre d'espèces varie énormément d'un endroit à l'autre : la forêt tropicale en abrite beaucoup plus que la toundra.",
+            "La tendance la plus générale est le gradient latitudinal : la diversité augmente de façon nette des pôles vers l'équateur, pour la plupart des groupes.",
+            "De nombreuses explications existent : énergie disponible, stabilité du climat, âge des milieux, vitesse d'apparition et de disparition des espèces."
+          ],
+          "ignore": [
+            "Quelles causes dominent, et si elles sont les mêmes pour tous les groupes et toutes les régions.",
+            "Comment prévoir le nombre d'espèces d'un lieu à partir de ses conditions."
+          ],
+          "dur": [
+            "Les hypothèses prédisent souvent les mêmes tendances et sont difficiles à départager.",
+            "Une grande partie des espèces, surtout tropicales et microscopiques, n'est pas encore décrite."
+          ],
+          "enjeu": "Protéger la biodiversité, et prévoir comment elle réagira au changement climatique.",
+          "commencer": [
+            "L'écologie, la biogéographie et la biologie évolutive.",
+            "Un premier pas : comprendre comment on mesure la diversité d'un lieu.",
+            "Les deux articles ci-dessous : la généralité du gradient latitudinal, et une synthèse sur ses causes évolutives."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1086/381004"
+          },
+          {
+            "doi": "10.1111/j.1461-0248.2007.01020.x"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The number of species varies enormously from place to place: tropical forest holds many more than tundra.",
+            "The most general trend is the latitudinal gradient: diversity rises clearly from the poles to the equator, for most groups.",
+            "Many explanations exist: available energy, climate stability, age of habitats, rates at which species appear and disappear."
+          ],
+          "ignore": [
+            "Which causes dominate, and whether they are the same for all groups and all regions.",
+            "How to predict the number of species in a place from its conditions."
+          ],
+          "dur": [
+            "Hypotheses often predict the same trends and are hard to tell apart.",
+            "A large share of species, especially tropical and microscopic ones, is not yet described."
+          ],
+          "enjeu": "Protecting biodiversity, and predicting how it will react to climate change.",
+          "commencer": [
+            "Ecology, biogeography and evolutionary biology.",
+            "A first step: understand how the diversity of a place is measured.",
+            "The two articles below: the generality of the latitudinal gradient, and a synthesis of its evolutionary causes."
+          ]
+        }
       }
     },
     {
@@ -675,6 +1183,62 @@
       "nom": {
         "fr": "Ce qui nous rend humains",
         "en": "What makes us human"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Évolution humaine",
+          "en": "Human evolution"
+        },
+        "fr": {
+          "savoir": [
+            "La comparaison des génomes de l'humain et du chimpanzé montre qu'ils sont très proches ; les différences se comptent pourtant en millions de positions.",
+            "Certaines régions, très stables chez les autres mammifères, ont changé rapidement dans la lignée humaine ; plusieurs sont actives dans le cerveau en développement.",
+            "Des changements dans la régulation des gènes, plus que dans les gènes eux-mêmes, semblent jouer un grand rôle."
+          ],
+          "ignore": [
+            "Quelles différences génétiques expliquent vraiment le langage, la taille du cerveau ou la culture.",
+            "Comment de petits changements de régulation produisent de grands effets sur le développement."
+          ],
+          "dur": [
+            "La plupart des différences sont neutres : il faut trouver les rares qui comptent.",
+            "On ne peut pas tester leurs effets directement chez l'humain ; les modèles cellulaires et animaux sont imparfaits."
+          ],
+          "enjeu": "Comprendre ce qui fait notre espèce, et l'origine de maladies propres à l'humain.",
+          "commencer": [
+            "La génomique comparative et l'anthropologie biologique.",
+            "Un premier pas : comprendre comment on compare deux génomes.",
+            "Les deux articles ci-dessous : le génome du chimpanzé, et une région qui a évolué très vite chez l'humain."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature04072"
+          },
+          {
+            "doi": "10.1038/nature05113"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Comparing the human and chimpanzee genomes shows they are very close; the differences still number in the millions of positions.",
+            "Some regions, very stable in other mammals, changed rapidly in the human lineage; several are active in the developing brain.",
+            "Changes in gene regulation, more than in the genes themselves, seem to play a large role."
+          ],
+          "ignore": [
+            "Which genetic differences really explain language, brain size or culture.",
+            "How small regulatory changes produce large effects on development."
+          ],
+          "dur": [
+            "Most differences are neutral: the rare ones that matter must be found.",
+            "Their effects cannot be tested directly in humans; cell and animal models are imperfect."
+          ],
+          "enjeu": "Understanding what makes our species, and the origin of diseases specific to humans.",
+          "commencer": [
+            "Comparative genomics and biological anthropology.",
+            "A first step: understand how two genomes are compared.",
+            "The two articles below: the chimpanzee genome, and a region that evolved very fast in humans."
+          ]
+        }
       }
     },
     {
@@ -769,6 +1333,67 @@
       "nom": {
         "fr": "Coopération",
         "en": "Cooperation"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Altruisme (biologie)",
+          "en": "Altruism (biology)"
+        },
+        "fr": {
+          "savoir": [
+            "William Hamilton a montré qu'aider un parent peut être favorisé par la sélection, car le parent porte une partie des mêmes gènes : c'est la sélection de parentèle.",
+            "Entre individus non apparentés, la réciprocité peut suffire : Robert Axelrod et Hamilton l'ont illustré avec le dilemme du prisonnier répété.",
+            "D'autres mécanismes ont été proposés : réputation, punition des tricheurs, structure des populations."
+          ],
+          "ignore": [
+            "Comment la coopération à grande échelle entre inconnus, propre à l'humain, s'est mise en place.",
+            "Quelle est la part de chaque mécanisme dans la nature, et comment ils interagissent.",
+            "Comment la coopération a permis les grandes transitions de l'évolution, comme les organismes à plusieurs cellules."
+          ],
+          "dur": [
+            "Les modèles mathématiques sont nombreux et leurs prédictions difficiles à tester sur le terrain.",
+            "Chez l'humain, gènes et culture s'entremêlent."
+          ],
+          "enjeu": "Comprendre les sociétés animales et humaines, et ce qui maintient la coopération face aux tricheurs.",
+          "commencer": [
+            "La biologie évolutive, l'écologie comportementale et la théorie des jeux.",
+            "Un premier pas : jouer au dilemme du prisonnier répété.",
+            "Les articles ci-dessous : la sélection de parentèle, l'évolution de la coopération, et cinq règles pour la coopération."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1016/0022-5193(64)90038-4"
+          },
+          {
+            "doi": "10.1126/science.7466396"
+          },
+          {
+            "doi": "10.1126/science.1133755"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "William Hamilton showed that helping a relative can be favoured by selection, since the relative carries some of the same genes: this is kin selection.",
+            "Between unrelated individuals, reciprocity can be enough: Robert Axelrod and Hamilton illustrated it with the repeated prisoner's dilemma.",
+            "Other mechanisms have been proposed: reputation, punishment of cheaters, population structure."
+          ],
+          "ignore": [
+            "How large-scale cooperation between strangers, typical of humans, came about.",
+            "How much each mechanism contributes in nature, and how they interact.",
+            "How cooperation enabled the major transitions of evolution, such as multicellular organisms."
+          ],
+          "dur": [
+            "Mathematical models are numerous and their predictions hard to test in the field.",
+            "In humans, genes and culture are intertwined."
+          ],
+          "enjeu": "Understanding animal and human societies, and what keeps cooperation going against cheaters.",
+          "commencer": [
+            "Evolutionary biology, behavioural ecology and game theory.",
+            "A first step: play the repeated prisoner's dilemma.",
+            "The articles below: kin selection, the evolution of cooperation, and five rules for cooperation."
+          ]
+        }
       }
     },
     {
@@ -790,6 +1415,62 @@
       "nom": {
         "fr": "Masse de données biologiques",
         "en": "Mass of biological data"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Biologie des systèmes",
+          "en": "Systems biology"
+        },
+        "fr": {
+          "savoir": [
+            "La biologie produit d'immenses quantités de données : génomes, expression des gènes, protéines, images de cellules.",
+            "La biologie des systèmes cherche à relier ces données dans des modèles qui expliquent le fonctionnement d'un organisme entier.",
+            "Un premier modèle informatique complet d'une cellule, une bactérie très simple, a été publié en 2012."
+          ],
+          "ignore": [
+            "Comment passer des listes de molécules à une compréhension des fonctions, des tissus et des organismes.",
+            "Si les modèles d'apprentissage automatique peuvent produire de vraies explications, et pas seulement des prédictions."
+          ],
+          "dur": [
+            "Les données sont bruitées, hétérogènes et mesurées dans des conditions différentes.",
+            "Le vivant est organisé sur de nombreuses échelles, de la molécule à l'organisme, qui interagissent."
+          ],
+          "enjeu": "Comprendre et soigner des maladies complexes, et prédire l'effet d'un médicament ou d'une mutation.",
+          "commencer": [
+            "La bioinformatique, la modélisation et la biologie moléculaire.",
+            "Un premier pas : comprendre ce qu'est un réseau de régulation génétique.",
+            "Les deux articles ci-dessous : une vue d'ensemble de la biologie des systèmes, et le premier modèle d'une cellule entière."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1126/science.1069492"
+          },
+          {
+            "doi": "10.1016/j.cell.2012.05.044"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Biology produces immense amounts of data: genomes, gene expression, proteins, cell images.",
+            "Systems biology tries to connect these data in models that explain how a whole organism works.",
+            "A first complete computer model of a cell, a very simple bacterium, was published in 2012."
+          ],
+          "ignore": [
+            "How to go from lists of molecules to an understanding of functions, tissues and organisms.",
+            "Whether machine-learning models can produce real explanations, not just predictions."
+          ],
+          "dur": [
+            "Data are noisy, heterogeneous and measured under different conditions.",
+            "Living things are organised on many interacting scales, from molecule to organism."
+          ],
+          "enjeu": "Understanding and treating complex diseases, and predicting the effect of a drug or a mutation.",
+          "commencer": [
+            "Bioinformatics, modelling and molecular biology.",
+            "A first step: understand what a gene regulatory network is.",
+            "The two articles below: an overview of systems biology, and the first model of a whole cell."
+          ]
+        }
       }
     },
     {
@@ -811,6 +1492,62 @@
       "nom": {
         "fr": "Auto-assemblage",
         "en": "Self-assembly"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Auto-assemblage",
+          "en": "Self-assembly"
+        },
+        "fr": {
+          "savoir": [
+            "Dans les cellules, des molécules s'assemblent seules en structures complexes : membranes, virus, fibres, machines moléculaires.",
+            "Les chimistes savent faire de même pour des structures plus simples, en concevant des molécules qui se reconnaissent et s'emboîtent, ce qu'a développé Jean-Marie Lehn avec la chimie supramoléculaire.",
+            "L'ADN est utilisé comme matériau de construction (« origami d'ADN ») pour fabriquer des formes précises à l'échelle du nanomètre."
+          ],
+          "ignore": [
+            "Jusqu'où l'on peut programmer l'auto-assemblage pour obtenir des structures aussi complexes et fonctionnelles que celles du vivant.",
+            "Comment créer des systèmes qui s'assemblent, se réparent et se reproduisent hors équilibre, en consommant de l'énergie comme les cellules."
+          ],
+          "dur": [
+            "Les forces en jeu sont faibles et nombreuses ; de petites erreurs se propagent.",
+            "Le vivant utilise des assemblages dynamiques qui consomment de l'énergie, bien plus difficiles à concevoir que des structures figées."
+          ],
+          "enjeu": "Fabriquer de nouveaux matériaux, des médicaments ciblés et des nanomachines, et comprendre l'origine de la vie.",
+          "commencer": [
+            "La chimie, la physique et les nanotechnologies.",
+            "Un premier pas : comprendre comment les savons forment spontanément des bulles et des membranes.",
+            "Les deux articles ci-dessous : l'auto-assemblage à toutes les échelles, et la vision de Lehn vers la matière complexe."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1126/science.1070821"
+          },
+          {
+            "doi": "10.1126/science.1071063"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "In cells, molecules assemble by themselves into complex structures: membranes, viruses, fibres, molecular machines.",
+            "Chemists can do the same for simpler structures, by designing molecules that recognise and fit each other, as Jean-Marie Lehn developed with supramolecular chemistry.",
+            "DNA is used as a building material (“DNA origami”) to make precise shapes at the nanometre scale."
+          ],
+          "ignore": [
+            "How far self-assembly can be programmed to obtain structures as complex and functional as those of living things.",
+            "How to create systems that assemble, repair and reproduce out of equilibrium, consuming energy like cells."
+          ],
+          "dur": [
+            "The forces at play are weak and numerous; small errors propagate.",
+            "Living things use dynamic assemblies that consume energy, far harder to design than static structures."
+          ],
+          "enjeu": "Making new materials, targeted drugs and nanomachines, and understanding the origin of life.",
+          "commencer": [
+            "Chemistry, physics and nanotechnology.",
+            "A first step: understand how soaps spontaneously form bubbles and membranes.",
+            "The two articles below: self-assembly at all scales, and Lehn's vision towards complex matter."
+          ]
+        }
       }
     },
     {
@@ -832,6 +1569,62 @@
       "nom": {
         "fr": "Limites du calcul",
         "en": "Limits of computing"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Principe de Landauer",
+          "en": "Landauer's principle"
+        },
+        "fr": {
+          "savoir": [
+            "Les ordinateurs ont progressé pendant des décennies en miniaturisant leurs transistors ; cette progression ralentit car on approche de la taille des atomes.",
+            "Rolf Landauer a montré qu'effacer une information dissipe forcément un minimum de chaleur : le calcul a un coût physique.",
+            "En informatique théorique, de nombreux problèmes semblent demander un temps qui explose avec leur taille, quel que soit l'ordinateur."
+          ],
+          "ignore": [
+            "Quelles sont les limites ultimes du calcul classique, en énergie, en vitesse et en taille.",
+            "Quels problèmes sont vraiment hors de portée de tout ordinateur classique, et lesquels profiteraient d'autres approches (quantique, neuromorphique)."
+          ],
+          "dur": [
+            "Les limites physiques, technologiques et mathématiques s'entremêlent et sont souvent confondues.",
+            "Les limites mathématiques reposent sur des conjectures non démontrées, comme P différent de NP."
+          ],
+          "enjeu": "Savoir jusqu'où les ordinateurs peuvent progresser, et où investir pour la suite.",
+          "commencer": [
+            "L'informatique, la physique et l'électronique.",
+            "Un premier pas : comprendre la loi de Moore et pourquoi elle ralentit.",
+            "Les deux articles ci-dessous : le principe de Landauer, et une revue des limites fondamentales du calcul."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1147/rd.53.0183"
+          },
+          {
+            "doi": "10.1038/nature13570"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Computers progressed for decades by shrinking their transistors; this progress is slowing as atomic sizes are approached.",
+            "Rolf Landauer showed that erasing information necessarily dissipates a minimum of heat: computation has a physical cost.",
+            "In theoretical computer science, many problems seem to require a time that explodes with their size, whatever the computer."
+          ],
+          "ignore": [
+            "What the ultimate limits of classical computing are, in energy, speed and size.",
+            "Which problems are truly out of reach of any classical computer, and which would benefit from other approaches (quantum, neuromorphic)."
+          ],
+          "dur": [
+            "Physical, technological and mathematical limits are intertwined and often confused.",
+            "Mathematical limits rest on unproved conjectures, such as P differing from NP."
+          ],
+          "enjeu": "Knowing how far computers can progress, and where to invest next.",
+          "commencer": [
+            "Computer science, physics and electronics.",
+            "A first step: understand Moore's law and why it is slowing.",
+            "The two articles below: Landauer's principle, and a review of the fundamental limits of computation."
+          ]
+        }
       }
     },
     {
@@ -853,6 +1646,62 @@
       "nom": {
         "fr": "Éteindre l'immunité",
         "en": "Switching off immunity"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Tolérance immunitaire",
+          "en": "Immune tolerance"
+        },
+        "fr": {
+          "savoir": [
+            "Le système immunitaire apprend à ne pas attaquer le corps lui-même ; quand cette tolérance échoue, apparaissent les maladies auto-immunes.",
+            "Des lymphocytes T dits régulateurs, décrits notamment par Shimon Sakaguchi, freinent les réponses immunitaires et maintiennent la tolérance.",
+            "Les traitements actuels des maladies auto-immunes et des greffes affaiblissent souvent toute l'immunité ; des essais récents de cellules CAR-T contre le lupus visent des cellules précises."
+          ],
+          "ignore": [
+            "Comment éteindre une seule réponse indésirable sans toucher aux défenses contre les infections et les cancers.",
+            "Si une tolérance durable peut être rétablie, ou si les maladies reviennent."
+          ],
+          "dur": [
+            "Les cellules responsables sont rares et diffèrent d'un patient à l'autre.",
+            "Le système immunitaire est un réseau de contrôles croisés : agir sur un élément en déplace d'autres."
+          ],
+          "enjeu": "Guérir les maladies auto-immunes et les allergies, et faire accepter les greffes sans immunosuppression à vie.",
+          "commencer": [
+            "L'immunologie et la médecine.",
+            "Un premier pas : comprendre comment un lymphocyte reconnaît sa cible.",
+            "Les deux articles ci-dessous : une revue sur les lymphocytes T régulateurs, et un essai de CAR-T contre le lupus."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1016/j.cell.2008.05.009"
+          },
+          {
+            "doi": "10.1038/s41591-022-02017-5"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The immune system learns not to attack the body itself; when this tolerance fails, autoimmune diseases appear.",
+            "So-called regulatory T cells, described notably by Shimon Sakaguchi, damp immune responses and maintain tolerance.",
+            "Current treatments for autoimmune diseases and transplants often weaken all of immunity; recent CAR-T cell trials against lupus target specific cells."
+          ],
+          "ignore": [
+            "How to switch off a single unwanted response without touching defences against infections and cancers.",
+            "Whether lasting tolerance can be restored, or whether the diseases come back."
+          ],
+          "dur": [
+            "The cells responsible are rare and differ from patient to patient.",
+            "The immune system is a network of cross-checks: acting on one element shifts others."
+          ],
+          "enjeu": "Curing autoimmune diseases and allergies, and having grafts accepted without lifelong immunosuppression.",
+          "commencer": [
+            "Immunology and medicine.",
+            "A first step: understand how a lymphocyte recognises its target.",
+            "The two articles below: a review of regulatory T cells, and a CAR-T trial against lupus."
+          ]
+        }
       }
     },
     {
@@ -874,6 +1723,62 @@
       "nom": {
         "fr": "Au-delà du quantique",
         "en": "Beyond quantum"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Inégalités de Bell",
+          "en": "Bell's theorem"
+        },
+        "fr": {
+          "savoir": [
+            "La mécanique quantique prédit seulement des probabilités : on ne peut pas savoir à l'avance le résultat d'une mesure isolée.",
+            "John Bell a montré qu'aucune théorie « locale » avec des variables cachées ne peut reproduire toutes ses prédictions : on peut le tester par l'expérience.",
+            "Les expériences, dont une version sans échappatoire en 2015, donnent raison à la mécanique quantique : des particules intriquées restent corrélées même très éloignées."
+          ],
+          "ignore": [
+            "Ce que signifient ces corrélations : plusieurs interprétations (Copenhague, mondes multiples, ondes pilotes, effondrement spontané) donnent les mêmes prédictions.",
+            "Pourquoi une mesure donne un résultat unique : c'est le « problème de la mesure »."
+          ],
+          "dur": [
+            "Les interprétations sont souvent impossibles à départager par l'expérience.",
+            "Les tests demandent un contrôle extrême de systèmes quantiques fragiles."
+          ],
+          "enjeu": "Comprendre la nature de la réalité physique, et développer les technologies quantiques (cryptographie, calcul).",
+          "commencer": [
+            "La physique quantique et la philosophie de la physique.",
+            "Un premier pas : comprendre ce qu'est l'intrication.",
+            "Les deux articles ci-dessous : l'article de Bell, et le test sans échappatoire de Delft."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1103/PhysicsPhysiqueFizika.1.195"
+          },
+          {
+            "doi": "10.1038/nature15759"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Quantum mechanics predicts only probabilities: the outcome of a single measurement cannot be known in advance.",
+            "John Bell showed that no “local” theory with hidden variables can reproduce all its predictions: this can be tested by experiment.",
+            "Experiments, including a loophole-free version in 2015, side with quantum mechanics: entangled particles stay correlated even far apart."
+          ],
+          "ignore": [
+            "What these correlations mean: several interpretations (Copenhagen, many worlds, pilot waves, spontaneous collapse) give the same predictions.",
+            "Why a measurement gives a single outcome: this is the “measurement problem”."
+          ],
+          "dur": [
+            "Interpretations are often impossible to tell apart by experiment.",
+            "Tests require extreme control of fragile quantum systems."
+          ],
+          "enjeu": "Understanding the nature of physical reality, and developing quantum technologies (cryptography, computing).",
+          "commencer": [
+            "Quantum physics and philosophy of physics.",
+            "A first step: understand what entanglement is.",
+            "The two articles below: Bell's paper, and the loophole-free test in Delft."
+          ]
+        }
       }
     },
     {
@@ -895,6 +1800,62 @@
       "nom": {
         "fr": "Vaccin contre le VIH",
         "en": "HIV vaccine"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Vaccin contre le VIH",
+          "en": "HIV vaccine development"
+        },
+        "fr": {
+          "savoir": [
+            "Les vaccins classiques imitent une infection dont le corps guérit ; avec le VIH, presque personne ne guérit naturellement, il n'y a donc pas de modèle à imiter.",
+            "Le seul essai ayant montré une protection, mené en Thaïlande, a obtenu un effet modeste ; les essais suivants ont échoué.",
+            "Certaines personnes infectées produisent des anticorps « largement neutralisants », capables de bloquer de nombreuses souches : les vaccins cherchent à les faire produire."
+          ],
+          "ignore": [
+            "Comment guider le système immunitaire vers ces anticorps rares, qui demandent de longues étapes de maturation.",
+            "Quelles réponses immunitaires suffisent vraiment à protéger."
+          ],
+          "dur": [
+            "Le virus mute très vite, cache ses parties vulnérables, et s'intègre au génome des cellules qu'il infecte.",
+            "Chaque essai d'efficacité demande des années et des milliers de volontaires."
+          ],
+          "enjeu": "Arrêter une épidémie qui touche encore des millions de personnes, et apprendre à concevoir des vaccins contre les virus les plus variables.",
+          "commencer": [
+            "L'immunologie, la virologie et la conception de vaccins.",
+            "Un premier pas : comprendre ce qu'est un anticorps neutralisant.",
+            "Les deux articles ci-dessous : l'essai thaïlandais, et une revue sur les anticorps largement neutralisants."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1056/NEJMoa0908492"
+          },
+          {
+            "doi": "10.1146/annurev-immunol-041015-055515"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Classic vaccines mimic an infection the body recovers from; with HIV, almost nobody recovers naturally, so there is no model to mimic.",
+            "The only trial to show protection, run in Thailand, obtained a modest effect; later trials failed.",
+            "Some infected people make “broadly neutralising” antibodies, able to block many strains: vaccines try to get them produced."
+          ],
+          "ignore": [
+            "How to guide the immune system towards these rare antibodies, which require long steps of maturation.",
+            "Which immune responses are really enough to protect."
+          ],
+          "dur": [
+            "The virus mutates very fast, hides its vulnerable parts, and integrates into the genome of the cells it infects.",
+            "Each efficacy trial takes years and thousands of volunteers."
+          ],
+          "enjeu": "Stopping an epidemic that still affects millions of people, and learning to design vaccines against the most variable viruses.",
+          "commencer": [
+            "Immunology, virology and vaccine design.",
+            "A first step: understand what a neutralising antibody is.",
+            "The two articles below: the Thai trial, and a review of broadly neutralising antibodies."
+          ]
+        }
       }
     },
     {
@@ -1185,6 +2146,64 @@
       "nom": {
         "fr": "Yang-Mills",
         "en": "Yang–Mills"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Théorie de Yang-Mills",
+          "en": "Yang–Mills existence and mass gap"
+        },
+        "fr": {
+          "savoir": [
+            "Les théories de Yang-Mills décrivent les forces entre particules ; l'une d'elles, la chromodynamique quantique, décrit l'interaction forte qui lie les quarks.",
+            "Les physiciens les utilisent avec un immense succès, mais leur construction mathématique rigoureuse dans notre espace à quatre dimensions manque.",
+            "Le problème de l'Institut Clay demande de construire la théorie et de montrer l'existence d'un « trou de masse » : la plus légère particule de la théorie a une masse strictement positive."
+          ],
+          "ignore": [
+            "Comment définir rigoureusement une théorie quantique des champs en interaction en quatre dimensions.",
+            "Pourquoi les particules de la force forte ont une masse alors que les champs de départ n'en ont pas."
+          ],
+          "dur": [
+            "Les outils mathématiques actuels ne savent traiter rigoureusement que des modèles plus simples ou en moins de dimensions.",
+            "Le phénomène est lié au confinement des quarks, lui-même mal compris."
+          ],
+          "enjeu": "C'est l'un des sept problèmes du prix du millénaire. Il donnerait un fondement solide à la physique des particules.",
+          "commencer": [
+            "La physique mathématique et l'analyse.",
+            "Un premier pas : comprendre ce qu'est une symétrie de jauge.",
+            "Les références ci-dessous : la page de l'Institut Clay, et l'article de Wilson sur le confinement des quarks."
+          ]
+        },
+        "refs": [
+          {
+            "url": "https://www.claymath.org/millennium-problems/",
+            "t": "Les problèmes du prix du millénaire",
+            "a": "Clay Mathematics Institute"
+          },
+          {
+            "doi": "10.1103/PhysRevD.10.2445"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Yang–Mills theories describe the forces between particles; one of them, quantum chromodynamics, describes the strong interaction that binds quarks.",
+            "Physicists use them with immense success, but their rigorous mathematical construction in our four-dimensional spacetime is missing.",
+            "The Clay Institute problem asks to construct the theory and show the existence of a “mass gap”: the lightest particle of the theory has a strictly positive mass."
+          ],
+          "ignore": [
+            "How to define rigorously an interacting quantum field theory in four dimensions.",
+            "Why the particles of the strong force have mass when the original fields have none."
+          ],
+          "dur": [
+            "Current mathematical tools can rigorously handle only simpler models or fewer dimensions.",
+            "The phenomenon is linked to quark confinement, itself poorly understood."
+          ],
+          "enjeu": "It is one of the seven Millennium Prize Problems. It would give particle physics a solid foundation.",
+          "commencer": [
+            "Mathematical physics and analysis.",
+            "A first step: understand what a gauge symmetry is.",
+            "The references below: the Clay Institute page, and Wilson's paper on quark confinement."
+          ]
+        }
       }
     },
     {
@@ -1589,6 +2608,62 @@
       "nom": {
         "fr": "Programme de Langlands",
         "en": "Langlands program"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Programme de Langlands",
+          "en": "Langlands program"
+        },
+        "fr": {
+          "savoir": [
+            "Les lois de réciprocité, comme celle de Gauss, relient la façon dont les nombres premiers se comportent dans différentes équations.",
+            "Robert Langlands a proposé à la fin des années soixante un vaste réseau de conjectures reliant la théorie des nombres, la géométrie et les symétries (les représentations de groupes).",
+            "Des pans entiers ont été établis : la preuve du dernier théorème de Fermat par Andrew Wiles en est un cas, et Ngô Bảo Châu a démontré le « lemme fondamental », un outil central."
+          ],
+          "ignore": [
+            "La plupart des conjectures du programme dans leur forme générale.",
+            "Pourquoi des domaines aussi éloignés des mathématiques sont reliés aussi profondément."
+          ],
+          "dur": [
+            "Le programme demande de maîtriser à la fois l'algèbre, l'analyse et la géométrie à un niveau très avancé.",
+            "Chaque cas résolu a demandé des outils nouveaux, souvent des années de travail."
+          ],
+          "enjeu": "Unifier une grande partie des mathématiques. Ses idées touchent aussi la physique théorique.",
+          "commencer": [
+            "La théorie des nombres, l'algèbre et la géométrie.",
+            "Un premier pas : comprendre la loi de réciprocité quadratique.",
+            "Les deux articles ci-dessous : une introduction élémentaire au programme, et la preuve du lemme fondamental."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1090/S0273-0979-1984-15237-6"
+          },
+          {
+            "doi": "10.1007/s10240-010-0026-7"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Reciprocity laws, such as Gauss's, relate how prime numbers behave in different equations.",
+            "Robert Langlands proposed in the late sixties a vast network of conjectures linking number theory, geometry and symmetries (group representations).",
+            "Whole parts have been established: Andrew Wiles's proof of Fermat's Last Theorem is one case, and Ngô Bảo Châu proved the “fundamental lemma”, a central tool."
+          ],
+          "ignore": [
+            "Most conjectures of the programme in their general form.",
+            "Why such distant areas of mathematics are so deeply connected."
+          ],
+          "dur": [
+            "The programme requires mastering algebra, analysis and geometry at a very advanced level.",
+            "Each solved case has needed new tools, often years of work."
+          ],
+          "enjeu": "Unifying a large part of mathematics. Its ideas also reach theoretical physics.",
+          "commencer": [
+            "Number theory, algebra and geometry.",
+            "A first step: understand the law of quadratic reciprocity.",
+            "The two articles below: an elementary introduction to the programme, and the proof of the fundamental lemma."
+          ]
+        }
       }
     },
     {
@@ -1609,6 +2684,62 @@
       "nom": {
         "fr": "Cycles limites",
         "en": "Limit cycles"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Seizième problème de Hilbert",
+          "en": "Hilbert's sixteenth problem"
+        },
+        "fr": {
+          "savoir": [
+            "Un cycle limite est une trajectoire fermée isolée d'un système dynamique : le système y revient en boucle, comme un cœur qui bat.",
+            "Hilbert a demandé combien de cycles limites peut avoir un système du plan défini par des polynômes d'un degré donné.",
+            "Iouli Ilyashenko et Jean Écalle ont montré, indépendamment, que chaque système n'en a qu'un nombre fini. Stephen Smale a repris la question dans sa liste de problèmes."
+          ],
+          "ignore": [
+            "S'il existe une borne qui dépend seulement du degré, et laquelle.",
+            "Le nombre maximal même pour le degré deux, le cas le plus simple non trivial."
+          ],
+          "dur": [
+            "Les cycles limites peuvent être minuscules ou très proches les uns des autres, difficiles à repérer même numériquement.",
+            "Des preuves anciennes, crues correctes pendant des décennies, se sont révélées fausses."
+          ],
+          "enjeu": "Comprendre le comportement à long terme des systèmes dynamiques, utilisés en physique, en biologie et en ingénierie.",
+          "commencer": [
+            "Les systèmes dynamiques et l'analyse.",
+            "Un premier pas : dessiner le portrait de phase de l'oscillateur de Van der Pol.",
+            "Les deux articles ci-dessous : une histoire du seizième problème, et la liste de problèmes de Smale."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1090/S0273-0979-02-00946-1"
+          },
+          {
+            "doi": "10.1007/BF03025291"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "A limit cycle is an isolated closed trajectory of a dynamical system: the system loops back to it, like a beating heart.",
+            "Hilbert asked how many limit cycles a planar system defined by polynomials of a given degree can have.",
+            "Yulij Ilyashenko and Jean Écalle independently showed that each system has only finitely many. Stephen Smale took up the question in his list of problems."
+          ],
+          "ignore": [
+            "Whether a bound depending only on the degree exists, and what it is.",
+            "The maximum number even for degree two, the simplest non-trivial case."
+          ],
+          "dur": [
+            "Limit cycles can be tiny or very close to one another, hard to spot even numerically.",
+            "Old proofs, believed correct for decades, turned out to be wrong."
+          ],
+          "enjeu": "Understanding the long-term behaviour of dynamical systems, used in physics, biology and engineering.",
+          "commencer": [
+            "Dynamical systems and analysis.",
+            "A first step: draw the phase portrait of the Van der Pol oscillator.",
+            "The two articles below: a history of the sixteenth problem, and Smale's list of problems."
+          ]
+        }
       }
     },
     {
@@ -1629,6 +2760,63 @@
       "nom": {
         "fr": "Axiomes de la physique",
         "en": "Axioms of physics"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Sixième problème de Hilbert",
+          "en": "Hilbert's sixth problem"
+        },
+        "fr": {
+          "savoir": [
+            "Hilbert a demandé de traiter les parties de la physique où les mathématiques jouent un rôle central comme la géométrie : à partir d'axiomes.",
+            "Il pensait notamment aux probabilités et à la mécanique des gaz : passer rigoureusement du mouvement des molécules aux équations des fluides.",
+            "Des progrès importants ont été faits, et des annonces récentes affirment avoir déduit les équations des fluides de la dynamique de particules dans certains régimes."
+          ],
+          "ignore": [
+            "Ce que serait une axiomatisation satisfaisante de toute la physique, et si elle est possible.",
+            "Comment relier rigoureusement les différents niveaux de description : particules, gaz, fluides."
+          ],
+          "dur": [
+            "Le problème est mal défini : il s'agit plus d'un programme que d'une question précise.",
+            "Les passages d'une échelle à l'autre font intervenir des limites mathématiques très délicates."
+          ],
+          "enjeu": "Donner des fondements solides à la physique, et comprendre comment les lois macroscopiques émergent des lois microscopiques.",
+          "commencer": [
+            "La physique mathématique, les probabilités et l'analyse.",
+            "Un premier pas : comprendre la théorie cinétique des gaz.",
+            "Les deux articles ci-dessous : l'histoire du programme de Hilbert pour la physique, et un état des lieux du sixième problème."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/BF00375141",
+            "t": "David Hilbert and the axiomatization of physics (1894–1905)"
+          },
+          {
+            "doi": "10.1098/rsta.2017.0238"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Hilbert asked for the parts of physics where mathematics plays a central role to be treated like geometry: starting from axioms.",
+            "He was thinking in particular of probability and the mechanics of gases: going rigorously from the motion of molecules to the equations of fluids.",
+            "Important progress has been made, and recent announcements claim to have derived fluid equations from particle dynamics in some regimes."
+          ],
+          "ignore": [
+            "What a satisfactory axiomatisation of all physics would be, and whether it is possible.",
+            "How to connect rigorously the different levels of description: particles, gases, fluids."
+          ],
+          "dur": [
+            "The problem is ill-defined: it is more a programme than a precise question.",
+            "The passages from one scale to another involve very delicate mathematical limits."
+          ],
+          "enjeu": "Giving physics solid foundations, and understanding how macroscopic laws emerge from microscopic ones.",
+          "commencer": [
+            "Mathematical physics, probability and analysis.",
+            "A first step: understand the kinetic theory of gases.",
+            "The two articles below: the history of Hilbert's programme for physics, and a survey of the sixth problem."
+          ]
+        }
       }
     },
     {
@@ -1721,6 +2909,59 @@
       "nom": {
         "fr": "Conjecture abc",
         "en": "abc conjecture"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Conjecture abc",
+          "en": "abc conjecture"
+        },
+        "fr": {
+          "savoir": [
+            "Prenons deux nombres a et b sans facteur premier commun, et leur somme c. La conjecture abc dit que, sauf rares exceptions, c ne peut pas être beaucoup plus grand que le produit des nombres premiers qui divisent a, b et c.",
+            "Elle a été formulée à la fin du XXe siècle par Joseph Oesterlé et David Masser. Elle impliquerait de nombreux autres résultats, dont une version du dernier théorème de Fermat.",
+            "Shinichi Mochizuki a proposé une preuve fondée sur une théorie nouvelle, publiée dans une revue de son institut ; Peter Scholze et Jakob Stix ont signalé une faille qu'il conteste."
+          ],
+          "ignore": [
+            "Si la conjecture est vraie.",
+            "Si la preuve de Mochizuki est correcte : la majorité des spécialistes ne la considère pas comme établie."
+          ],
+          "dur": [
+            "Elle relie l'addition et la multiplication, deux opérations dont les interactions sont très mal comprises.",
+            "La théorie proposée est longue et très différente des mathématiques habituelles ; peu de gens l'ont étudiée en détail."
+          ],
+          "enjeu": "Comprendre le lien profond entre addition et multiplication, et résoudre d'un coup de nombreuses équations.",
+          "commencer": [
+            "La théorie des nombres.",
+            "Un premier pas : calculer le « radical » de quelques triplets a + b = c.",
+            "L'article ci-dessous : le premier volet de la théorie de Mochizuki."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.4171/PRIMS/57-1-1"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Take two numbers a and b with no common prime factor, and their sum c. The abc conjecture says that, apart from rare exceptions, c cannot be much larger than the product of the primes dividing a, b and c.",
+            "It was formulated in the late 20th century by Joseph Oesterlé and David Masser. It would imply many other results, including a version of Fermat's Last Theorem.",
+            "Shinichi Mochizuki proposed a proof based on a new theory, published in a journal of his institute; Peter Scholze and Jakob Stix pointed out a gap, which he disputes."
+          ],
+          "ignore": [
+            "Whether the conjecture is true.",
+            "Whether Mochizuki's proof is correct: most specialists do not regard it as established."
+          ],
+          "dur": [
+            "It links addition and multiplication, two operations whose interactions are very poorly understood.",
+            "The proposed theory is long and very different from usual mathematics; few people have studied it in detail."
+          ],
+          "enjeu": "Understanding the deep link between addition and multiplication, and settling many equations at once.",
+          "commencer": [
+            "Number theory.",
+            "A first step: compute the “radical” of a few triples a + b = c.",
+            "The article below: the first part of Mochizuki's theory."
+          ]
+        }
       }
     },
     {
@@ -1740,6 +2981,63 @@
       "nom": {
         "fr": "Nombres parfaits impairs",
         "en": "Odd perfect numbers"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Nombre parfait",
+          "en": "Perfect number"
+        },
+        "fr": {
+          "savoir": [
+            "Un nombre parfait est égal à la somme de ses diviseurs autres que lui-même, comme 6 ou vingt-huit.",
+            "Euclide et Euler ont décrit tous les nombres parfaits pairs : ils sont liés aux nombres premiers de Mersenne.",
+            "On n'a trouvé aucun nombre parfait impair. S'il en existe, il est gigantesque : plus grand que 10^1500 selon Pascal Ochem et Michaël Rao, et soumis à de nombreuses autres contraintes."
+          ],
+          "ignore": [
+            "S'il existe un nombre parfait impair.",
+            "Comment transformer les nombreuses contraintes connues en une preuve d'impossibilité."
+          ],
+          "dur": [
+            "Les recherches par ordinateur ne peuvent que repousser la borne, sans conclure.",
+            "Les méthodes connues donnent des conditions nécessaires, sans jamais se contredire entre elles."
+          ],
+          "enjeu": "C'est l'un des plus vieux problèmes ouverts des mathématiques, posé depuis l'Antiquité.",
+          "commencer": [
+            "La théorie des nombres.",
+            "Un premier pas : vérifier à la main que vingt-huit est parfait, puis comprendre la formule d'Euclide.",
+            "Les deux articles ci-dessous : une borne inférieure, et des contraintes sur la forme d'un tel nombre."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1090/S0025-5718-2012-02563-4",
+            "t": "Odd perfect numbers are greater than 10^1500"
+          },
+          {
+            "doi": "10.1090/S0025-5718-2015-02941-X"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "A perfect number equals the sum of its divisors other than itself, such as 6 or twenty-eight.",
+            "Euclid and Euler described all even perfect numbers: they are tied to Mersenne primes.",
+            "No odd perfect number has been found. If one exists, it is gigantic: larger than 10^1500 according to Pascal Ochem and Michaël Rao, and subject to many other constraints."
+          ],
+          "ignore": [
+            "Whether an odd perfect number exists.",
+            "How to turn the many known constraints into a proof of impossibility."
+          ],
+          "dur": [
+            "Computer searches can only push the bound further, without concluding.",
+            "Known methods give necessary conditions, which never contradict one another."
+          ],
+          "enjeu": "It is one of the oldest open problems in mathematics, posed since Antiquity.",
+          "commencer": [
+            "Number theory.",
+            "A first step: check by hand that twenty-eight is perfect, then understand Euclid's formula.",
+            "The two articles below: a lower bound, and constraints on the form of such a number."
+          ]
+        }
       }
     },
     {
@@ -1760,6 +3058,59 @@
       "nom": {
         "fr": "Coloriage du plan",
         "en": "Colouring the plane"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Problème de Hadwiger-Nelson",
+          "en": "Hadwiger–Nelson problem"
+        },
+        "fr": {
+          "savoir": [
+            "On veut colorier tous les points du plan de sorte que deux points à distance exactement 1 n'aient jamais la même couleur. Le nombre minimal de couleurs est le nombre chromatique du plan.",
+            "Un pavage d'hexagones montre depuis longtemps que 7 couleurs suffisent ; un petit graphe montrait qu'il en faut au moins 4.",
+            "Aubrey de Grey, un biologiste amateur de mathématiques, a construit un graphe montrant qu'il en faut au moins 5 ; d'autres ont ensuite simplifié sa preuve."
+          ],
+          "ignore": [
+            "Si la réponse est 5, 6 ou 7.",
+            "Si la réponse dépend des axiomes de la théorie des ensembles utilisés, comme certains l'ont suggéré."
+          ],
+          "dur": [
+            "Les graphes qui donnent une borne inférieure sont énormes et vérifiés par ordinateur.",
+            "Pour la borne supérieure, il faudrait inventer un coloriage plus astucieux que les hexagones, ou prouver qu'il n'en existe pas."
+          ],
+          "enjeu": "Un problème simple à énoncer qui touche la géométrie, la combinatoire et la logique.",
+          "commencer": [
+            "La combinatoire et la géométrie discrète.",
+            "Un premier pas : construire le « fuseau de Moser », qui montre qu'il faut au moins 4 couleurs.",
+            "L'article ci-dessous : une nouvelle preuve qu'il faut au moins 5 couleurs."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/s00454-019-00058-1"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "We want to colour every point of the plane so that two points exactly 1 apart never share a colour. The minimum number of colours is the chromatic number of the plane.",
+            "A tiling by hexagons has long shown that 7 colours suffice; a small graph showed that at least 4 are needed.",
+            "Aubrey de Grey, a biologist and amateur mathematician, built a graph showing that at least 5 are needed; others then simplified his proof."
+          ],
+          "ignore": [
+            "Whether the answer is 5, 6 or 7.",
+            "Whether the answer depends on the axioms of set theory used, as some have suggested."
+          ],
+          "dur": [
+            "The graphs that give a lower bound are huge and checked by computer.",
+            "For the upper bound, one would need a cleverer colouring than hexagons, or a proof that none exists."
+          ],
+          "enjeu": "A simply stated problem touching geometry, combinatorics and logic.",
+          "commencer": [
+            "Combinatorics and discrete geometry.",
+            "A first step: build the “Moser spindle”, which shows that at least 4 colours are needed.",
+            "The article below: a new proof that at least 5 colours are needed."
+          ]
+        }
       }
     },
     {
@@ -1779,6 +3130,62 @@
       "nom": {
         "fr": "Carré inscrit",
         "en": "Inscribed square"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Problème du carré inscrit",
+          "en": "Inscribed square problem"
+        },
+        "fr": {
+          "savoir": [
+            "Le problème, posé par Otto Toeplitz au début du XXe siècle, demande si toute courbe fermée simple du plan passe par les quatre sommets d'un carré.",
+            "La réponse est oui pour de nombreuses familles de courbes : convexes, lisses, polygonales.",
+            "Joshua Greene et Andrew Lobb ont montré que toute courbe lisse contient les sommets de rectangles de toutes les proportions."
+          ],
+          "ignore": [
+            "Si la réponse est oui pour toutes les courbes fermées, même très irrégulières.",
+            "Comment passer des courbes lisses aux courbes continues quelconques, qui peuvent être très « froissées »."
+          ],
+          "dur": [
+            "Les arguments par approximation échouent : les carrés trouvés pourraient rétrécir jusqu'à disparaître.",
+            "Les courbes continues générales peuvent être extrêmement irrégulières."
+          ],
+          "enjeu": "Un problème que tout le monde peut comprendre, qui a stimulé des méthodes de topologie nouvelles.",
+          "commencer": [
+            "La topologie et la géométrie.",
+            "Un premier pas : chercher un carré inscrit dans une forme dessinée à main levée.",
+            "Les deux articles ci-dessous : un panorama du problème, et le problème des rectangles inscrits."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1090/noti1100"
+          },
+          {
+            "doi": "10.4007/annals.2021.194.2.4"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The problem, posed by Otto Toeplitz in the early 20th century, asks whether every simple closed curve in the plane passes through the four corners of a square.",
+            "The answer is yes for many families of curves: convex, smooth, polygonal.",
+            "Joshua Greene and Andrew Lobb showed that every smooth curve contains the corners of rectangles of every proportion."
+          ],
+          "ignore": [
+            "Whether the answer is yes for all closed curves, even very irregular ones.",
+            "How to go from smooth curves to arbitrary continuous curves, which can be very “crumpled”."
+          ],
+          "dur": [
+            "Approximation arguments fail: the squares found could shrink until they disappear.",
+            "General continuous curves can be extremely irregular."
+          ],
+          "enjeu": "A problem anyone can understand, which has spurred new methods in topology.",
+          "commencer": [
+            "Topology and geometry.",
+            "A first step: look for an inscribed square in a freehand shape.",
+            "The two articles below: a survey of the problem, and the inscribed rectangle problem."
+          ]
+        }
       }
     },
     {
@@ -1798,6 +3205,62 @@
       "nom": {
         "fr": "Nombres de Ramsey",
         "en": "Ramsey numbers"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Théorème de Ramsey",
+          "en": "Ramsey's theorem"
+        },
+        "fr": {
+          "savoir": [
+            "Le théorème de Ramsey dit que dans un groupe assez grand, on trouve toujours soit un petit groupe où tous se connaissent, soit un où personne ne se connaît.",
+            "Pour trois personnes de chaque type, six invités suffisent ; pour quatre, il en faut dix-huit.",
+            "Pour cinq, la réponse R(5,5) est encadrée mais inconnue. Paul Erdős a montré que ces nombres croissent de façon exponentielle."
+          ],
+          "ignore": [
+            "La valeur exacte de R(5,5).",
+            "La vitesse de croissance exacte des nombres de Ramsey, malgré une amélioration récente des bornes."
+          ],
+          "dur": [
+            "Le nombre de configurations à vérifier explose : même les ordinateurs ne peuvent pas tout explorer.",
+            "Les bonnes constructions sont souvent aléatoires, et on ne sait pas les rendre explicites."
+          ],
+          "enjeu": "Comprendre l'ordre inévitable qui apparaît dans les grands systèmes, un thème central de la combinatoire.",
+          "commencer": [
+            "La combinatoire et la théorie des graphes.",
+            "Un premier pas : démontrer à la main qu'avec six personnes il y a toujours trois amis ou trois inconnus.",
+            "Les deux articles ci-dessous : l'article d'Erdős, et l'inventaire des petits nombres de Ramsey."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1090/S0002-9904-1947-08785-1"
+          },
+          {
+            "doi": "10.37236/21"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Ramsey's theorem says that in a large enough group, one always finds either a small group where everyone knows each other, or one where nobody does.",
+            "For three people of each kind, six guests suffice; for four, eighteen are needed.",
+            "For five, the answer R(5,5) is bounded but unknown. Paul Erdős showed that these numbers grow exponentially."
+          ],
+          "ignore": [
+            "The exact value of R(5,5).",
+            "The exact growth rate of Ramsey numbers, despite a recent improvement of the bounds."
+          ],
+          "dur": [
+            "The number of configurations to check explodes: even computers cannot explore them all.",
+            "Good constructions are often random, and no one knows how to make them explicit."
+          ],
+          "enjeu": "Understanding the unavoidable order that appears in large systems, a central theme of combinatorics.",
+          "commencer": [
+            "Combinatorics and graph theory.",
+            "A first step: prove by hand that among six people there are always three friends or three strangers.",
+            "The two articles below: Erdős's paper, and the survey of small Ramsey numbers."
+          ]
+        }
       }
     },
     {
@@ -1976,6 +3439,62 @@
       "nom": {
         "fr": "Fonctions à sens unique",
         "en": "One-way functions"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Fonction à sens unique",
+          "en": "One-way function"
+        },
+        "fr": {
+          "savoir": [
+            "Une fonction à sens unique est facile à calculer mais difficile à inverser : multiplier deux grands nombres premiers est rapide, retrouver ces nombres à partir du produit semble très lent.",
+            "Whitfield Diffie et Martin Hellman ont montré comment bâtir la cryptographie à clé publique sur de telles fonctions.",
+            "Russell Impagliazzo et Michael Luby ont montré qu'elles sont indispensables à presque toute la cryptographie : sans elles, la plupart des protocoles sûrs seraient impossibles."
+          ],
+          "ignore": [
+            "Si des fonctions à sens unique existent vraiment : on ne connaît que des candidates.",
+            "Leur existence impliquerait que P est différent de NP, une question elle-même ouverte."
+          ],
+          "dur": [
+            "Prouver qu'un problème est difficile pour tous les algorithmes possibles est hors de portée des méthodes actuelles.",
+            "Certaines candidates, sûres face aux ordinateurs classiques, seraient cassées par un ordinateur quantique."
+          ],
+          "enjeu": "La sécurité des paiements, des messageries et d'internet repose sur l'hypothèse que ces fonctions existent.",
+          "commencer": [
+            "L'informatique théorique et la cryptographie.",
+            "Un premier pas : comprendre l'échange de clés de Diffie-Hellman avec de petits nombres.",
+            "Les deux articles ci-dessous : l'invention de la cryptographie à clé publique, et le rôle essentiel des fonctions à sens unique."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1109/TIT.1976.1055638"
+          },
+          {
+            "doi": "10.1109/SFCS.1989.63483"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "A one-way function is easy to compute but hard to invert: multiplying two large primes is fast, recovering them from the product seems very slow.",
+            "Whitfield Diffie and Martin Hellman showed how to build public-key cryptography on such functions.",
+            "Russell Impagliazzo and Michael Luby showed they are essential to almost all cryptography: without them, most secure protocols would be impossible."
+          ],
+          "ignore": [
+            "Whether one-way functions really exist: only candidates are known.",
+            "Their existence would imply that P differs from NP, itself an open question."
+          ],
+          "dur": [
+            "Proving that a problem is hard for every possible algorithm is beyond current methods.",
+            "Some candidates, secure against classical computers, would be broken by a quantum computer."
+          ],
+          "enjeu": "The security of payments, messaging and the internet rests on the assumption that these functions exist.",
+          "commencer": [
+            "Theoretical computer science and cryptography.",
+            "A first step: understand the Diffie–Hellman key exchange with small numbers.",
+            "The two articles below: the invention of public-key cryptography, and the essential role of one-way functions."
+          ]
+        }
       }
     },
     {
@@ -1996,6 +3515,59 @@
       "nom": {
         "fr": "Isomorphisme de graphes",
         "en": "Graph isomorphism"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Problème de l'isomorphisme de graphes",
+          "en": "Graph isomorphism problem"
+        },
+        "fr": {
+          "savoir": [
+            "Deux réseaux (graphes) sont isomorphes s'ils ont exactement la même structure, à un renommage des points près.",
+            "En pratique, des programmes répondent vite pour presque tous les graphes rencontrés.",
+            "En 2016, László Babai a publié un algorithme en temps « quasi-polynomial », bien plus rapide que les précédents dans le pire des cas."
+          ],
+          "ignore": [
+            "S'il existe un algorithme en temps polynomial, c'est-à-dire vraiment efficace dans tous les cas.",
+            "Où se situe exactement ce problème parmi les classes de complexité : il ne semble ni facile ni parmi les plus difficiles de NP."
+          ],
+          "dur": [
+            "Les cas difficiles sont des graphes très symétriques et rares, qui piègent les méthodes simples.",
+            "Les outils nécessaires viennent de la théorie des groupes et sont très techniques."
+          ],
+          "enjeu": "Comparer des molécules, des circuits ou des réseaux, et comprendre la frontière entre problèmes faciles et difficiles.",
+          "commencer": [
+            "L'algorithmique, la théorie des graphes et la théorie des groupes.",
+            "Un premier pas : dessiner deux graphes de quelques sommets et chercher s'ils sont isomorphes.",
+            "L'article ci-dessous : l'algorithme quasi-polynomial de Babai."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1145/2897518.2897542"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Two networks (graphs) are isomorphic if they have exactly the same structure, up to renaming the points.",
+            "In practice, programs answer quickly for almost all graphs encountered.",
+            "In 2016, László Babai published a “quasi-polynomial” time algorithm, far faster than previous ones in the worst case."
+          ],
+          "ignore": [
+            "Whether a polynomial-time algorithm exists, that is, one truly efficient in every case.",
+            "Where exactly the problem sits among complexity classes: it seems neither easy nor among the hardest in NP."
+          ],
+          "dur": [
+            "The hard cases are very symmetric and rare graphs, which trap simple methods.",
+            "The tools needed come from group theory and are very technical."
+          ],
+          "enjeu": "Comparing molecules, circuits or networks, and understanding the boundary between easy and hard problems.",
+          "commencer": [
+            "Algorithms, graph theory and group theory.",
+            "A first step: draw two graphs with a few vertices and check whether they are isomorphic.",
+            "The article below: Babai's quasi-polynomial algorithm."
+          ]
+        }
       }
     },
     {
@@ -2016,6 +3588,62 @@
       "nom": {
         "fr": "Multiplication de matrices",
         "en": "Matrix multiplication"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Algorithme de Strassen",
+          "en": "Matrix multiplication algorithm"
+        },
+        "fr": {
+          "savoir": [
+            "Multiplier deux tableaux de nombres (matrices) par la méthode scolaire demande un nombre d'opérations qui croît comme le cube de leur taille.",
+            "En 1969, Volker Strassen a trouvé une méthode plus rapide. Depuis, des améliorations successives ont abaissé l'exposant, par petits pas.",
+            "En 2022, le système AlphaTensor de DeepMind a découvert par apprentissage de nouvelles méthodes pour certaines petites tailles."
+          ],
+          "ignore": [
+            "Le meilleur exposant possible, noté ω : beaucoup pensent qu'il vaut 2, ce qui voudrait dire qu'on peut multiplier presque aussi vite qu'on lit les données.",
+            "Si les méthodes théoriquement rapides peuvent devenir utiles en pratique."
+          ],
+          "dur": [
+            "Les méthodes actuelles semblent atteindre leurs limites : des résultats montrent qu'elles ne peuvent pas descendre jusqu'à 2.",
+            "Les algorithmes théoriques ont des constantes si grandes qu'ils ne gagnent que pour des matrices gigantesques."
+          ],
+          "enjeu": "La multiplication de matrices est au cœur du calcul scientifique, des graphismes et de l'intelligence artificielle.",
+          "commencer": [
+            "L'algorithmique et l'algèbre.",
+            "Un premier pas : refaire l'astuce de Strassen sur deux matrices 2 × 2.",
+            "Les deux articles ci-dessous : l'algorithme de Strassen, et les méthodes découvertes par AlphaTensor."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/BF02165411"
+          },
+          {
+            "doi": "10.1038/s41586-022-05172-4"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Multiplying two tables of numbers (matrices) by the school method takes a number of operations that grows like the cube of their size.",
+            "In 1969, Volker Strassen found a faster method. Since then, successive improvements have lowered the exponent, in small steps.",
+            "In 2022, DeepMind's AlphaTensor system discovered new methods for some small sizes through learning."
+          ],
+          "ignore": [
+            "The best possible exponent, written ω: many believe it is 2, which would mean matrices can be multiplied almost as fast as the data is read.",
+            "Whether theoretically fast methods can become useful in practice."
+          ],
+          "dur": [
+            "Current methods seem to reach their limits: results show they cannot go all the way down to 2.",
+            "Theoretical algorithms have such large constants that they only win for gigantic matrices."
+          ],
+          "enjeu": "Matrix multiplication is at the heart of scientific computing, graphics and artificial intelligence.",
+          "commencer": [
+            "Algorithms and algebra.",
+            "A first step: redo Strassen's trick on two 2 × 2 matrices.",
+            "The two articles below: Strassen's algorithm, and the methods discovered by AlphaTensor."
+          ]
+        }
       }
     },
     {
@@ -2110,6 +3738,62 @@
       "nom": {
         "fr": "Hasard et algorithmes",
         "en": "Randomness in algorithms"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "BPP (complexité)",
+          "en": "BPP (complexity)"
+        },
+        "fr": {
+          "savoir": [
+            "Beaucoup d'algorithmes tirent des nombres au hasard pour aller plus vite, avec une petite probabilité d'erreur qu'on peut rendre aussi faible qu'on veut.",
+            "Russell Impagliazzo et Avi Wigderson ont montré que si certains problèmes sont vraiment difficiles, alors le hasard n'apporte aucun gain essentiel : on peut le remplacer par des nombres « pseudo-aléatoires ».",
+            "Exemple de « dérandomisation » réussie : Manindra Agrawal, Neeraj Kayal et Nitin Saxena ont trouvé un test de primalité rapide sans hasard."
+          ],
+          "ignore": [
+            "Si tout algorithme probabiliste efficace peut être rendu déterministe sans perte importante (la question « P = BPP ? »).",
+            "Comment le prouver sans démontrer d'abord des résultats de difficulté, eux-mêmes hors de portée."
+          ],
+          "dur": [
+            "La dérandomisation et les bornes inférieures de complexité sont liées : progresser sur l'une demande de progresser sur l'autre.",
+            "Pour certains problèmes, comme tester l'identité de deux polynômes, on ne connaît toujours que des méthodes avec hasard."
+          ],
+          "enjeu": "Comprendre ce que le hasard apporte vraiment au calcul, et garantir des algorithmes sans risque d'erreur.",
+          "commencer": [
+            "L'informatique théorique.",
+            "Un premier pas : comprendre le test de primalité de Fermat et ses limites.",
+            "Les deux articles ci-dessous : le résultat d'Impagliazzo et Wigderson, et le test de primalité AKS."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1145/258533.258590"
+          },
+          {
+            "doi": "10.4007/annals.2004.160.781"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Many algorithms draw random numbers to go faster, with a small probability of error that can be made as low as desired.",
+            "Russell Impagliazzo and Avi Wigderson showed that if certain problems are truly hard, then randomness gives no essential gain: it can be replaced by “pseudorandom” numbers.",
+            "An example of successful “derandomisation”: Manindra Agrawal, Neeraj Kayal and Nitin Saxena found a fast primality test without randomness."
+          ],
+          "ignore": [
+            "Whether every efficient randomised algorithm can be made deterministic without significant loss (the question “P = BPP?”).",
+            "How to prove it without first proving hardness results, themselves out of reach."
+          ],
+          "dur": [
+            "Derandomisation and complexity lower bounds are linked: progress on one requires progress on the other.",
+            "For some problems, such as testing whether two polynomials are identical, only randomised methods are known."
+          ],
+          "enjeu": "Understanding what randomness really adds to computation, and guaranteeing algorithms with no risk of error.",
+          "commencer": [
+            "Theoretical computer science.",
+            "A first step: understand Fermat's primality test and its limits.",
+            "The two articles below: Impagliazzo and Wigderson's result, and the AKS primality test."
+          ]
+        }
       }
     },
     {
@@ -2130,6 +3814,65 @@
       "nom": {
         "fr": "Programmation linéaire",
         "en": "Linear programming"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Optimisation linéaire",
+          "en": "Linear programming"
+        },
+        "fr": {
+          "savoir": [
+            "La programmation linéaire cherche le meilleur choix sous des contraintes simples : plans de production, transports, horaires. Elle est utilisée partout.",
+            "La méthode du simplexe, très rapide en pratique, peut être lente dans des cas construits exprès. Leonid Khatchiyan puis Narendra Karmarkar ont trouvé des méthodes polynomiales.",
+            "Daniel Spielman et Shang-Hua Teng ont expliqué pourquoi le simplexe marche si bien : de petites perturbations rendent les cas difficiles faciles."
+          ],
+          "ignore": [
+            "S'il existe un algorithme « fortement polynomial », dont le temps ne dépend que du nombre de variables et de contraintes, pas de la taille des nombres.",
+            "S'il existe une règle de pivot du simplexe toujours rapide."
+          ],
+          "dur": [
+            "Les méthodes polynomiales connues dépendent de la précision des nombres en entrée.",
+            "La géométrie des polyèdres en grande dimension est très mal comprise."
+          ],
+          "enjeu": "Résoudre plus vite et plus sûrement des problèmes d'optimisation omniprésents dans l'industrie et la logistique.",
+          "commencer": [
+            "L'optimisation, l'algorithmique et la géométrie.",
+            "Un premier pas : résoudre graphiquement un petit problème à deux variables.",
+            "Les articles ci-dessous : la méthode de Khatchiyan, celle de Karmarkar, et l'analyse lissée du simplexe."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1016/0041-5553(80)90061-0"
+          },
+          {
+            "doi": "10.1007/BF02579150"
+          },
+          {
+            "doi": "10.1145/990308.990310"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Linear programming seeks the best choice under simple constraints: production plans, transport, timetables. It is used everywhere.",
+            "The simplex method, very fast in practice, can be slow on specially built cases. Leonid Khachiyan, then Narendra Karmarkar, found polynomial methods.",
+            "Daniel Spielman and Shang-Hua Teng explained why the simplex works so well: small perturbations turn hard cases into easy ones."
+          ],
+          "ignore": [
+            "Whether a “strongly polynomial” algorithm exists, whose running time depends only on the number of variables and constraints, not on the size of the numbers.",
+            "Whether a pivot rule for the simplex exists that is always fast."
+          ],
+          "dur": [
+            "Known polynomial methods depend on the precision of the input numbers.",
+            "The geometry of polyhedra in high dimensions is very poorly understood."
+          ],
+          "enjeu": "Solving faster and more reliably the optimisation problems found everywhere in industry and logistics.",
+          "commencer": [
+            "Optimisation, algorithms and geometry.",
+            "A first step: solve a small two-variable problem graphically.",
+            "The articles below: Khachiyan's method, Karmarkar's, and the smoothed analysis of the simplex."
+          ]
+        }
       }
     },
     {
@@ -2460,6 +4203,59 @@
       "nom": {
         "fr": "Flèche du temps",
         "en": "Arrow of time"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Flèche du temps",
+          "en": "Arrow of time"
+        },
+        "fr": {
+          "savoir": [
+            "Les lois fondamentales de la physique fonctionnent presque aussi bien en avançant qu'en reculant dans le temps.",
+            "Pourtant, le monde a un sens : un verre se brise mais ne se recolle pas. Ce sens est lié à l'augmentation de l'entropie, une mesure du désordre, expliquée par Ludwig Boltzmann.",
+            "Pour que l'entropie augmente aujourd'hui, il faut que l'univers ait commencé dans un état de très basse entropie."
+          ],
+          "ignore": [
+            "Pourquoi l'univers a commencé dans un état aussi ordonné.",
+            "Si les autres « flèches » (mémoire, causalité, expansion de l'univers) découlent toutes de celle de l'entropie."
+          ],
+          "dur": [
+            "La question touche aux conditions initiales de l'univers, que l'on ne peut pas observer directement.",
+            "Elle se situe à la frontière entre physique, cosmologie et philosophie."
+          ],
+          "enjeu": "Comprendre pourquoi nous nous souvenons du passé et pas du futur, et ce que le Big Bang a de particulier.",
+          "commencer": [
+            "La physique statistique, la cosmologie et la philosophie.",
+            "Un premier pas : comprendre ce qu'est l'entropie avec un jeu de cartes qu'on mélange.",
+            "L'article ci-dessous : l'entropie de Boltzmann et la flèche du temps."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1063/1.881363"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The fundamental laws of physics work almost as well forwards as backwards in time.",
+            "Yet the world has a direction: a glass breaks but does not mend. This direction is linked to the growth of entropy, a measure of disorder, explained by Ludwig Boltzmann.",
+            "For entropy to grow today, the universe must have begun in a state of very low entropy."
+          ],
+          "ignore": [
+            "Why the universe began in such an ordered state.",
+            "Whether the other “arrows” (memory, causality, expansion of the universe) all follow from that of entropy."
+          ],
+          "dur": [
+            "The question concerns the initial conditions of the universe, which cannot be observed directly.",
+            "It lies at the border between physics, cosmology and philosophy."
+          ],
+          "enjeu": "Understanding why we remember the past and not the future, and what is special about the Big Bang.",
+          "commencer": [
+            "Statistical physics, cosmology and philosophy.",
+            "A first step: understand entropy with a deck of cards being shuffled.",
+            "The article below: Boltzmann's entropy and time's arrow."
+          ]
+        }
       }
     },
     {
@@ -2629,6 +4425,62 @@
       "nom": {
         "fr": "Confinement des quarks",
         "en": "Quark confinement"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Confinement de couleur",
+          "en": "Color confinement"
+        },
+        "fr": {
+          "savoir": [
+            "Les protons et les neutrons sont faits de quarks liés par l'interaction forte, décrite par la chromodynamique quantique.",
+            "On n'a jamais observé de quark isolé : quand on tente de les séparer, l'énergie crée de nouvelles paires de quarks.",
+            "Kenneth Wilson a proposé une formulation de la théorie sur un réseau ; les simulations sur ordinateur qui en découlent reproduisent le confinement et la masse du proton."
+          ],
+          "ignore": [
+            "Une démonstration mathématique du confinement à partir de la théorie : elle est liée au problème du millénaire de Yang-Mills.",
+            "Le mécanisme physique précis qui produit le confinement."
+          ],
+          "dur": [
+            "À basse énergie, l'interaction forte est si intense que les méthodes de calcul habituelles ne marchent plus.",
+            "Les simulations confirment le phénomène sans en donner une explication simple."
+          ],
+          "enjeu": "Comprendre d'où vient l'essentiel de la masse de la matière ordinaire.",
+          "commencer": [
+            "La physique des particules et la physique mathématique.",
+            "Un premier pas : comprendre ce qu'est la « couleur » des quarks.",
+            "Les deux articles ci-dessous : l'article de Wilson, et une revue du problème du confinement."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1103/PhysRevD.10.2445"
+          },
+          {
+            "doi": "10.1016/S0146-6410(03)90012-3"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Protons and neutrons are made of quarks bound by the strong interaction, described by quantum chromodynamics.",
+            "An isolated quark has never been observed: when one tries to separate them, the energy creates new quark pairs.",
+            "Kenneth Wilson proposed a formulation of the theory on a lattice; the computer simulations that follow from it reproduce confinement and the proton mass."
+          ],
+          "ignore": [
+            "A mathematical proof of confinement from the theory: it is tied to the Yang–Mills Millennium problem.",
+            "The precise physical mechanism that produces confinement."
+          ],
+          "dur": [
+            "At low energy, the strong interaction is so intense that the usual calculation methods no longer work.",
+            "Simulations confirm the phenomenon without giving a simple explanation."
+          ],
+          "enjeu": "Understanding where most of the mass of ordinary matter comes from.",
+          "commencer": [
+            "Particle physics and mathematical physics.",
+            "A first step: understand what the “colour” of quarks is.",
+            "The two articles below: Wilson's paper, and a review of the confinement problem."
+          ]
+        }
       }
     },
     {
@@ -2648,6 +4500,62 @@
       "nom": {
         "fr": "Trois générations",
         "en": "Three generations"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Génération (physique)",
+          "en": "Generation (particle physics)"
+        },
+        "fr": {
+          "savoir": [
+            "Les particules de matière (quarks, électron et ses cousins, neutrinos) existent en trois familles presque identiques, qui ne diffèrent que par leur masse.",
+            "Nicola Cabibbo, puis Makoto Kobayashi et Toshihide Maskawa ont décrit comment les quarks des différentes familles se mélangent ; avec trois familles, ce mélange permet une petite différence entre matière et antimatière.",
+            "Les mesures du boson Z montrent qu'il n'y a pas de quatrième famille de neutrinos légers."
+          ],
+          "ignore": [
+            "Pourquoi il y a exactement trois familles.",
+            "D'où viennent les masses des particules, qui s'étalent sur une gamme immense, et les paramètres de leur mélange."
+          ],
+          "dur": [
+            "Le modèle standard prend ces nombres comme des données mesurées, sans les expliquer.",
+            "Les théories qui tentent de les expliquer prédisent des effets encore inaccessibles."
+          ],
+          "enjeu": "Trouver une théorie plus profonde que le modèle standard, qui explique ses nombreux paramètres.",
+          "commencer": [
+            "La physique des particules.",
+            "Un premier pas : dresser le tableau des trois familles de quarks et de leptons.",
+            "Les deux articles ci-dessous : le mélange de Cabibbo, et l'article de Kobayashi et Maskawa."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1103/PhysRevLett.10.531"
+          },
+          {
+            "doi": "10.1143/PTP.49.652"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Matter particles (quarks, the electron and its cousins, neutrinos) come in three almost identical families that differ only in mass.",
+            "Nicola Cabibbo, then Makoto Kobayashi and Toshihide Maskawa described how quarks of different families mix; with three families, this mixing allows a small difference between matter and antimatter.",
+            "Measurements of the Z boson show that there is no fourth family of light neutrinos."
+          ],
+          "ignore": [
+            "Why there are exactly three families.",
+            "Where the particle masses, spread over an immense range, and their mixing parameters come from."
+          ],
+          "dur": [
+            "The standard model takes these numbers as measured inputs, without explaining them.",
+            "Theories that try to explain them predict effects still out of reach."
+          ],
+          "enjeu": "Finding a deeper theory than the standard model, one that explains its many parameters.",
+          "commencer": [
+            "Particle physics.",
+            "A first step: draw the table of the three families of quarks and leptons.",
+            "The two articles below: Cabibbo mixing, and the Kobayashi–Maskawa paper."
+          ]
+        }
       }
     },
     {
@@ -2668,6 +4576,62 @@
       "nom": {
         "fr": "Forme de l'univers",
         "en": "Shape of the universe"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Forme de l'Univers",
+          "en": "Shape of the universe"
+        },
+        "fr": {
+          "savoir": [
+            "Les mesures du fond diffus cosmologique, notamment par le satellite Planck, indiquent que l'espace observable est presque parfaitement plat.",
+            "Un espace plat peut pourtant être infini ou fini, s'il se « referme » sur lui-même comme l'écran d'un jeu vidéo où l'on sort d'un côté pour rentrer de l'autre.",
+            "Une équipe autour de Jean-Pierre Luminet a proposé un univers fini en forme de dodécaèdre ; les recherches de motifs répétés dans le ciel n'ont rien trouvé de convaincant."
+          ],
+          "ignore": [
+            "Si l'univers dans son ensemble est infini ou fini.",
+            "Quelle est sa topologie, c'est-à-dire la façon dont l'espace se raccorde à grande échelle."
+          ],
+          "dur": [
+            "On ne voit qu'une région limitée : si l'univers est bien plus grand, sa forme globale échappe à toute observation.",
+            "Les signatures attendues sont faibles et noyées dans les fluctuations naturelles du ciel."
+          ],
+          "enjeu": "Savoir si l'espace a une fin, l'une des questions les plus anciennes de la cosmologie.",
+          "commencer": [
+            "La cosmologie et la géométrie.",
+            "Un premier pas : comprendre comment une surface plate peut être finie, comme un tore.",
+            "Les deux articles ci-dessous : les paramètres cosmologiques de Planck, et l'hypothèse dodécaédrique."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1051/0004-6361/201833910"
+          },
+          {
+            "doi": "10.1038/nature01944"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Measurements of the cosmic microwave background, notably by the Planck satellite, show that observable space is almost perfectly flat.",
+            "A flat space can still be infinite or finite, if it “wraps around” on itself like a video game screen where leaving one side brings you back on the other.",
+            "A team around Jean-Pierre Luminet proposed a finite universe shaped like a dodecahedron; searches for repeated patterns in the sky found nothing convincing."
+          ],
+          "ignore": [
+            "Whether the universe as a whole is infinite or finite.",
+            "What its topology is, that is, how space connects up on large scales."
+          ],
+          "dur": [
+            "Only a limited region is visible: if the universe is much larger, its global shape escapes all observation.",
+            "The expected signatures are faint and buried in the natural fluctuations of the sky."
+          ],
+          "enjeu": "Knowing whether space has an end, one of the oldest questions in cosmology.",
+          "commencer": [
+            "Cosmology and geometry.",
+            "A first step: understand how a flat surface can be finite, like a torus.",
+            "The two articles below: Planck's cosmological parameters, and the dodecahedral hypothesis."
+          ]
+        }
       }
     },
     {
@@ -2840,6 +4804,62 @@
       "nom": {
         "fr": "Transition vitreuse",
         "en": "Glass transition"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Transition vitreuse",
+          "en": "Glass transition"
+        },
+        "fr": {
+          "savoir": [
+            "Quand on refroidit vite certains liquides, ils ne cristallisent pas : ils deviennent de plus en plus visqueux jusqu'à se figer en un solide désordonné, le verre.",
+            "Le phénomène concerne le verre des fenêtres mais aussi les plastiques, les métaux amorphes et même certaines protéines.",
+            "Les molécules d'un verre sont disposées comme dans un liquide ; pourtant le matériau se comporte comme un solide."
+          ],
+          "ignore": [
+            "S'il existe une vraie transition de phase cachée sous ce ralentissement, ou si le verre n'est qu'un liquide extrêmement lent.",
+            "Pourquoi la viscosité augmente aussi brutalement à l'approche de la transition."
+          ],
+          "dur": [
+            "Les temps de relaxation explosent : ni les expériences ni les simulations ne peuvent attendre assez longtemps.",
+            "Aucune structure évidente ne distingue le verre du liquide."
+          ],
+          "enjeu": "Concevoir de meilleurs matériaux, et comprendre une grande classe de systèmes désordonnés en physique.",
+          "commencer": [
+            "La physique de la matière condensée et la physique statistique.",
+            "Un premier pas : comprendre la différence entre un cristal et un solide amorphe.",
+            "Les deux articles ci-dessous : deux revues théoriques sur la transition vitreuse."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1103/RevModPhys.83.587"
+          },
+          {
+            "doi": "10.1038/35065704"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "When some liquids are cooled fast, they do not crystallise: they become ever more viscous until they freeze into a disordered solid, glass.",
+            "The phenomenon concerns window glass but also plastics, amorphous metals and even some proteins.",
+            "The molecules of a glass are arranged as in a liquid; yet the material behaves like a solid."
+          ],
+          "ignore": [
+            "Whether a true phase transition hides beneath this slowing down, or whether glass is just an extremely slow liquid.",
+            "Why viscosity rises so sharply as the transition approaches."
+          ],
+          "dur": [
+            "Relaxation times explode: neither experiments nor simulations can wait long enough.",
+            "No obvious structure sets glass apart from liquid."
+          ],
+          "enjeu": "Designing better materials, and understanding a large class of disordered systems in physics.",
+          "commencer": [
+            "Condensed matter physics and statistical physics.",
+            "A first step: understand the difference between a crystal and an amorphous solid.",
+            "The two articles below: two theoretical reviews of the glass transition."
+          ]
+        }
       }
     },
     {
@@ -2860,6 +4880,62 @@
       "nom": {
         "fr": "Turbulence",
         "en": "Turbulence"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Turbulence",
+          "en": "Turbulence"
+        },
+        "fr": {
+          "savoir": [
+            "La turbulence est le mouvement chaotique d'un fluide : fumée, rivière, air autour d'un avion. Elle est partout.",
+            "Les équations qui la gouvernent, celles de Navier-Stokes, sont connues ; mais leurs solutions turbulentes contiennent des tourbillons de toutes tailles.",
+            "Andreï Kolmogorov a proposé une théorie statistique de la manière dont l'énergie passe des grands tourbillons aux petits ; elle marche bien, avec des écarts."
+          ],
+          "ignore": [
+            "Une théorie complète qui prédise les statistiques de la turbulence à partir des équations.",
+            "D'où viennent les écarts à la théorie de Kolmogorov, liés à des événements intenses et rares."
+          ],
+          "dur": [
+            "Le nombre d'échelles à simuler devient gigantesque pour les écoulements réels.",
+            "Le chaos rend chaque écoulement imprévisible dans le détail."
+          ],
+          "enjeu": "Mieux prévoir la météo et le climat, concevoir des avions et des moteurs, comprendre les étoiles.",
+          "commencer": [
+            "La mécanique des fluides, la physique et les mathématiques appliquées.",
+            "Un premier pas : observer la fumée d'une bougie passer d'un filet régulier au désordre.",
+            "Les deux articles ci-dessous : le texte de Kolmogorov, et une revue sur la turbulence."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1098/rspa.1991.0075"
+          },
+          {
+            "doi": "10.1103/RevModPhys.71.S383"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Turbulence is the chaotic motion of a fluid: smoke, a river, air around a plane. It is everywhere.",
+            "The equations that govern it, the Navier–Stokes equations, are known; but their turbulent solutions contain eddies of all sizes.",
+            "Andrei Kolmogorov proposed a statistical theory of how energy passes from large eddies to small ones; it works well, with deviations."
+          ],
+          "ignore": [
+            "A complete theory that predicts the statistics of turbulence from the equations.",
+            "Where the deviations from Kolmogorov's theory come from, linked to intense and rare events."
+          ],
+          "dur": [
+            "The number of scales to simulate becomes gigantic for real flows.",
+            "Chaos makes each flow unpredictable in detail."
+          ],
+          "enjeu": "Better forecasting weather and climate, designing planes and engines, understanding stars.",
+          "commencer": [
+            "Fluid mechanics, physics and applied mathematics.",
+            "A first step: watch candle smoke go from a smooth thread to disorder.",
+            "The two articles below: Kolmogorov's text, and a review of turbulence."
+          ]
+        }
       }
     },
     {
@@ -2880,6 +4956,62 @@
       "nom": {
         "fr": "Énergie du vide",
         "en": "Vacuum energy"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Constante cosmologique",
+          "en": "Cosmological constant problem"
+        },
+        "fr": {
+          "savoir": [
+            "En physique quantique, le vide n'est pas vide : il a une énergie, qui devrait agir sur l'expansion de l'univers.",
+            "Les estimations naïves de cette énergie donnent une valeur immensément plus grande que ce qui est observé : c'est le problème de la constante cosmologique, exposé par Steven Weinberg.",
+            "À la fin du XXe siècle, l'observation de supernovas lointaines a montré que l'expansion de l'univers accélère, ce qui indique une petite énergie du vide non nulle."
+          ],
+          "ignore": [
+            "Pourquoi cette énergie est si petite, mais pas nulle.",
+            "Si l'« énergie noire » est bien une constante, ou si elle varie dans le temps."
+          ],
+          "dur": [
+            "Il faudrait comprendre ensemble gravité et physique quantique.",
+            "Certaines explications reposent sur des univers multiples, impossibles à observer."
+          ],
+          "enjeu": "Comprendre le destin de l'univers, et l'un des plus grands désaccords entre théorie et observation en physique.",
+          "commencer": [
+            "La cosmologie et la physique théorique.",
+            "Un premier pas : comprendre comment les supernovas servent à mesurer les distances.",
+            "Les deux articles ci-dessous : la revue de Weinberg, et la mesure de l'accélération par les supernovas."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1103/RevModPhys.61.1"
+          },
+          {
+            "doi": "10.1086/307221"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "In quantum physics, the vacuum is not empty: it has an energy, which should act on the expansion of the universe.",
+            "Naive estimates of this energy give a value immensely larger than what is observed: this is the cosmological constant problem, set out by Steven Weinberg.",
+            "At the end of the 20th century, observations of distant supernovae showed that the expansion of the universe is accelerating, which points to a small non-zero vacuum energy."
+          ],
+          "ignore": [
+            "Why this energy is so small, yet not zero.",
+            "Whether “dark energy” really is a constant, or varies with time."
+          ],
+          "dur": [
+            "Gravity and quantum physics would have to be understood together.",
+            "Some explanations rely on multiple universes, which cannot be observed."
+          ],
+          "enjeu": "Understanding the fate of the universe, and one of the largest disagreements between theory and observation in physics.",
+          "commencer": [
+            "Cosmology and theoretical physics.",
+            "A first step: understand how supernovae are used to measure distances.",
+            "The two articles below: Weinberg's review, and the measurement of acceleration with supernovae."
+          ]
+        }
       }
     },
     {
@@ -2899,6 +5031,62 @@
       "nom": {
         "fr": "Champs magnétiques cosmiques",
         "en": "Cosmic magnetic fields"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Champ magnétique galactique",
+          "en": "Galactic magnetic field"
+        },
+        "fr": {
+          "savoir": [
+            "Les galaxies, dont la nôtre, et les amas de galaxies sont traversés par des champs magnétiques faibles mais très étendus.",
+            "On les mesure grâce à la lumière polarisée et à la rotation de la polarisation des ondes radio qui les traversent.",
+            "Une fois qu'un champ faible existe, des mouvements de gaz (une « dynamo ») peuvent l'amplifier ; mais il faut une première graine."
+          ],
+          "ignore": [
+            "D'où vient le champ initial : processus dans l'univers primitif, ou premières étoiles et galaxies.",
+            "Si un champ magnétique existe aussi dans le vide entre les galaxies, et avec quelle intensité."
+          ],
+          "dur": [
+            "Les champs sont très faibles et ne se voient qu'indirectement.",
+            "Leur évolution dépend de la turbulence du gaz sur des milliards d'années, difficile à simuler."
+          ],
+          "enjeu": "Comprendre la formation des galaxies et des étoiles, et le trajet des rayons cosmiques.",
+          "commencer": [
+            "L'astrophysique et la physique des plasmas.",
+            "Un premier pas : comprendre comment un fluide conducteur en mouvement amplifie un champ magnétique.",
+            "Les deux articles ci-dessous : deux revues sur l'origine des champs magnétiques cosmiques."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1103/RevModPhys.74.775"
+          },
+          {
+            "doi": "10.1007/s00159-013-0062-7"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Galaxies, including ours, and galaxy clusters are threaded by weak but very extended magnetic fields.",
+            "They are measured through polarised light and the rotation of the polarisation of radio waves crossing them.",
+            "Once a weak field exists, gas motions (a “dynamo”) can amplify it; but a first seed is needed."
+          ],
+          "ignore": [
+            "Where the initial field comes from: processes in the early universe, or the first stars and galaxies.",
+            "Whether a magnetic field also exists in the void between galaxies, and how strong it is."
+          ],
+          "dur": [
+            "The fields are very weak and seen only indirectly.",
+            "Their evolution depends on gas turbulence over billions of years, which is hard to simulate."
+          ],
+          "enjeu": "Understanding how galaxies and stars form, and the paths of cosmic rays.",
+          "commencer": [
+            "Astrophysics and plasma physics.",
+            "A first step: understand how a moving conducting fluid amplifies a magnetic field.",
+            "The two articles below: two reviews on the origin of cosmic magnetic fields."
+          ]
+        }
       }
     },
     {
@@ -3229,6 +5417,65 @@
       "nom": {
         "fr": "Rayons cosmiques extrêmes",
         "en": "Extreme cosmic rays"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Rayon cosmique d'ultra-haute énergie",
+          "en": "Ultra-high-energy cosmic ray"
+        },
+        "fr": {
+          "savoir": [
+            "Des particules venues de l'espace frappent l'atmosphère avec une énergie des millions de fois supérieure à celle des accélérateurs humains.",
+            "Elles produisent de grandes gerbes de particules secondaires, détectées par des réseaux couvrant des milliers de kilomètres carrés, comme l'observatoire Pierre-Auger en Argentine.",
+            "L'observatoire Auger a montré que les plus énergétiques viennent plutôt de l'extérieur de notre galaxie ; le réseau Telescope Array a détecté une particule exceptionnelle, nommée Amaterasu."
+          ],
+          "ignore": [
+            "Quelles sources les accélèrent : noyaux actifs de galaxies, sursauts gamma, galaxies à flambée d'étoiles, ou autre.",
+            "Comment un objet astrophysique peut donner autant d'énergie à une seule particule."
+          ],
+          "dur": [
+            "Ces particules sont très rares et sont déviées par les champs magnétiques : leur direction d'arrivée ne pointe pas directement vers la source.",
+            "Leur nature exacte (protons ou noyaux plus lourds) est difficile à mesurer."
+          ],
+          "enjeu": "Comprendre les accélérateurs les plus puissants de l'univers, et tester la physique à des énergies inaccessibles sur Terre.",
+          "commencer": [
+            "L'astrophysique des hautes énergies et la physique des particules.",
+            "Un premier pas : comprendre ce qu'est une gerbe atmosphérique.",
+            "Les articles ci-dessous : le critère de Hillas, l'anisotropie mesurée par Auger, et la particule Amaterasu."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1146/annurev.aa.22.090184.002233"
+          },
+          {
+            "doi": "10.1126/science.aan4338"
+          },
+          {
+            "doi": "10.1126/science.abo5095"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Particles from space strike the atmosphere with energies millions of times greater than those of human accelerators.",
+            "They produce large showers of secondary particles, detected by arrays covering thousands of square kilometres, such as the Pierre Auger Observatory in Argentina.",
+            "The Auger Observatory showed that the most energetic ones come mostly from outside our galaxy; the Telescope Array detected an exceptional particle, named Amaterasu."
+          ],
+          "ignore": [
+            "Which sources accelerate them: active galactic nuclei, gamma-ray bursts, starburst galaxies, or something else.",
+            "How an astrophysical object can give so much energy to a single particle."
+          ],
+          "dur": [
+            "These particles are very rare and are deflected by magnetic fields: their arrival direction does not point straight back to the source.",
+            "Their exact nature (protons or heavier nuclei) is hard to measure."
+          ],
+          "enjeu": "Understanding the most powerful accelerators in the universe, and testing physics at energies out of reach on Earth.",
+          "commencer": [
+            "High-energy astrophysics and particle physics.",
+            "A first step: understand what an air shower is.",
+            "The articles below: the Hillas criterion, the anisotropy measured by Auger, and the Amaterasu particle."
+          ]
+        }
       }
     },
     {
@@ -3399,6 +5646,62 @@
       "nom": {
         "fr": "Planètes lointaines",
         "en": "Distant planets"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Planète Neuf",
+          "en": "Planet Nine"
+        },
+        "fr": {
+          "savoir": [
+            "Au-delà de Neptune, on découvre de petits corps glacés aux orbites très allongées, comme Sedna.",
+            "Chadwick Trujillo et Scott Sheppard ont remarqué que plusieurs de ces orbites sont orientées de façon semblable ; Konstantin Batygin et Michael Brown ont proposé qu'une grande planète invisible les regroupe.",
+            "Cette « planète Neuf » serait plusieurs fois plus massive que la Terre et très lointaine ; les recherches au télescope ne l'ont pas encore trouvée."
+          ],
+          "ignore": [
+            "Si la planète existe, ou si l'alignement des orbites est un biais d'observation ou un effet de nombreux petits corps.",
+            "D'où elle viendrait : formée sur place, éjectée vers l'extérieur, ou capturée à une autre étoile."
+          ],
+          "dur": [
+            "Une planète aussi lointaine renvoie très peu de lumière du Soleil.",
+            "On ne connaît encore que peu d'objets lointains, et les relevés ne couvrent pas tout le ciel de la même façon."
+          ],
+          "enjeu": "Compléter l'inventaire du système solaire, et comprendre son histoire.",
+          "commencer": [
+            "L'astronomie et la mécanique céleste.",
+            "Un premier pas : comprendre comment une planète perturbe l'orbite d'un petit corps.",
+            "Les deux articles ci-dessous : la découverte d'un objet semblable à Sedna, et la proposition d'une planète lointaine."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature13156"
+          },
+          {
+            "doi": "10.3847/0004-6256/151/2/22"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Beyond Neptune, small icy bodies with very elongated orbits, such as Sedna, are being found.",
+            "Chadwick Trujillo and Scott Sheppard noticed that several of these orbits are oriented in a similar way; Konstantin Batygin and Michael Brown proposed that a large unseen planet herds them.",
+            "This “Planet Nine” would be several times more massive than Earth and very distant; telescope searches have not found it yet."
+          ],
+          "ignore": [
+            "Whether the planet exists, or whether the clustering of orbits is an observational bias or an effect of many small bodies.",
+            "Where it would come from: formed in place, scattered outward, or captured from another star."
+          ],
+          "dur": [
+            "Such a distant planet reflects very little sunlight.",
+            "Few distant objects are known so far, and surveys do not cover the whole sky evenly."
+          ],
+          "enjeu": "Completing the inventory of the solar system, and understanding its history.",
+          "commencer": [
+            "Astronomy and celestial mechanics.",
+            "A first step: understand how a planet perturbs the orbit of a small body.",
+            "The two articles below: the discovery of a Sedna-like object, and the proposal of a distant planet."
+          ]
+        }
       }
     },
     {
@@ -3419,6 +5722,62 @@
       "nom": {
         "fr": "Systèmes planétaires",
         "en": "Planetary systems"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Exoplanète",
+          "en": "Exoplanet"
+        },
+        "fr": {
+          "savoir": [
+            "En 1995, Michel Mayor et Didier Queloz ont découvert la première planète autour d'une étoile semblable au Soleil : une géante gazeuse très proche de son étoile.",
+            "Depuis, des milliers de planètes ont été trouvées, notamment par le satellite Kepler ; beaucoup de systèmes ne ressemblent pas au nôtre.",
+            "Les planètes plus grosses que la Terre et plus petites que Neptune, absentes du système solaire, sont parmi les plus courantes."
+          ],
+          "ignore": [
+            "À quel point un système comme le nôtre, avec des planètes rocheuses proches et des géantes lointaines, est fréquent.",
+            "Comment les planètes migrent pendant leur formation, et ce qui a façonné notre système."
+          ],
+          "dur": [
+            "Les méthodes de détection favorisent les grosses planètes proches de leur étoile ; les analogues de la Terre et de Jupiter sont difficiles à voir.",
+            "On ne peut observer qu'un instant de la vie de chaque système."
+          ],
+          "enjeu": "Situer notre système solaire parmi les autres, et estimer combien de planètes pourraient ressembler à la Terre.",
+          "commencer": [
+            "L'astronomie et les sciences planétaires.",
+            "Un premier pas : comprendre la méthode des transits.",
+            "Les deux articles ci-dessous : la découverte de Mayor et Queloz, et une revue sur la fréquence et l'architecture des systèmes."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/378355a0"
+          },
+          {
+            "doi": "10.1146/annurev-astro-082214-122246"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "In 1995, Michel Mayor and Didier Queloz discovered the first planet around a Sun-like star: a gas giant very close to its star.",
+            "Since then, thousands of planets have been found, notably by the Kepler satellite; many systems look nothing like ours.",
+            "Planets larger than Earth and smaller than Neptune, absent from the solar system, are among the most common."
+          ],
+          "ignore": [
+            "How common a system like ours is, with rocky planets close in and giants far out.",
+            "How planets migrate during formation, and what shaped our own system."
+          ],
+          "dur": [
+            "Detection methods favour large planets close to their star; analogues of Earth and Jupiter are hard to see.",
+            "Only one moment in each system's life can be observed."
+          ],
+          "enjeu": "Placing our solar system among the others, and estimating how many planets might resemble Earth.",
+          "commencer": [
+            "Astronomy and planetary science.",
+            "A first step: understand the transit method.",
+            "The two articles below: Mayor and Queloz's discovery, and a review of the occurrence and architecture of systems."
+          ]
+        }
       }
     },
     {
@@ -3671,6 +6030,62 @@
       "nom": {
         "fr": "Anomalies de l'eau",
         "en": "Water's anomalies"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Eau",
+          "en": "Properties of water"
+        },
+        "fr": {
+          "savoir": [
+            "L'eau a de nombreuses anomalies : elle est plus dense liquide que solide (la glace flotte), sa densité est maximale vers quatre degrés, et elle stocke beaucoup de chaleur.",
+            "Ces propriétés viennent des liaisons hydrogène, qui relient sans cesse les molécules en un réseau changeant.",
+            "Une hypothèse débattue : l'eau surfondue serait un mélange de deux formes de liquide de densités différentes."
+          ],
+          "ignore": [
+            "Si cette hypothèse des « deux liquides » est juste, et s'il existe un point critique caché dans l'eau très froide.",
+            "Quel est le rôle des effets quantiques des atomes d'hydrogène dans ces anomalies."
+          ],
+          "dur": [
+            "La région où les anomalies seraient les plus nettes est celle où l'eau gèle presque instantanément.",
+            "Simuler l'eau avec précision demande des modèles coûteux, et les résultats dépendent du modèle choisi."
+          ],
+          "enjeu": "Comprendre le liquide de la vie et du climat, et améliorer les modèles de la chimie dans l'eau.",
+          "commencer": [
+            "La physique chimique et la physique de la matière condensée.",
+            "Un premier pas : comprendre ce qu'est une liaison hydrogène.",
+            "Les deux articles ci-dessous : l'origine structurale des anomalies, et une revue sur l'hypothèse des deux liquides."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/ncomms9998"
+          },
+          {
+            "doi": "10.1021/acs.chemrev.5b00750"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Water has many anomalies: it is denser as a liquid than as a solid (ice floats), its density peaks at around four degrees, and it stores a lot of heat.",
+            "These properties come from hydrogen bonds, which constantly link molecules into a changing network.",
+            "A debated hypothesis: supercooled water would be a mixture of two forms of liquid with different densities."
+          ],
+          "ignore": [
+            "Whether this “two liquids” hypothesis is right, and whether a hidden critical point exists in very cold water.",
+            "What role quantum effects of the hydrogen atoms play in these anomalies."
+          ],
+          "dur": [
+            "The region where the anomalies would be clearest is where water freezes almost instantly.",
+            "Simulating water accurately takes costly models, and results depend on the model chosen."
+          ],
+          "enjeu": "Understanding the liquid of life and climate, and improving models of chemistry in water.",
+          "commencer": [
+            "Chemical physics and condensed matter physics.",
+            "A first step: understand what a hydrogen bond is.",
+            "The two articles below: the structural origin of the anomalies, and a review of the two-liquid hypothesis."
+          ]
+        }
       }
     },
     {
@@ -3692,6 +6107,62 @@
       "nom": {
         "fr": "Photosynthèse artificielle",
         "en": "Artificial photosynthesis"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Photosynthèse artificielle",
+          "en": "Artificial photosynthesis"
+        },
+        "fr": {
+          "savoir": [
+            "Les plantes utilisent la lumière pour fabriquer des sucres à partir d'eau et de gaz carbonique. La photosynthèse artificielle cherche à faire de même pour produire des carburants.",
+            "En 1972, Akira Fujishima et Kenichi Honda ont montré qu'une électrode d'oxyde de titane éclairée peut casser l'eau en hydrogène et oxygène.",
+            "Des dispositifs de laboratoire atteignent de bons rendements, mais avec des matériaux chers ou qui se dégradent vite."
+          ],
+          "ignore": [
+            "Comment obtenir à la fois un bon rendement, une longue durée de vie et un faible coût, avec des matériaux abondants.",
+            "Comment transformer efficacement le gaz carbonique en carburants liquides."
+          ],
+          "dur": [
+            "Les réactions demandent plusieurs électrons à la fois, ce qui exige des catalyseurs très efficaces.",
+            "Les matériaux qui absorbent bien la lumière se corrodent souvent dans l'eau."
+          ],
+          "enjeu": "Stocker l'énergie solaire sous forme de carburant, sans émission de gaz à effet de serre.",
+          "commencer": [
+            "La chimie, la science des matériaux et l'électrochimie.",
+            "Un premier pas : comprendre comment un semi-conducteur transforme la lumière en charges électriques.",
+            "Les deux articles ci-dessous : l'expérience de Fujishima et Honda, et une revue sur les cellules de photolyse de l'eau."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/238037a0"
+          },
+          {
+            "doi": "10.1021/cr1002326"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Plants use light to make sugars from water and carbon dioxide. Artificial photosynthesis aims to do the same to produce fuels.",
+            "In 1972, Akira Fujishima and Kenichi Honda showed that an illuminated titanium oxide electrode can split water into hydrogen and oxygen.",
+            "Laboratory devices reach good efficiencies, but with expensive materials or ones that degrade quickly."
+          ],
+          "ignore": [
+            "How to achieve at once good efficiency, long lifetime and low cost, with abundant materials.",
+            "How to turn carbon dioxide efficiently into liquid fuels."
+          ],
+          "dur": [
+            "The reactions need several electrons at once, which demands very efficient catalysts.",
+            "Materials that absorb light well often corrode in water."
+          ],
+          "enjeu": "Storing solar energy as fuel, without greenhouse gas emissions.",
+          "commencer": [
+            "Chemistry, materials science and electrochemistry.",
+            "A first step: understand how a semiconductor turns light into electric charges.",
+            "The two articles below: Fujishima and Honda's experiment, and a review of water-splitting cells."
+          ]
+        }
       }
     },
     {
@@ -3712,6 +6183,62 @@
       "nom": {
         "fr": "Ammoniac des engrais",
         "en": "Fertiliser ammonia"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Procédé Haber",
+          "en": "Haber process"
+        },
+        "fr": {
+          "savoir": [
+            "L'ammoniac, base des engrais azotés, est fabriqué par le procédé Haber-Bosch à partir de l'azote de l'air, à haute température et haute pression.",
+            "Ce procédé nourrit une grande partie de l'humanité, mais consomme beaucoup d'énergie fossile et émet beaucoup de gaz carbonique.",
+            "Des bactéries le font à température ambiante grâce à une enzyme, la nitrogénase ; les chimistes cherchent des catalyseurs ou des procédés électriques équivalents."
+          ],
+          "ignore": [
+            "S'il existe un catalyseur assez actif et sélectif pour produire de l'ammoniac à grande échelle dans des conditions douces.",
+            "Comment fonctionne exactement le site actif de la nitrogénase."
+          ],
+          "dur": [
+            "La liaison entre les deux atomes d'azote est l'une des plus solides de la chimie.",
+            "Les quantités produites dans les expériences électrochimiques sont souvent si faibles que des contaminations faussent les résultats : des protocoles stricts ont dû être proposés."
+          ],
+          "enjeu": "Produire des engrais sans énergie fossile, et décarboner une part importante de l'industrie chimique.",
+          "commencer": [
+            "La chimie, la catalyse et la biochimie.",
+            "Un premier pas : comprendre pourquoi l'azote de l'air est si peu réactif.",
+            "Les deux articles ci-dessous : une revue sur l'azote au-delà des énergies fossiles, et un protocole rigoureux pour l'électrosynthèse de l'ammoniac."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1126/science.aar6611"
+          },
+          {
+            "doi": "10.1038/s41586-019-1260-x"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Ammonia, the basis of nitrogen fertilisers, is made by the Haber–Bosch process from nitrogen in the air, at high temperature and high pressure.",
+            "This process feeds a large part of humanity, but uses a lot of fossil energy and emits a lot of carbon dioxide.",
+            "Bacteria do it at room temperature with an enzyme, nitrogenase; chemists are looking for equivalent catalysts or electrical processes."
+          ],
+          "ignore": [
+            "Whether a catalyst exists that is active and selective enough to make ammonia at scale under mild conditions.",
+            "How exactly the active site of nitrogenase works."
+          ],
+          "dur": [
+            "The bond between the two nitrogen atoms is one of the strongest in chemistry.",
+            "The amounts produced in electrochemical experiments are often so small that contamination skews results: strict protocols have had to be proposed."
+          ],
+          "enjeu": "Producing fertiliser without fossil energy, and decarbonising a large share of the chemical industry.",
+          "commencer": [
+            "Chemistry, catalysis and biochemistry.",
+            "A first step: understand why nitrogen in the air is so unreactive.",
+            "The two articles below: a review of nitrogen beyond fossil fuels, and a rigorous protocol for ammonia electrosynthesis."
+          ]
+        }
       }
     },
     {
@@ -5755,6 +8282,65 @@
       "nom": {
         "fr": "Problème des n corps",
         "en": "The n-body problem"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Problèmes de Smale",
+          "en": "Central configuration"
+        },
+        "fr": {
+          "savoir": [
+            "Dans le problème des n corps, des masses s'attirent par la gravité. Certaines dispositions, les configurations centrales, gardent la même forme en tournant ou en s'effondrant.",
+            "Stephen Smale a demandé, dans sa liste de problèmes pour le XXIe siècle, si le nombre de configurations centrales est toujours fini pour des masses données.",
+            "Marshall Hampton et Richard Moeckel l'ont démontré pour quatre corps ; Alain Albouy et Vadim Kaloshin pour cinq corps dans le plan, sauf pour certaines masses exceptionnelles."
+          ],
+          "ignore": [
+            "Si la finitude vaut pour cinq corps dans tous les cas, et pour six corps ou plus.",
+            "Combien de configurations centrales il existe exactement."
+          ],
+          "dur": [
+            "Les équations sont polynomiales mais leur nombre et leur degré explosent avec le nombre de corps.",
+            "Les preuves pour quatre et cinq corps reposent sur de longs calculs assistés par ordinateur."
+          ],
+          "enjeu": "Comprendre la mécanique céleste, des systèmes planétaires aux étoiles multiples.",
+          "commencer": [
+            "La mécanique céleste et la géométrie algébrique.",
+            "Un premier pas : comprendre les points de Lagrange du problème à trois corps.",
+            "Les références ci-dessous : le cas de quatre corps, celui de cinq corps, et la liste de Smale."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/s00222-005-0461-0"
+          },
+          {
+            "doi": "10.4007/annals.2012.176.1.10"
+          },
+          {
+            "doi": "10.1007/BF03025291"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "In the n-body problem, masses attract one another by gravity. Some arrangements, central configurations, keep the same shape while rotating or collapsing.",
+            "Stephen Smale asked, in his list of problems for the 21st century, whether the number of central configurations is always finite for given masses.",
+            "Marshall Hampton and Richard Moeckel proved it for four bodies; Alain Albouy and Vadim Kaloshin for five bodies in the plane, except for some exceptional masses."
+          ],
+          "ignore": [
+            "Whether finiteness holds for five bodies in every case, and for six bodies or more.",
+            "How many central configurations there are exactly."
+          ],
+          "dur": [
+            "The equations are polynomial but their number and degree explode with the number of bodies.",
+            "The proofs for four and five bodies rely on long computer-assisted calculations."
+          ],
+          "enjeu": "Understanding celestial mechanics, from planetary systems to multiple stars.",
+          "commencer": [
+            "Celestial mechanics and algebraic geometry.",
+            "A first step: understand the Lagrange points of the three-body problem.",
+            "The references below: the four-body case, the five-body case, and Smale's list."
+          ]
+        }
       }
     },
     {
@@ -5775,6 +8361,63 @@
       "nom": {
         "fr": "Points sur la sphère",
         "en": "Points on the sphere"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Problème de Thomson",
+          "en": "Thomson problem"
+        },
+        "fr": {
+          "savoir": [
+            "Comment placer un grand nombre de points sur une sphère pour qu'ils soient le mieux répartis possible ? La question apparaît en physique (charges électriques), en chimie et en calcul numérique.",
+            "Michael Shub et Stephen Smale ont eu besoin de points bien répartis, au sens d'une énergie logarithmique, pour leurs travaux sur la résolution d'équations.",
+            "Smale a demandé un algorithme rapide qui trouve des points dont l'énergie est presque minimale ; c'est son septième problème."
+          ],
+          "ignore": [
+            "S'il existe un algorithme en temps polynomial qui atteint la précision demandée.",
+            "La valeur exacte de l'énergie minimale quand le nombre de points devient grand."
+          ],
+          "dur": [
+            "Le nombre de configurations presque optimales est immense, et elles sont très proches en énergie.",
+            "Les configurations optimales n'ont pas de structure simple, sauf pour quelques nombres de points."
+          ],
+          "enjeu": "Répartir des points de mesure, construire des grilles pour le calcul, comprendre l'organisation de particules qui se repoussent.",
+          "commencer": [
+            "L'analyse, la géométrie et l'algorithmique.",
+            "Un premier pas : chercher la meilleure position de quatre puis six points sur une sphère.",
+            "Les deux articles ci-dessous : une introduction au problème, et le travail de Shub et Smale qui l'a motivé."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/BF03024331"
+          },
+          {
+            "doi": "10.1006/jcom.1993.1002",
+            "t": "Complexity of Bezout's Theorem"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "How should many points be placed on a sphere so that they are as evenly spread as possible? The question arises in physics (electric charges), chemistry and numerical computing.",
+            "Michael Shub and Stephen Smale needed well-spread points, in the sense of a logarithmic energy, for their work on solving equations.",
+            "Smale asked for a fast algorithm that finds points whose energy is almost minimal; this is his seventh problem."
+          ],
+          "ignore": [
+            "Whether a polynomial-time algorithm exists that reaches the required precision.",
+            "The exact value of the minimal energy as the number of points grows."
+          ],
+          "dur": [
+            "The number of nearly optimal configurations is immense, and they are very close in energy.",
+            "Optimal configurations have no simple structure, except for a few numbers of points."
+          ],
+          "enjeu": "Spreading measurement points, building grids for computation, understanding how mutually repelling particles organise.",
+          "commencer": [
+            "Analysis, geometry and algorithms.",
+            "A first step: find the best position for four, then six points on a sphere.",
+            "The two articles below: an introduction to the problem, and Shub and Smale's work that motivated it."
+          ]
+        }
       }
     },
     {
@@ -5795,6 +8438,62 @@
       "nom": {
         "fr": "Conjecture tau",
         "en": "Tau conjecture"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Problèmes de Smale",
+          "en": "Smale's problems"
+        },
+        "fr": {
+          "savoir": [
+            "On peut construire un polynôme en partant de 1 et de x, et en faisant des additions, soustractions et multiplications. Sa « complexité τ » est le plus petit nombre d'opérations nécessaires.",
+            "La conjecture τ de Michael Shub et Stephen Smale dit que le nombre de racines entières d'un polynôme est limité par une puissance fixe de sa complexité.",
+            "Shub et Smale ont montré qu'elle impliquerait une version algébrique de la célèbre conjecture P différent de NP."
+          ],
+          "ignore": [
+            "Si la conjecture τ est vraie.",
+            "Si ses variantes, plus faibles, sur les racines réelles sont vraies."
+          ],
+          "dur": [
+            "Elle implique des bornes inférieures de complexité, que l'on ne sait presque jamais démontrer.",
+            "Des polynômes très simples à calculer peuvent avoir des structures très riches."
+          ],
+          "enjeu": "Relier la théorie des nombres et la complexité du calcul, et éclairer la question P contre NP.",
+          "commencer": [
+            "La complexité algébrique et la théorie des nombres.",
+            "Un premier pas : calculer combien d'opérations il faut pour construire x puissance seize.",
+            "Les deux articles ci-dessous : l'article de Shub et Smale, et la liste de problèmes de Smale."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1215/S0012-7094-95-08105-8"
+          },
+          {
+            "doi": "10.1007/BF03025291"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "A polynomial can be built starting from 1 and x, using additions, subtractions and multiplications. Its “τ complexity” is the smallest number of operations needed.",
+            "Michael Shub and Stephen Smale's τ conjecture says that the number of integer roots of a polynomial is bounded by a fixed power of its complexity.",
+            "Shub and Smale showed that it would imply an algebraic version of the famous conjecture that P differs from NP."
+          ],
+          "ignore": [
+            "Whether the τ conjecture is true.",
+            "Whether its weaker variants about real roots are true."
+          ],
+          "dur": [
+            "It implies complexity lower bounds, which can almost never be proved.",
+            "Polynomials that are very easy to compute can have very rich structures."
+          ],
+          "enjeu": "Connecting number theory and the complexity of computation, and shedding light on the P versus NP question.",
+          "commencer": [
+            "Algebraic complexity and number theory.",
+            "A first step: count how many operations are needed to build x to the power sixteen.",
+            "The two articles below: Shub and Smale's paper, and Smale's list of problems."
+          ]
+        }
       }
     },
     {
@@ -5814,6 +8513,63 @@
       "nom": {
         "fr": "Conjecture des jeux uniques",
         "en": "Unique games conjecture"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Conjecture des jeux uniques",
+          "en": "Unique games conjecture"
+        },
+        "fr": {
+          "savoir": [
+            "Pour beaucoup de problèmes difficiles, on se contente de solutions approchées. Une question clé est : jusqu'à quelle précision peut-on approcher efficacement ?",
+            "Subhash Khot a formulé en 2002 la conjecture des jeux uniques, qui, si elle est vraie, donne la réponse exacte pour de nombreux problèmes.",
+            "En 2018, Khot, Dor Minzer et Muli Safra ont démontré une version plus faible, la conjecture « 2 contre 2 »."
+          ],
+          "ignore": [
+            "Si la conjecture complète est vraie.",
+            "Si des algorithmes inattendus pourraient la réfuter : certains résultats montrent des algorithmes plus rapides que prévu, sans la contredire."
+          ],
+          "dur": [
+            "Elle relie des domaines éloignés : algorithmes, géométrie en grande dimension, analyse de Fourier sur les cubes.",
+            "Les meilleures preuves partielles demandent des outils combinatoires très avancés."
+          ],
+          "enjeu": "Comprendre précisément ce que les algorithmes efficaces peuvent et ne peuvent pas faire.",
+          "commencer": [
+            "L'informatique théorique et la combinatoire.",
+            "Un premier pas : comprendre le problème de la coupe maximale (MAX-CUT).",
+            "Les deux articles ci-dessous : l'article de Khot, et la preuve de la conjecture 2 contre 2."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1145/509907.510017"
+          },
+          {
+            "doi": "10.1109/FOCS.2018.00062",
+            "t": "Pseudorandom Sets in Grassmann Graph Have Near-Perfect Expansion"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "For many hard problems, approximate solutions are accepted. A key question is: how precisely can one approximate efficiently?",
+            "Subhash Khot formulated the unique games conjecture in 2002; if true, it gives the exact answer for many problems.",
+            "In 2018, Khot, Dor Minzer and Muli Safra proved a weaker version, the “2-to-2” conjecture."
+          ],
+          "ignore": [
+            "Whether the full conjecture is true.",
+            "Whether unexpected algorithms could refute it: some results show faster algorithms than expected, without contradicting it."
+          ],
+          "dur": [
+            "It links distant fields: algorithms, high-dimensional geometry, Fourier analysis on cubes.",
+            "The best partial proofs require very advanced combinatorial tools."
+          ],
+          "enjeu": "Understanding precisely what efficient algorithms can and cannot do.",
+          "commencer": [
+            "Theoretical computer science and combinatorics.",
+            "A first step: understand the maximum cut problem (MAX-CUT).",
+            "The two articles below: Khot's paper, and the proof of the 2-to-2 conjecture."
+          ]
+        }
       }
     },
     {
@@ -5834,6 +8590,59 @@
       "nom": {
         "fr": "Hypothèse du temps exponentiel",
         "en": "Exponential time hypothesis"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Hypothèse du temps exponentiel",
+          "en": "Exponential time hypothesis"
+        },
+        "fr": {
+          "savoir": [
+            "Le problème SAT demande si l'on peut rendre vraie une formule logique en choisissant les valeurs de ses variables. Il est au cœur de la question P contre NP.",
+            "Russell Impagliazzo et Ramamohan Paturi ont proposé l'hypothèse du temps exponentiel : aucun algorithme ne résout une version de SAT en temps sous-exponentiel.",
+            "Cette hypothèse, plus forte que P différent de NP, permet de prédire la difficulté exacte de nombreux autres problèmes."
+          ],
+          "ignore": [
+            "Si l'hypothèse est vraie.",
+            "Si sa version « forte », encore plus précise, est vraie : certains chercheurs en doutent."
+          ],
+          "dur": [
+            "Elle implique P différent de NP, que l'on ne sait déjà pas démontrer.",
+            "Les solveurs SAT modernes sont très efficaces sur les cas pratiques, ce qui brouille l'intuition."
+          ],
+          "enjeu": "Savoir quels problèmes sont condamnés à rester lents, et guider la recherche d'algorithmes.",
+          "commencer": [
+            "L'informatique théorique et la logique.",
+            "Un premier pas : résoudre à la main une petite formule SAT.",
+            "L'article ci-dessous : la complexité de k-SAT."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1006/jcss.2000.1727"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The SAT problem asks whether a logical formula can be made true by choosing the values of its variables. It is at the heart of the P versus NP question.",
+            "Russell Impagliazzo and Ramamohan Paturi proposed the exponential time hypothesis: no algorithm solves a version of SAT in subexponential time.",
+            "This hypothesis, stronger than P differing from NP, predicts the exact difficulty of many other problems."
+          ],
+          "ignore": [
+            "Whether the hypothesis is true.",
+            "Whether its even more precise “strong” version is true: some researchers doubt it."
+          ],
+          "dur": [
+            "It implies P differs from NP, which already cannot be proved.",
+            "Modern SAT solvers are very efficient on practical cases, which blurs intuition."
+          ],
+          "enjeu": "Knowing which problems are doomed to stay slow, and guiding the search for algorithms.",
+          "commencer": [
+            "Theoretical computer science and logic.",
+            "A first step: solve a small SAT formula by hand.",
+            "The article below: the complexity of k-SAT."
+          ]
+        }
       }
     },
     {
@@ -5854,6 +8663,59 @@
       "nom": {
         "fr": "Conjecture de Černý",
         "en": "Černý conjecture"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Conjecture de Černý",
+          "en": "Synchronizing word"
+        },
+        "fr": {
+          "savoir": [
+            "Un automate est une machine à états qui change d'état selon les lettres qu'on lui donne. Un mot « synchronisant » ramène la machine dans le même état, quel que soit son état de départ.",
+            "Ján Černý a conjecturé qu'un automate à n états qui admet un mot synchronisant en admet un de longueur au plus (n − 1)².",
+            "La conjecture est démontrée pour de nombreuses familles d'automates, et la meilleure borne générale connue est bien plus grande."
+          ],
+          "ignore": [
+            "Si la borne de Černý est vraie pour tous les automates.",
+            "Pourquoi les automates qui atteignent exactement la borne sont si rares."
+          ],
+          "dur": [
+            "Le nombre d'automates explose avec le nombre d'états ; les ordinateurs ne vérifient que de petits cas.",
+            "Les méthodes générales donnent des bornes de type cubique, loin du carré conjecturé."
+          ],
+          "enjeu": "Remettre des systèmes dans un état connu : robots industriels, circuits, protocoles.",
+          "commencer": [
+            "L'informatique théorique et la combinatoire.",
+            "Un premier pas : chercher un mot synchronisant pour un petit automate à quatre états.",
+            "L'article ci-dessous : une revue sur les automates synchronisants et la conjecture de Černý."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/978-3-540-88282-4_4"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "An automaton is a state machine that changes state according to the letters it receives. A “synchronising” word brings the machine to the same state, whatever its starting state.",
+            "Ján Černý conjectured that an automaton with n states that has a synchronising word has one of length at most (n − 1)².",
+            "The conjecture is proved for many families of automata, and the best known general bound is much larger."
+          ],
+          "ignore": [
+            "Whether Černý's bound holds for all automata.",
+            "Why automata that reach the bound exactly are so rare."
+          ],
+          "dur": [
+            "The number of automata explodes with the number of states; computers check only small cases.",
+            "General methods give cubic-type bounds, far from the conjectured square."
+          ],
+          "enjeu": "Resetting systems to a known state: industrial robots, circuits, protocols.",
+          "commencer": [
+            "Theoretical computer science and combinatorics.",
+            "A first step: find a synchronising word for a small four-state automaton.",
+            "The article below: a review of synchronising automata and the Černý conjecture."
+          ]
+        }
       }
     },
     {
@@ -5873,6 +8735,59 @@
       "nom": {
         "fr": "Coureur solitaire",
         "en": "Lonely runner"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Conjecture du coureur solitaire",
+          "en": "Lonely runner conjecture"
+        },
+        "fr": {
+          "savoir": [
+            "Plusieurs coureurs partent ensemble sur une piste circulaire, chacun à une vitesse constante différente. La conjecture dit que chacun se retrouvera à un moment donné assez loin de tous les autres.",
+            "Plus précisément, avec k coureurs, chacun sera à un moment à une distance au moins 1/k de tous les autres, sur une piste de longueur 1.",
+            "La conjecture est démontrée jusqu'à un petit nombre de coureurs ; elle a des formulations équivalentes en théorie des nombres et sur les flots dans les graphes."
+          ],
+          "ignore": [
+            "Si elle est vraie pour un nombre quelconque de coureurs.",
+            "Pourquoi un énoncé aussi simple résiste à toutes les méthodes générales."
+          ],
+          "dur": [
+            "Chaque nouveau coureur ajouté a demandé une preuve nouvelle et plus compliquée.",
+            "Les méthodes qui marchent pour quelques coureurs ne se généralisent pas."
+          ],
+          "enjeu": "Un problème simple à énoncer qui relie l'approximation des nombres, la géométrie et les graphes.",
+          "commencer": [
+            "La théorie des nombres et la combinatoire.",
+            "Un premier pas : vérifier la conjecture pour deux ou trois coureurs avec un dessin.",
+            "L'article ci-dessous : le lien entre flots, obstructions de vue et coureur solitaire."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1006/jctb.1997.1770"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Several runners start together on a circular track, each at a different constant speed. The conjecture says that each will at some point be far enough from all the others.",
+            "More precisely, with k runners, each will at some moment be at distance at least 1/k from all the others, on a track of length 1.",
+            "The conjecture is proved up to a small number of runners; it has equivalent forms in number theory and about flows in graphs."
+          ],
+          "ignore": [
+            "Whether it holds for any number of runners.",
+            "Why such a simple statement resists all general methods."
+          ],
+          "dur": [
+            "Each new runner added has required a new and more complicated proof.",
+            "Methods that work for a few runners do not generalise."
+          ],
+          "enjeu": "A simply stated problem connecting the approximation of numbers, geometry and graphs.",
+          "commencer": [
+            "Number theory and combinatorics.",
+            "A first step: check the conjecture for two or three runners with a drawing.",
+            "The article below: the link between flows, view obstructions and the lonely runner."
+          ]
+        }
       }
     },
     {
@@ -5893,6 +8808,62 @@
       "nom": {
         "fr": "Problème du canapé",
         "en": "Moving sofa problem"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Problème du déménageur de canapé",
+          "en": "Moving sofa problem"
+        },
+        "fr": {
+          "savoir": [
+            "Le problème, posé par Leo Moser, demande la plus grande surface d'une forme plane rigide qui peut passer un coin à angle droit dans un couloir de largeur 1.",
+            "Joseph Gerver a proposé une forme composée de nombreux morceaux de courbes, conjecturée optimale.",
+            "Dan Romik a étudié les équations qui décrivent ce type de formes, et proposé des variantes ; une démonstration récente de l'optimalité de la forme de Gerver est en cours de vérification."
+          ],
+          "ignore": [
+            "Si la forme de Gerver est bien la meilleure possible.",
+            "Si la démonstration proposée récemment résistera à la vérification par la communauté."
+          ],
+          "dur": [
+            "Il faut comparer toutes les formes possibles et toutes les façons de les faire tourner dans le coin.",
+            "La forme candidate est compliquée, sans formule simple."
+          ],
+          "enjeu": "Un problème concret et ludique qui demande des outils mathématiques très fins.",
+          "commencer": [
+            "La géométrie et l'optimisation.",
+            "Un premier pas : essayer de faire passer un rectangle puis un demi-disque dans le coin.",
+            "Les deux articles ci-dessous : la forme de Gerver, et l'étude de Romik."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/BF02414066"
+          },
+          {
+            "doi": "10.1080/10586458.2016.1270858"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The problem, posed by Leo Moser, asks for the largest area of a rigid plane shape that can be moved around a right-angled corner in a corridor of width 1.",
+            "Joseph Gerver proposed a shape made of many pieces of curves, conjectured to be optimal.",
+            "Dan Romik studied the equations describing such shapes and proposed variants; a recent proof that Gerver's shape is optimal is being checked."
+          ],
+          "ignore": [
+            "Whether Gerver's shape really is the best possible.",
+            "Whether the recently proposed proof will withstand checking by the community."
+          ],
+          "dur": [
+            "All possible shapes and all ways of turning them in the corner must be compared.",
+            "The candidate shape is complicated, with no simple formula."
+          ],
+          "enjeu": "A concrete and playful problem that calls for very fine mathematical tools.",
+          "commencer": [
+            "Geometry and optimisation.",
+            "A first step: try moving a rectangle, then a half-disc, around the corner.",
+            "The two articles below: Gerver's shape, and Romik's study."
+          ]
+        }
       }
     },
     {
@@ -5912,6 +8883,59 @@
       "nom": {
         "fr": "Problème de Galois inverse",
         "en": "Inverse Galois problem"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Problème inverse de Galois",
+          "en": "Inverse Galois problem"
+        },
+        "fr": {
+          "savoir": [
+            "Évariste Galois a associé à chaque équation polynomiale un groupe de symétries de ses solutions : son groupe de Galois.",
+            "Le problème inverse demande si tout groupe fini est le groupe de Galois d'une équation à coefficients rationnels.",
+            "La réponse est oui pour de nombreuses familles : groupes abéliens, groupes symétriques, groupes résolubles (Igor Chafarevitch), et beaucoup de groupes simples."
+          ],
+          "ignore": [
+            "Si la réponse est oui pour tous les groupes finis.",
+            "Comment traiter certains groupes simples, pour lesquels aucune méthode connue ne marche."
+          ],
+          "dur": [
+            "Il n'existe pas de méthode générale : chaque famille de groupes demande une construction particulière.",
+            "Les méthodes géométriques les plus puissantes ne s'appliquent qu'à des groupes ayant certaines propriétés."
+          ],
+          "enjeu": "Comprendre quelles symétries peuvent apparaître dans les solutions des équations, une question au cœur de l'algèbre.",
+          "commencer": [
+            "L'algèbre et la théorie des nombres.",
+            "Un premier pas : comprendre pourquoi les racines de x² − 2 sont échangées par une symétrie.",
+            "La référence ci-dessous : un ouvrage de référence sur la théorie de Galois inverse."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/978-3-662-12123-8"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Évariste Galois associated with each polynomial equation a group of symmetries of its solutions: its Galois group.",
+            "The inverse problem asks whether every finite group is the Galois group of an equation with rational coefficients.",
+            "The answer is yes for many families: abelian groups, symmetric groups, solvable groups (Igor Shafarevich), and many simple groups."
+          ],
+          "ignore": [
+            "Whether the answer is yes for all finite groups.",
+            "How to handle certain simple groups, for which no known method works."
+          ],
+          "dur": [
+            "There is no general method: each family of groups needs its own construction.",
+            "The most powerful geometric methods apply only to groups with certain properties."
+          ],
+          "enjeu": "Understanding which symmetries can appear among the solutions of equations, a question at the heart of algebra.",
+          "commencer": [
+            "Algebra and number theory.",
+            "A first step: understand why the roots of x² − 2 are swapped by a symmetry.",
+            "The reference below: a standard book on inverse Galois theory."
+          ]
+        }
       }
     },
     {
@@ -6032,6 +9056,62 @@
       "nom": {
         "fr": "Foudre en boule",
         "en": "Ball lightning"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Foudre en boule",
+          "en": "Ball lightning"
+        },
+        "fr": {
+          "savoir": [
+            "La foudre en boule est une sphère lumineuse qui apparaît parfois pendant les orages, flotte quelques secondes puis disparaît.",
+            "Elle est connue surtout par des témoignages ; des chercheurs chinois ont enregistré par hasard le spectre lumineux d'une boule, qui contenait des éléments du sol.",
+            "Une hypothèse : la foudre vaporise le sol, et des nanoparticules de silicium s'oxydent lentement en brillant."
+          ],
+          "ignore": [
+            "Quelle est sa nature physique, et si une seule explication couvre tous les cas rapportés.",
+            "Comment elle peut traverser des vitres ou apparaître à l'intérieur d'avions, comme le décrivent certains témoins."
+          ],
+          "dur": [
+            "Le phénomène est rare et imprévisible, donc presque impossible à mesurer.",
+            "Les reproductions en laboratoire ressemblent au phénomène sans prouver qu'il s'agit du même."
+          ],
+          "enjeu": "Comprendre un phénomène naturel décrit depuis des siècles, et la physique des plasmas atmosphériques.",
+          "commencer": [
+            "La physique de l'atmosphère et la physique des plasmas.",
+            "Un premier pas : comprendre comment un éclair chauffe l'air et le sol.",
+            "Les deux articles ci-dessous : l'hypothèse des nanoparticules, et le spectre d'une boule observée en Chine."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/35000525"
+          },
+          {
+            "doi": "10.1103/PhysRevLett.112.035001"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Ball lightning is a glowing sphere that sometimes appears during thunderstorms, floats for a few seconds and then vanishes.",
+            "It is known mostly from eyewitness accounts; Chinese researchers recorded by chance the light spectrum of a ball, which contained elements from the soil.",
+            "One hypothesis: lightning vaporises the soil, and silicon nanoparticles slowly oxidise while glowing."
+          ],
+          "ignore": [
+            "What its physical nature is, and whether a single explanation covers all reported cases.",
+            "How it can pass through windows or appear inside aircraft, as some witnesses describe."
+          ],
+          "dur": [
+            "The phenomenon is rare and unpredictable, so almost impossible to measure.",
+            "Laboratory reproductions resemble the phenomenon without proving it is the same thing."
+          ],
+          "enjeu": "Understanding a natural phenomenon described for centuries, and the physics of atmospheric plasmas.",
+          "commencer": [
+            "Atmospheric physics and plasma physics.",
+            "A first step: understand how a lightning strike heats air and soil.",
+            "The two articles below: the nanoparticle hypothesis, and the spectrum of a ball observed in China."
+          ]
+        }
       }
     },
     {
@@ -6052,6 +9132,62 @@
       "nom": {
         "fr": "Sonoluminescence",
         "en": "Sonoluminescence"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Sonoluminescence",
+          "en": "Sonoluminescence"
+        },
+        "fr": {
+          "savoir": [
+            "Une bulle de gaz dans un liquide, piégée par une onde sonore, grossit puis s'effondre violemment à chaque cycle, en émettant un très bref éclair de lumière.",
+            "En 1992, Felipe Gaitan a réussi à piéger une seule bulle stable, ce qui a permis des mesures précises.",
+            "L'effondrement comprime et chauffe le gaz à des températures extrêmes, et l'éclair dure moins d'une milliardième de seconde."
+          ],
+          "ignore": [
+            "Le mécanisme exact de l'émission de lumière, et la température atteinte au centre de la bulle.",
+            "Si une onde de choc se forme à l'intérieur et quel rôle elle joue."
+          ],
+          "dur": [
+            "La bulle est minuscule et l'éclair extrêmement bref : on ne peut pas sonder l'intérieur directement.",
+            "Les résultats dépendent beaucoup du gaz, du liquide et de la fréquence."
+          ],
+          "enjeu": "Comprendre la matière dans des conditions extrêmes créées avec un simple son, et améliorer les procédés chimiques qui utilisent les ultrasons.",
+          "commencer": [
+            "La physique des fluides, l'acoustique et la physique atomique.",
+            "Un premier pas : comprendre comment une onde sonore fait osciller une bulle.",
+            "Les deux articles ci-dessous : la bulle unique de Gaitan, et une revue sur la sonoluminescence."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1121/1.402855"
+          },
+          {
+            "doi": "10.1103/RevModPhys.74.425"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "A gas bubble in a liquid, trapped by a sound wave, grows then collapses violently at each cycle, giving off a very brief flash of light.",
+            "In 1992, Felipe Gaitan managed to trap a single stable bubble, which allowed precise measurements.",
+            "The collapse compresses and heats the gas to extreme temperatures, and the flash lasts less than a billionth of a second."
+          ],
+          "ignore": [
+            "The exact mechanism of light emission, and the temperature reached at the centre of the bubble.",
+            "Whether a shock wave forms inside and what role it plays."
+          ],
+          "dur": [
+            "The bubble is tiny and the flash extremely brief: the inside cannot be probed directly.",
+            "Results depend strongly on the gas, the liquid and the frequency."
+          ],
+          "enjeu": "Understanding matter in extreme conditions created with simple sound, and improving chemical processes that use ultrasound.",
+          "commencer": [
+            "Fluid physics, acoustics and atomic physics.",
+            "A first step: understand how a sound wave makes a bubble oscillate.",
+            "The two articles below: Gaitan's single bubble, and a review of sonoluminescence."
+          ]
+        }
       }
     },
     {
@@ -6072,6 +9208,62 @@
       "nom": {
         "fr": "Problème du lithium",
         "en": "The lithium problem"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Problème du lithium cosmologique",
+          "en": "Cosmological lithium problem"
+        },
+        "fr": {
+          "savoir": [
+            "Dans les premières minutes après le Big Bang, la nucléosynthèse primordiale a formé de l'hydrogène, de l'hélium et un peu de lithium.",
+            "Les quantités prévues d'hydrogène lourd et d'hélium correspondent très bien aux observations.",
+            "Mais les étoiles très anciennes de notre galaxie, mesurées dès 1982 par Monique et François Spite, contiennent environ trois fois moins de lithium que prévu."
+          ],
+          "ignore": [
+            "Si le lithium a été détruit dans les étoiles au cours de leur vie, ou si la physique de l'univers primitif est incomplète.",
+            "Si des erreurs de mesure ou de taux de réactions nucléaires peuvent expliquer l'écart."
+          ],
+          "dur": [
+            "Le lithium est fragile et peut être détruit à l'intérieur des étoiles par des processus mal connus.",
+            "Les autres prédictions de la nucléosynthèse marchent si bien qu'il est difficile d'y toucher."
+          ],
+          "enjeu": "Tester notre compréhension des premières minutes de l'univers, et chercher des signes de physique nouvelle.",
+          "commencer": [
+            "La cosmologie, la physique nucléaire et la physique stellaire.",
+            "Un premier pas : comprendre comment les éléments légers se sont formés juste après le Big Bang.",
+            "Les deux articles ci-dessous : la mesure des Spite, et une revue du problème."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/297483a0"
+          },
+          {
+            "doi": "10.1146/annurev-nucl-102010-130445"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "In the first minutes after the Big Bang, primordial nucleosynthesis formed hydrogen, helium and a little lithium.",
+            "The predicted amounts of heavy hydrogen and helium match observations very well.",
+            "But very old stars in our galaxy, measured from 1982 by Monique and François Spite, contain about three times less lithium than predicted."
+          ],
+          "ignore": [
+            "Whether lithium was destroyed inside stars during their lives, or whether the physics of the early universe is incomplete.",
+            "Whether errors in measurements or nuclear reaction rates can explain the gap."
+          ],
+          "dur": [
+            "Lithium is fragile and can be destroyed inside stars by poorly understood processes.",
+            "The other predictions of nucleosynthesis work so well that they are hard to change."
+          ],
+          "enjeu": "Testing our understanding of the first minutes of the universe, and looking for signs of new physics.",
+          "commencer": [
+            "Cosmology, nuclear physics and stellar physics.",
+            "A first step: understand how the light elements formed just after the Big Bang.",
+            "The two articles below: the Spites' measurement, and a review of the problem."
+          ]
+        }
       }
     },
     {
@@ -6091,6 +9283,62 @@
       "nom": {
         "fr": "Jets astrophysiques",
         "en": "Astrophysical jets"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Jet relativiste",
+          "en": "Relativistic jet"
+        },
+        "fr": {
+          "savoir": [
+            "Autour des trous noirs, des étoiles à neutrons et des jeunes étoiles, la matière forme un disque ; certains de ces systèmes projettent des jets étroits le long de leur axe.",
+            "Les jets des trous noirs géants au centre des galaxies peuvent s'étendre bien au-delà de leur galaxie, à une vitesse proche de celle de la lumière.",
+            "Roger Blandford et Roman Znajek ont proposé que les jets tirent leur énergie de la rotation du trou noir, par l'intermédiaire du champ magnétique."
+          ],
+          "ignore": [
+            "Pourquoi certains disques produisent des jets et d'autres non.",
+            "Comment les jets sont accélérés et restent aussi étroits sur d'aussi grandes distances, et de quoi ils sont faits."
+          ],
+          "dur": [
+            "La base du jet est minuscule et lointaine ; il faut combiner des télescopes du monde entier pour s'en approcher.",
+            "Les simulations doivent associer relativité générale, magnétisme et plasma."
+          ],
+          "enjeu": "Comprendre comment les trous noirs influencent leur galaxie, et la physique de la matière dans des conditions extrêmes.",
+          "commencer": [
+            "L'astrophysique et la physique des plasmas.",
+            "Un premier pas : comprendre ce qu'est un disque d'accrétion.",
+            "Les deux articles ci-dessous : le mécanisme de Blandford et Znajek, et une revue sur les jets des noyaux actifs de galaxies."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1093/mnras/179.3.433"
+          },
+          {
+            "doi": "10.1146/annurev-astro-081817-051948"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Around black holes, neutron stars and young stars, matter forms a disc; some of these systems launch narrow jets along their axis.",
+            "Jets from giant black holes at the centres of galaxies can stretch far beyond their galaxy, at nearly the speed of light.",
+            "Roger Blandford and Roman Znajek proposed that jets draw their energy from the black hole's spin, through the magnetic field."
+          ],
+          "ignore": [
+            "Why some discs produce jets and others do not.",
+            "How jets are accelerated and stay so narrow over such great distances, and what they are made of."
+          ],
+          "dur": [
+            "The base of the jet is tiny and distant; telescopes across the world must be combined to get close.",
+            "Simulations must combine general relativity, magnetism and plasma."
+          ],
+          "enjeu": "Understanding how black holes influence their galaxy, and the physics of matter in extreme conditions.",
+          "commencer": [
+            "Astrophysics and plasma physics.",
+            "A first step: understand what an accretion disc is.",
+            "The two articles below: the Blandford–Znajek mechanism, and a review of jets from active galactic nuclei."
+          ]
+        }
       }
     },
     {
@@ -6111,6 +9359,62 @@
       "nom": {
         "fr": "Supersymétrie",
         "en": "Supersymmetry"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Supersymétrie",
+          "en": "Supersymmetry"
+        },
+        "fr": {
+          "savoir": [
+            "La supersymétrie est une symétrie hypothétique qui associerait à chaque particule connue un partenaire encore inconnu.",
+            "Elle était attractive : elle stabilise la masse du boson de Higgs, fournit un candidat à la matière noire et aide à unifier les forces.",
+            "Le Grand collisionneur de hadrons du CERN n'a trouvé aucun partenaire supersymétrique, ce qui écarte les versions les plus simples."
+          ],
+          "ignore": [
+            "Si la supersymétrie existe à des énergies plus élevées, ou pas du tout.",
+            "Si elle est nécessaire à une théorie complète comme la théorie des cordes."
+          ],
+          "dur": [
+            "La théorie a de nombreux paramètres libres et peut toujours repousser ses particules hors de portée.",
+            "Les futurs collisionneurs plus puissants demanderont des décennies."
+          ],
+          "enjeu": "Comprendre la masse du boson de Higgs, la matière noire et la structure profonde des forces.",
+          "commencer": [
+            "La physique des particules théorique et expérimentale.",
+            "Un premier pas : comprendre la différence entre bosons et fermions.",
+            "Les deux articles ci-dessous : une introduction à la supersymétrie, et un bilan après les premières données du LHC."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1142/9789812839657_0001"
+          },
+          {
+            "doi": "10.1146/annurev-nucl-102010-130447"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Supersymmetry is a hypothetical symmetry that would give every known particle a still-unknown partner.",
+            "It was attractive: it stabilises the Higgs boson mass, provides a dark matter candidate and helps unify the forces.",
+            "CERN's Large Hadron Collider has found no supersymmetric partner, which rules out the simplest versions."
+          ],
+          "ignore": [
+            "Whether supersymmetry exists at higher energies, or not at all.",
+            "Whether it is needed for a complete theory such as string theory."
+          ],
+          "dur": [
+            "The theory has many free parameters and can always push its particles out of reach.",
+            "Future, more powerful colliders will take decades."
+          ],
+          "enjeu": "Understanding the Higgs boson mass, dark matter and the deep structure of the forces.",
+          "commencer": [
+            "Theoretical and experimental particle physics.",
+            "A first step: understand the difference between bosons and fermions.",
+            "The two articles below: an introduction to supersymmetry, and an assessment after the first LHC data."
+          ]
+        }
       }
     },
     {
@@ -6131,6 +9435,62 @@
       "nom": {
         "fr": "Problème de la hiérarchie",
         "en": "Hierarchy problem"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Problème de la hiérarchie",
+          "en": "Hierarchy problem"
+        },
+        "fr": {
+          "savoir": [
+            "Entre deux protons, la gravité est incomparablement plus faible que la force électrique.",
+            "En physique des particules, ce problème prend la forme de la masse du boson de Higgs : les corrections quantiques devraient la rendre énorme, et pourtant elle est petite.",
+            "Des propositions de la fin du XXe siècle expliquent cette faiblesse par des dimensions d'espace supplémentaires, grandes ou courbées, dans lesquelles la gravité se dilue."
+          ],
+          "ignore": [
+            "Quel mécanisme explique cet écart : nouvelle symétrie, dimensions supplémentaires, ou simple hasard dans un multivers.",
+            "Pourquoi les nouvelles particules attendues au LHC pour résoudre le problème n'ont pas été vues."
+          ],
+          "dur": [
+            "Les effets prédits sont souvent à des énergies ou des distances hors de portée.",
+            "La question touche à la fois la gravité et la physique quantique."
+          ],
+          "enjeu": "Comprendre pourquoi l'univers a des échelles si différentes, et ce qui se cache au-delà du modèle standard.",
+          "commencer": [
+            "La physique théorique des particules.",
+            "Un premier pas : comparer la force électrique et la gravité entre deux électrons.",
+            "Les deux articles ci-dessous : les dimensions supplémentaires millimétriques, et le modèle de Randall et Sundrum."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1016/S0370-2693(98)00466-3"
+          },
+          {
+            "doi": "10.1103/PhysRevLett.83.3370"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Between two protons, gravity is incomparably weaker than the electric force.",
+            "In particle physics, the problem takes the form of the Higgs boson mass: quantum corrections should make it enormous, yet it is small.",
+            "Proposals from the end of the 20th century explain this weakness with extra space dimensions, large or warped, into which gravity dilutes."
+          ],
+          "ignore": [
+            "Which mechanism explains the gap: a new symmetry, extra dimensions, or mere chance in a multiverse.",
+            "Why the new particles expected at the LHC to solve the problem have not been seen."
+          ],
+          "dur": [
+            "The predicted effects are often at energies or distances out of reach.",
+            "The question involves both gravity and quantum physics."
+          ],
+          "enjeu": "Understanding why the universe has such different scales, and what lies beyond the standard model.",
+          "commencer": [
+            "Theoretical particle physics.",
+            "A first step: compare the electric force and gravity between two electrons.",
+            "The two articles below: millimetre-sized extra dimensions, and the Randall–Sundrum model."
+          ]
+        }
       }
     }
   ]
