@@ -5,7 +5,7 @@ State on 18 November 2026. Priorities first. Legend: `[x]` done, `[~]` partly do
 ## Content
 
 - [x] 150 questions, each with its source (Science 2005, Millennium problems, Hilbert, Wikipedia lists, Smale, 8 documented mysteries).
-- [~] **Fiches**: 41 of 150 written (all bilingual, references verified in OpenAlex). 109 to write. Batch 1 (12 fiches, Dec 2026) needs `node fetch-fiches.mjs` to download its Wikipedia excerpts. Four mystery fiches have no reference yet (Nazca, Phaistos, Linear A, Kryptos).
+- [~] **Fiches**: 53 of 150 written (all bilingual, references verified in OpenAlex). 97 to write. Batches 1 and 2 (24 fiches, Dec 2026) need `node fetch-fiches.mjs` to download its Wikipedia excerpts. Four mystery fiches have no reference yet (Nazca, Phaistos, Linear A, Kryptos).
 - [ ] **Named reviewers**: contact specialists as soon as 30 fiches are ready (needs the author). Use ORCID; list by discipline.
 - [ ] Verify the 25 *Science* 2005 questions against the official list (some were written from memory).
 - [ ] More mysteries (Beale ciphers, rongorongo, Indus script, dancing plague of 1518, Mary Celeste, Hessdalen lights): only those with a research field.

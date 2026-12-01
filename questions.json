@@ -2919,6 +2919,64 @@
       "nom": {
         "fr": "Sens magnétique",
         "en": "Magnetic sense"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Magnétoréception",
+          "en": "Magnetoreception"
+        },
+        "fr": {
+          "savoir": [
+            "Des oiseaux migrateurs, des tortues, des poissons et d'autres animaux se servent du champ magnétique terrestre pour s'orienter.",
+            "Chez les oiseaux, cette « boussole » dépend de la lumière et réagit à l'inclinaison des lignes de champ plutôt qu'à leur sens.",
+            "Hypothèse principale : une réaction chimique dans l'œil, impliquant une protéine appelée cryptochrome, dont l'issue dépend du champ magnétique par un effet quantique (paires de radicaux)."
+          ],
+          "ignore": [
+            "Si le cryptochrome est vraiment le capteur chez l'animal vivant, et comment le signal arrive au cerveau.",
+            "S'il existe aussi un sens fondé sur de petits cristaux magnétiques, et chez quelles espèces.",
+            "Comment un effet aussi faible résiste au bruit thermique dans une cellule."
+          ],
+          "dur": [
+            "Le champ terrestre est très faible et ses effets sur les molécules sont minuscules.",
+            "Les expériences de comportement sont difficiles à reproduire, et le bruit électromagnétique ambiant peut les perturber."
+          ],
+          "enjeu": "Comprendre un sens que nous n'avons pas, et un possible exemple d'effet quantique utilisé par le vivant.",
+          "commencer": [
+            "La biologie sensorielle, la biophysique et la chimie quantique.",
+            "Un premier pas : comprendre ce qu'est un radical libre.",
+            "Les deux articles ci-dessous : une revue du mécanisme des paires de radicaux, et une mesure sur le cryptochrome d'un oiseau migrateur."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1146/annurev-biophys-032116-094545"
+          },
+          {
+            "doi": "10.1038/s41586-021-03618-9"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Migratory birds, turtles, fish and other animals use the Earth's magnetic field to find their way.",
+            "In birds, this “compass” depends on light and responds to the tilt of the field lines rather than their direction.",
+            "Main hypothesis: a chemical reaction in the eye, involving a protein called cryptochrome, whose outcome depends on the magnetic field through a quantum effect (radical pairs)."
+          ],
+          "ignore": [
+            "Whether cryptochrome really is the sensor in the living animal, and how the signal reaches the brain.",
+            "Whether there is also a sense based on tiny magnetic crystals, and in which species.",
+            "How such a weak effect survives thermal noise in a cell."
+          ],
+          "dur": [
+            "The Earth's field is very weak and its effects on molecules are tiny.",
+            "Behavioural experiments are hard to reproduce, and ambient electromagnetic noise can disturb them."
+          ],
+          "enjeu": "Understanding a sense we lack, and a possible example of a quantum effect used by living things.",
+          "commencer": [
+            "Sensory biology, biophysics and quantum chemistry.",
+            "A first step: understand what a free radical is.",
+            "The two articles below: a review of the radical-pair mechanism, and a measurement on the cryptochrome of a migratory bird."
+          ]
+        }
       }
     },
     {
@@ -3015,6 +3073,62 @@
       "nom": {
         "fr": "Cycle solaire",
         "en": "Solar cycle"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Cycle solaire",
+          "en": "Solar cycle"
+        },
+        "fr": {
+          "savoir": [
+            "Le nombre de taches solaires monte et descend selon un cycle d'environ onze ans ; à chaque cycle, le champ magnétique global du Soleil s'inverse.",
+            "Ce cycle est attribué à une « dynamo » : les mouvements du gaz conducteur à l'intérieur du Soleil, et sa rotation plus rapide à l'équateur qu'aux pôles, entretiennent le champ.",
+            "Le cycle n'est pas régulier : au XVIIe siècle, les taches ont presque disparu pendant des décennies (le minimum de Maunder)."
+          ],
+          "ignore": [
+            "Où et comment la dynamo opère exactement dans le Soleil.",
+            "Pourquoi l'intensité des cycles varie autant, et comment prévoir le prochain longtemps à l'avance."
+          ],
+          "dur": [
+            "On ne voit que la surface : l'intérieur n'est sondé qu'indirectement, par les vibrations du Soleil.",
+            "Les simulations ne peuvent pas atteindre les conditions réelles de turbulence du Soleil."
+          ],
+          "enjeu": "Prévoir l'activité solaire, qui affecte satellites, communications et réseaux électriques, et comprendre le magnétisme des étoiles.",
+          "commencer": [
+            "La physique solaire et la magnétohydrodynamique.",
+            "Un premier pas : comprendre ce qu'est une tache solaire.",
+            "Les deux articles ci-dessous : une revue du cycle solaire, et une revue des modèles de dynamo."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1007/lrsp-2015-4"
+          },
+          {
+            "doi": "10.12942/lrsp-2010-3"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The number of sunspots rises and falls in a cycle of about eleven years; at each cycle, the Sun's global magnetic field flips.",
+            "The cycle is attributed to a “dynamo”: motions of conducting gas inside the Sun, and its faster rotation at the equator than at the poles, sustain the field.",
+            "The cycle is not regular: in the 17th century, sunspots almost vanished for decades (the Maunder minimum)."
+          ],
+          "ignore": [
+            "Where and how exactly the dynamo operates inside the Sun.",
+            "Why the strength of cycles varies so much, and how to forecast the next one long in advance."
+          ],
+          "dur": [
+            "Only the surface is seen: the interior is probed only indirectly, through the Sun's vibrations.",
+            "Simulations cannot reach the real turbulence conditions of the Sun."
+          ],
+          "enjeu": "Forecasting solar activity, which affects satellites, communications and power grids, and understanding the magnetism of stars.",
+          "commencer": [
+            "Solar physics and magnetohydrodynamics.",
+            "A first step: understand what a sunspot is.",
+            "The two articles below: a review of the solar cycle, and a review of dynamo models."
+          ]
+        }
       }
     },
     {
@@ -3134,6 +3248,62 @@
       "nom": {
         "fr": "Trous noirs supermassifs",
         "en": "Supermassive black holes"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Trou noir supermassif",
+          "en": "Supermassive black hole"
+        },
+        "fr": {
+          "savoir": [
+            "Au centre de la plupart des grandes galaxies se trouve un trou noir de millions à milliards de fois la masse du Soleil.",
+            "Des quasars très lointains montrent que de tels trous noirs existaient déjà quand l'univers avait moins d'un milliard d'années.",
+            "Le télescope James-Webb trouve des trous noirs actifs encore plus tôt, et parfois plus nombreux que prévu."
+          ],
+          "ignore": [
+            "De quelles « graines » ils sont partis : restes d'étoiles de première génération, ou effondrement direct de gros nuages de gaz.",
+            "Comment ils ont pu avaler de la matière assez vite pour grossir à ce point en si peu de temps."
+          ],
+          "dur": [
+            "Ces objets sont extrêmement lointains et leurs premières phases sont trop faibles pour être vues.",
+            "Les simulations doivent couvrir à la fois l'échelle d'une galaxie et celle du trou noir, ce qui est très coûteux."
+          ],
+          "enjeu": "Comprendre comment les galaxies et leurs trous noirs se sont formés ensemble dans l'univers jeune.",
+          "commencer": [
+            "L'astrophysique et la cosmologie.",
+            "Un premier pas : comprendre la limite d'Eddington, qui freine la croissance d'un trou noir.",
+            "Les deux articles ci-dessous : un quasar très lointain, et une revue sur la formation des premiers trous noirs massifs."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature25180"
+          },
+          {
+            "doi": "10.1146/annurev-astro-120419-014455"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "At the centre of most large galaxies lies a black hole of millions to billions of times the mass of the Sun.",
+            "Very distant quasars show that such black holes already existed when the universe was less than a billion years old.",
+            "The James Webb telescope finds active black holes even earlier, and sometimes more numerous than expected."
+          ],
+          "ignore": [
+            "What “seeds” they started from: remnants of first-generation stars, or the direct collapse of large gas clouds.",
+            "How they could swallow matter fast enough to grow so much in so little time."
+          ],
+          "dur": [
+            "These objects are extremely distant and their first phases are too faint to be seen.",
+            "Simulations must cover both the scale of a galaxy and that of the black hole, which is very costly."
+          ],
+          "enjeu": "Understanding how galaxies and their black holes formed together in the young universe.",
+          "commencer": [
+            "Astrophysics and cosmology.",
+            "A first step: understand the Eddington limit, which slows down a black hole's growth.",
+            "The two articles below: a very distant quasar, and a review on the formation of the first massive black holes."
+          ]
+        }
       }
     },
     {
@@ -3153,6 +3323,62 @@
       "nom": {
         "fr": "Mécanisme des supernovas",
         "en": "How supernovae explode"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Supernova à effondrement de cœur",
+          "en": "Core-collapse supernova"
+        },
+        "fr": {
+          "savoir": [
+            "Quand une étoile massive a épuisé son combustible, son cœur de fer s'effondre en une fraction de seconde en une étoile à neutrons.",
+            "La matière qui tombe rebondit sur ce cœur, mais l'onde de choc s'arrête vite : il faut une source d'énergie supplémentaire pour faire exploser l'étoile.",
+            "L'idée dominante : les neutrinos émis en masse par le cœur chauffent la matière derrière le choc et le relancent. Les neutrinos captés lors d'une supernova dans une galaxie voisine ont confirmé ce flux énorme."
+          ],
+          "ignore": [
+            "Si ce mécanisme suffit dans tous les cas, et pourquoi certaines étoiles explosent et d'autres s'effondrent en trou noir sans bruit.",
+            "Quel rôle jouent la rotation, le champ magnétique et la turbulence."
+          ],
+          "dur": [
+            "Il faut simuler l'explosion en trois dimensions avec la physique des neutrinos, ce qui demande les plus gros supercalculateurs.",
+            "Une supernova proche, observable en détail, ne survient dans notre galaxie que rarement."
+          ],
+          "enjeu": "Comprendre d'où viennent beaucoup des éléments chimiques qui nous composent, et la naissance des étoiles à neutrons et des trous noirs.",
+          "commencer": [
+            "L'astrophysique nucléaire et la simulation numérique.",
+            "Un premier pas : comprendre pourquoi la fusion s'arrête au fer.",
+            "Les deux articles ci-dessous : deux revues sur le mécanisme d'explosion."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1146/annurev-nucl-102711-094901"
+          },
+          {
+            "doi": "10.1038/s41586-020-03059-w"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "When a massive star has used up its fuel, its iron core collapses within a fraction of a second into a neutron star.",
+            "Infalling matter bounces off this core, but the shock wave soon stalls: an extra energy source is needed to blow the star apart.",
+            "The leading idea: neutrinos emitted in huge numbers by the core heat the matter behind the shock and revive it. Neutrinos caught from a supernova in a neighbouring galaxy confirmed this enormous flux."
+          ],
+          "ignore": [
+            "Whether this mechanism suffices in every case, and why some stars explode while others collapse quietly into a black hole.",
+            "What role rotation, magnetic fields and turbulence play."
+          ],
+          "dur": [
+            "The explosion must be simulated in three dimensions with neutrino physics, which takes the largest supercomputers.",
+            "A nearby supernova, observable in detail, occurs in our galaxy only rarely."
+          ],
+          "enjeu": "Understanding where many of the chemical elements we are made of come from, and the birth of neutron stars and black holes.",
+          "commencer": [
+            "Nuclear astrophysics and numerical simulation.",
+            "A first step: understand why fusion stops at iron.",
+            "The two articles below: two reviews of the explosion mechanism."
+          ]
+        }
       }
     },
     {
@@ -3289,6 +3515,64 @@
       "nom": {
         "fr": "Éléments superlourds",
         "en": "Superheavy elements"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Îlot de stabilité",
+          "en": "Island of stability"
+        },
+        "fr": {
+          "savoir": [
+            "Les éléments les plus lourds n'existent pas dans la nature : on les fabrique un atome à la fois en faisant entrer des noyaux en collision dans des accélérateurs.",
+            "Le plus lourd connu, l'oganesson (élément 118), a été obtenu à Doubna par une équipe russo-américaine ; ses atomes se désintègrent en une fraction de seconde.",
+            "La théorie prévoit un « îlot de stabilité » : des noyaux superlourds, avec certains nombres de protons et de neutrons, qui pourraient vivre bien plus longtemps."
+          ],
+          "ignore": [
+            "Combien d'éléments peuvent exister avant que les noyaux ou les atomes cessent d'avoir un sens physique.",
+            "Si l'îlot de stabilité existe, et à quel point ses noyaux seraient stables.",
+            "Si les éléments très lourds suivent encore la logique du tableau : les effets de la relativité modifient leur chimie."
+          ],
+          "dur": [
+            "Il faut des semaines de faisceau pour produire quelques atomes, et les cibles nécessaires sont rarissimes.",
+            "Les noyaux de l'îlot demanderaient plus de neutrons que les combinaisons accessibles n'en fournissent."
+          ],
+          "enjeu": "Savoir jusqu'où va la matière, et tester nos théories du noyau et de l'atome dans des conditions extrêmes.",
+          "commencer": [
+            "La physique nucléaire et la chimie théorique.",
+            "Un premier pas : comprendre pourquoi un noyau a besoin de neutrons pour tenir.",
+            "Les deux articles ci-dessous : la synthèse de l'élément 118, et un tableau périodique théorique étendu."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1103/PhysRevC.74.044602"
+          },
+          {
+            "doi": "10.1039/C0CP01575J"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The heaviest elements do not exist in nature: they are made one atom at a time by colliding nuclei in accelerators.",
+            "The heaviest known, oganesson (element 118), was obtained in Dubna by a Russian-American team; its atoms decay within a fraction of a second.",
+            "Theory predicts an “island of stability”: superheavy nuclei, with certain numbers of protons and neutrons, that could live much longer."
+          ],
+          "ignore": [
+            "How many elements can exist before nuclei or atoms stop making physical sense.",
+            "Whether the island of stability exists, and how stable its nuclei would be.",
+            "Whether very heavy elements still follow the logic of the table: relativity changes their chemistry."
+          ],
+          "dur": [
+            "Weeks of beam are needed to produce a few atoms, and the required targets are extremely rare.",
+            "Nuclei of the island would need more neutrons than the accessible combinations supply."
+          ],
+          "enjeu": "Knowing how far matter goes, and testing our theories of the nucleus and the atom in extreme conditions.",
+          "commencer": [
+            "Nuclear physics and theoretical chemistry.",
+            "A first step: understand why a nucleus needs neutrons to hold together.",
+            "The two articles below: the synthesis of element 118, and an extended theoretical periodic table."
+          ]
+        }
       }
     },
     {
@@ -3448,6 +3732,62 @@
       "nom": {
         "fr": "Reproduction sexuée",
         "en": "Sexual reproduction"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Évolution de la reproduction sexuée",
+          "en": "Evolution of sexual reproduction"
+        },
+        "fr": {
+          "savoir": [
+            "Une femelle asexuée transmet tous ses gènes et tous ses descendants peuvent pondre : en théorie, les clones devraient vite l'emporter. C'est le « double coût » du sexe.",
+            "Pourtant presque tous les animaux et plantes se reproduisent sexuellement, au moins de temps en temps.",
+            "Deux grandes familles d'explications : le brassage des gènes aide à éliminer les mutations nuisibles, et à suivre des parasites qui évoluent sans cesse (la « Reine rouge »)."
+          ],
+          "ignore": [
+            "Quelle explication pèse le plus, et si elles suffisent à compenser le coût du sexe.",
+            "Comment le sexe est apparu chez les premiers eucaryotes."
+          ],
+          "dur": [
+            "Il faut mesurer des avantages faibles sur de très nombreuses générations.",
+            "Les expériences ne sont possibles qu'avec des organismes à vie courte, dont les résultats ne se transposent pas forcément."
+          ],
+          "enjeu": "Comprendre une caractéristique centrale du vivant, et pourquoi la diversité génétique protège des maladies.",
+          "commencer": [
+            "La biologie évolutive et la génétique des populations.",
+            "Un premier pas : comprendre le « double coût » du sexe avec un petit calcul de descendants.",
+            "Les deux articles ci-dessous : une revue théorique, et une expérience sur des vers face à un parasite."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nrg761"
+          },
+          {
+            "doi": "10.1126/science.1206360"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "An asexual female passes on all her genes and all her offspring can bear young: in theory, clones should quickly win. This is the “twofold cost” of sex.",
+            "Yet almost all animals and plants reproduce sexually, at least from time to time.",
+            "Two broad families of explanations: gene shuffling helps clear harmful mutations, and keep up with ever-evolving parasites (the “Red Queen”)."
+          ],
+          "ignore": [
+            "Which explanation weighs most, and whether they are enough to offset the cost of sex.",
+            "How sex appeared in the first eukaryotes."
+          ],
+          "dur": [
+            "Small advantages must be measured over a great many generations.",
+            "Experiments are only possible with short-lived organisms, whose results do not necessarily carry over."
+          ],
+          "enjeu": "Understanding a central feature of life, and why genetic diversity protects against disease.",
+          "commencer": [
+            "Evolutionary biology and population genetics.",
+            "A first step: understand the “twofold cost” of sex with a small count of descendants.",
+            "The two articles below: a theoretical review, and an experiment on worms facing a parasite."
+          ]
+        }
       }
     },
     {
@@ -3468,6 +3808,62 @@
       "nom": {
         "fr": "Origine des virus",
         "en": "Origin of viruses"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Virus",
+          "en": "Viral evolution"
+        },
+        "fr": {
+          "savoir": [
+            "Les virus infectent tous les groupes du vivant, des bactéries aux humains. Ils ne laissent pas de fossiles.",
+            "Trois scénarios classiques : des virus plus anciens que les cellules, des cellules simplifiées à l'extrême, ou des morceaux de génome qui se sont échappés de cellules.",
+            "Certains gènes, comme ceux des capsides, se retrouvent chez des virus très différents, ce qui suggère des lignées très anciennes."
+          ],
+          "ignore": [
+            "Quel scénario est le bon, ou si chaque grand groupe de virus a une origine différente.",
+            "Si les virus géants, aussi gros que certaines bactéries, sont des cellules réduites ou des virus qui ont accumulé des gènes."
+          ],
+          "dur": [
+            "Les virus évoluent vite et échangent des gènes avec leurs hôtes, ce qui efface les traces anciennes.",
+            "Ils n'ont pas de gène commun à tous qui permettrait de construire un seul arbre."
+          ],
+          "enjeu": "Comprendre le rôle des virus dans l'histoire du vivant : une partie de notre propre génome vient d'eux.",
+          "commencer": [
+            "La virologie et la biologie évolutive.",
+            "Un premier pas : comprendre ce qu'est une capside.",
+            "Les deux articles ci-dessous : deux propositions sur l'origine ancienne des virus."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1186/1745-6150-1-29"
+          },
+          {
+            "doi": "10.1038/s41579-019-0205-6"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Viruses infect every group of living things, from bacteria to humans. They leave no fossils.",
+            "Three classic scenarios: viruses older than cells, cells simplified to the extreme, or pieces of genome that escaped from cells.",
+            "Some genes, such as those of capsids, are found in very different viruses, which suggests very old lineages."
+          ],
+          "ignore": [
+            "Which scenario is right, or whether each major group of viruses has a different origin.",
+            "Whether giant viruses, as large as some bacteria, are reduced cells or viruses that accumulated genes."
+          ],
+          "dur": [
+            "Viruses evolve fast and swap genes with their hosts, which erases old traces.",
+            "They have no gene shared by all that would allow a single tree to be built."
+          ],
+          "enjeu": "Understanding the role of viruses in the history of life: part of our own genome comes from them.",
+          "commencer": [
+            "Virology and evolutionary biology.",
+            "A first step: understand what a capsid is.",
+            "The two articles below: two proposals on the ancient origin of viruses."
+          ]
+        }
       }
     },
     {
@@ -3565,6 +3961,64 @@
       "nom": {
         "fr": "Ancêtre commun",
         "en": "Last common ancestor"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Dernier ancêtre commun universel",
+          "en": "Last universal common ancestor"
+        },
+        "fr": {
+          "savoir": [
+            "Tous les êtres vivants partagent le même code génétique et de nombreuses protéines : ils descendent d'une population ancestrale commune, appelée LUCA.",
+            "En comparant les génomes actuels, on reconstruit les gènes que LUCA possédait probablement.",
+            "Ces reconstructions suggèrent un organisme déjà complexe, vivant sans oxygène et peut-être près de sources chaudes."
+          ],
+          "ignore": [
+            "Quand LUCA a vécu, et dans quel milieu.",
+            "Quels gènes il avait vraiment : les échanges de gènes entre lignées brouillent les arbres de parenté.",
+            "S'il s'agissait d'un organisme unique ou d'une communauté qui échangeait des gènes."
+          ],
+          "dur": [
+            "Aucun fossile ne permet de l'identifier : tout repose sur la comparaison des génomes actuels.",
+            "Les transferts de gènes entre espèces au fil du temps rendent les reconstructions incertaines."
+          ],
+          "enjeu": "Comprendre les débuts de la vie sur Terre, et ce qui était déjà en place avant la séparation des grandes lignées.",
+          "commencer": [
+            "La biologie évolutive et la bioinformatique.",
+            "Un premier pas : comprendre comment on construit un arbre de parenté à partir de séquences d'ADN.",
+            "Les deux articles ci-dessous : deux reconstructions de LUCA."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nmicrobiol.2016.116"
+          },
+          {
+            "doi": "10.1038/s41559-024-02461-1"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "All living things share the same genetic code and many proteins: they descend from a common ancestral population, called LUCA.",
+            "By comparing today's genomes, the genes LUCA probably had are reconstructed.",
+            "These reconstructions suggest an organism that was already complex, living without oxygen and perhaps near hot springs."
+          ],
+          "ignore": [
+            "When LUCA lived, and in what environment.",
+            "Which genes it really had: gene exchanges between lineages blur the family trees.",
+            "Whether it was a single organism or a community that exchanged genes."
+          ],
+          "dur": [
+            "No fossil can identify it: everything relies on comparing today's genomes.",
+            "Gene transfers between species over time make the reconstructions uncertain."
+          ],
+          "enjeu": "Understanding the beginnings of life on Earth, and what was already in place before the great lineages split.",
+          "commencer": [
+            "Evolutionary biology and bioinformatics.",
+            "A first step: understand how a family tree is built from DNA sequences.",
+            "The two articles below: two reconstructions of LUCA."
+          ]
+        }
       }
     },
     {
@@ -3818,6 +4272,62 @@
       "nom": {
         "fr": "Origine des fleurs",
         "en": "Origin of flowers"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Angiospermes",
+          "en": "Flowering plant"
+        },
+        "fr": {
+          "savoir": [
+            "Les plantes à fleurs dominent aujourd'hui la végétation terrestre, mais elles apparaissent tard dans les fossiles, au Crétacé, et se diversifient très vite.",
+            "Darwin trouvait cette apparition soudaine si gênante qu'il parlait d'un « abominable mystère ».",
+            "Les arbres de parenté fondés sur l'ADN placent l'Amborella, un arbuste de Nouvelle-Calédonie, à la base des plantes à fleurs actuelles. On a reconstruit à quoi ressemblait la fleur ancestrale."
+          ],
+          "ignore": [
+            "De quelles plantes les plantes à fleurs descendent : leurs plus proches parents fossiles ne sont pas identifiés.",
+            "Pourquoi elles se sont diversifiées si vite, et si leur origine est bien plus ancienne que les premiers fossiles."
+          ],
+          "dur": [
+            "Les fleurs sont fragiles et se fossilisent mal.",
+            "Les datations par l'ADN et celles par les fossiles ne concordent pas toujours."
+          ],
+          "enjeu": "Comprendre l'origine des plantes dont dépendent presque toute notre alimentation et une grande partie des écosystèmes.",
+          "commencer": [
+            "La botanique, la paléontologie et la phylogénie.",
+            "Un premier pas : comprendre ce qui distingue une plante à fleurs d'un conifère.",
+            "Les deux articles ci-dessous : le sens du « mystère » de Darwin, et la reconstruction de la fleur ancestrale."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.3732/ajb.0800150"
+          },
+          {
+            "doi": "10.1038/ncomms16047"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Flowering plants dominate land vegetation today, but they appear late in the fossil record, in the Cretaceous, and diversify very fast.",
+            "Darwin found this sudden appearance so troubling that he called it an “abominable mystery”.",
+            "DNA-based family trees place Amborella, a shrub from New Caledonia, at the base of today's flowering plants. What the ancestral flower looked like has been reconstructed."
+          ],
+          "ignore": [
+            "Which plants flowering plants descend from: their closest fossil relatives are not identified.",
+            "Why they diversified so fast, and whether their origin is much older than the first fossils."
+          ],
+          "dur": [
+            "Flowers are fragile and fossilise poorly.",
+            "DNA-based and fossil-based dates do not always agree."
+          ],
+          "enjeu": "Understanding the origin of the plants on which almost all our food and much of the ecosystems depend.",
+          "commencer": [
+            "Botany, palaeontology and phylogenetics.",
+            "A first step: understand what sets a flowering plant apart from a conifer.",
+            "The two articles below: the meaning of Darwin's “mystery”, and the reconstruction of the ancestral flower."
+          ]
+        }
       }
     },
     {
@@ -3839,6 +4349,62 @@
       "nom": {
         "fr": "Disparition de Néandertal",
         "en": "Neanderthal extinction"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Extinction des Néandertaliens",
+          "en": "Neanderthal extinction"
+        },
+        "fr": {
+          "savoir": [
+            "Néandertal a vécu en Europe et en Asie occidentale pendant des centaines de milliers d'années, puis a disparu peu après l'arrivée d'Homo sapiens.",
+            "Les datations montrent que les deux espèces ont cohabité en Europe pendant plusieurs milliers d'années.",
+            "La lecture de son génome montre que les humains actuels hors d'Afrique portent un peu d'ADN néandertalien : les deux espèces se sont croisées."
+          ],
+          "ignore": [
+            "Pourquoi Néandertal a disparu : concurrence avec Homo sapiens, changements de climat, petites populations fragiles, maladies, ou absorption par métissage.",
+            "Pourquoi les autres espèces humaines, comme les Dénisoviens, ont aussi disparu."
+          ],
+          "dur": [
+            "Les restes de cette époque sont rares, et la datation au radiocarbone devient imprécise à ces âges.",
+            "Plusieurs causes ont pu agir ensemble, ce qui rend difficile de peser chacune."
+          ],
+          "enjeu": "Comprendre comment notre espèce est devenue la seule humaine sur Terre.",
+          "commencer": [
+            "La paléoanthropologie, l'archéologie et la génétique ancienne.",
+            "Un premier pas : comprendre comment on extrait de l'ADN d'os anciens.",
+            "Les deux articles ci-dessous : une datation de la disparition, et le premier génome néandertalien."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature13621"
+          },
+          {
+            "doi": "10.1126/science.1188021"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Neanderthals lived in Europe and western Asia for hundreds of thousands of years, then disappeared shortly after Homo sapiens arrived.",
+            "Dating shows that the two species lived side by side in Europe for several thousand years.",
+            "Reading its genome shows that people today outside Africa carry a little Neanderthal DNA: the two species interbred."
+          ],
+          "ignore": [
+            "Why Neanderthals disappeared: competition with Homo sapiens, climate change, small fragile populations, disease, or absorption through interbreeding.",
+            "Why other human species, such as the Denisovans, also disappeared."
+          ],
+          "dur": [
+            "Remains from this period are rare, and radiocarbon dating becomes imprecise at these ages.",
+            "Several causes may have acted together, which makes it hard to weigh each one."
+          ],
+          "enjeu": "Understanding how our species became the only human one on Earth.",
+          "commencer": [
+            "Palaeoanthropology, archaeology and ancient genetics.",
+            "A first step: understand how DNA is extracted from ancient bones.",
+            "The two articles below: a dating of the disappearance, and the first Neanderthal genome."
+          ]
+        }
       }
     },
     {
@@ -4116,6 +4682,62 @@
       "nom": {
         "fr": "Noyau de la Terre",
         "en": "Earth's core"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Noyau terrestre",
+          "en": "Earth's outer core"
+        },
+        "fr": {
+          "savoir": [
+            "Le noyau, au centre de la Terre, comprend une partie externe liquide et une graine solide. On le connaît surtout grâce aux ondes des séismes.",
+            "Francis Birch a montré que le noyau est un peu moins dense que du fer pur à la même pression : il contient donc des éléments plus légers.",
+            "Les mouvements du fer liquide produisent le champ magnétique terrestre."
+          ],
+          "ignore": [
+            "Quels éléments légers il contient (soufre, silicium, oxygène, carbone, hydrogène) et en quelles proportions.",
+            "L'âge de la graine solide, et sa température exacte."
+          ],
+          "dur": [
+            "On ne peut pas l'échantillonner : tout vient de mesures indirectes.",
+            "Reproduire en laboratoire les pressions et températures du centre de la Terre est à la limite de ce que l'on sait faire."
+          ],
+          "enjeu": "Comprendre la formation de la Terre, et combien de temps son champ magnétique, qui nous protège, va durer.",
+          "commencer": [
+            "La géophysique et la physique des minéraux.",
+            "Un premier pas : comprendre comment les ondes sismiques révèlent l'intérieur de la Terre.",
+            "Les deux articles ci-dessous : l'article fondateur de Birch, et une revue récente."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1029/JZ057i002p00227"
+          },
+          {
+            "doi": "10.1146/annurev-earth-050212-124007"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The core, at the centre of the Earth, has a liquid outer part and a solid inner core. It is known mainly through earthquake waves.",
+            "Francis Birch showed that the core is slightly less dense than pure iron at the same pressure: it therefore contains lighter elements.",
+            "The motions of liquid iron produce the Earth's magnetic field."
+          ],
+          "ignore": [
+            "Which light elements it contains (sulphur, silicon, oxygen, carbon, hydrogen) and in what proportions.",
+            "The age of the solid inner core, and its exact temperature."
+          ],
+          "dur": [
+            "It cannot be sampled: everything comes from indirect measurements.",
+            "Reproducing in the laboratory the pressures and temperatures of the Earth's centre is at the limit of what can be done."
+          ],
+          "enjeu": "Understanding how the Earth formed, and how long its magnetic field, which protects us, will last.",
+          "commencer": [
+            "Geophysics and mineral physics.",
+            "A first step: understand how seismic waves reveal the interior of the Earth.",
+            "The two articles below: Birch's founding article, and a recent review."
+          ]
+        }
       }
     },
     {
@@ -4136,6 +4758,64 @@
       "nom": {
         "fr": "El Niño",
         "en": "El Niño"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "El Niño",
+          "en": "El Niño–Southern Oscillation"
+        },
+        "fr": {
+          "savoir": [
+            "El Niño est un réchauffement des eaux de surface du Pacifique équatorial, qui revient tous les quelques années ; La Niña est la phase froide.",
+            "Il naît d'une interaction entre l'océan et les vents : des alizés plus faibles laissent l'eau chaude s'étaler vers l'est, ce qui affaiblit encore les vents.",
+            "Ses effets touchent le monde entier : sécheresses, inondations, récoltes, pêche."
+          ],
+          "ignore": [
+            "Pourquoi les épisodes arrivent de façon irrégulière, avec des intensités et des formes très différentes.",
+            "Comment le réchauffement climatique modifiera El Niño.",
+            "Pourquoi les prévisions restent peu fiables plus de quelques mois à l'avance."
+          ],
+          "dur": [
+            "Le système mêle océan et atmosphère à de nombreuses échelles, avec une part de hasard dû à la météo.",
+            "Les relevés précis ne couvrent que quelques dizaines d'épisodes : trop peu pour des statistiques solides."
+          ],
+          "enjeu": "Mieux prévoir les sécheresses et les inondations qui touchent des centaines de millions de personnes.",
+          "commencer": [
+            "L'océanographie et la climatologie.",
+            "Un premier pas : comprendre comment les alizés poussent l'eau chaude vers l'ouest du Pacifique.",
+            "Les deux articles ci-dessous : une revue sur la complexité d'El Niño, et une vue d'ensemble."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/s41586-018-0252-6"
+          },
+          {
+            "doi": "10.1126/science.1132588"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "El Niño is a warming of the surface waters of the equatorial Pacific that returns every few years; La Niña is the cold phase.",
+            "It arises from an interaction between ocean and winds: weaker trade winds let warm water spread east, which weakens the winds further.",
+            "Its effects reach the whole world: droughts, floods, harvests, fisheries."
+          ],
+          "ignore": [
+            "Why episodes arrive irregularly, with very different strengths and patterns.",
+            "How global warming will change El Niño.",
+            "Why forecasts remain unreliable more than a few months ahead."
+          ],
+          "dur": [
+            "The system mixes ocean and atmosphere at many scales, with a share of randomness due to weather.",
+            "Precise records cover only a few dozen episodes: too few for solid statistics."
+          ],
+          "enjeu": "Better forecasting the droughts and floods that affect hundreds of millions of people.",
+          "commencer": [
+            "Oceanography and climatology.",
+            "A first step: understand how the trade winds push warm water to the western Pacific.",
+            "The two articles below: a review of El Niño's complexity, and an overview."
+          ]
+        }
       }
     },
     {
