@@ -1950,6 +1950,62 @@
       "nom": {
         "fr": "Après le pétrole",
         "en": "After oil"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Transition énergétique",
+          "en": "Energy transition"
+        },
+        "fr": {
+          "savoir": [
+            "Le pétrole bon marché a porté l'économie mondiale, mais ses réserves faciles s'épuisent et sa combustion réchauffe le climat.",
+            "Steven Chu et Arun Majumdar ont décrit les options pour un avenir énergétique durable : renouvelables, stockage, efficacité, nucléaire.",
+            "Nathan Lewis et Daniel Nocera ont souligné que le soleil peut fournir bien plus que nos besoins, si l'on sait le capter et le stocker."
+          ],
+          "ignore": [
+            "Quelles technologies remplaceront le pétrole dans les transports lourds, l'aviation et la chimie.",
+            "À quelle vitesse la transition peut se faire, et à quel coût."
+          ],
+          "dur": [
+            "L'avenir dépend autant des prix, des politiques et des comportements que de la technique.",
+            "Les prévisions énergétiques passées se sont souvent trompées."
+          ],
+          "enjeu": "La réponse décide du climat, de l'économie et de la géopolitique des prochaines décennies.",
+          "commencer": [
+            "L'énergie, la physique et l'économie.",
+            "Un premier pas : comprendre la différence entre énergie primaire et énergie finale.",
+            "Les deux articles ci-dessous : les options de Chu et Majumdar, et le potentiel du solaire selon Lewis et Nocera."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature11475"
+          },
+          {
+            "doi": "10.1073/pnas.0603395103"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Cheap oil powered the world economy, but its easy reserves are running out and burning it warms the climate.",
+            "Steven Chu and Arun Majumdar described the options for a sustainable energy future: renewables, storage, efficiency, nuclear.",
+            "Nathan Lewis and Daniel Nocera stressed that the sun can provide far more than our needs, if we know how to capture and store it."
+          ],
+          "ignore": [
+            "Which technologies will replace oil in heavy transport, aviation and chemistry.",
+            "How fast the transition can happen, and at what cost."
+          ],
+          "dur": [
+            "The future depends on prices, policies and behaviour as much as on technology.",
+            "Past energy forecasts have often been wrong."
+          ],
+          "enjeu": "The answer will shape the climate, the economy and geopolitics in the coming decades.",
+          "commencer": [
+            "Energy, physics and economics.",
+            "A first step: understand the difference between primary and final energy.",
+            "The two articles below: Chu and Majumdar's options, and the solar potential according to Lewis and Nocera."
+          ]
+        }
       }
     },
     {
@@ -1971,6 +2027,62 @@
       "nom": {
         "fr": "Malthus",
         "en": "Malthus"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Malthusianisme",
+          "en": "Malthusianism"
+        },
+        "fr": {
+          "savoir": [
+            "Thomas Malthus pensait que la population croîtrait plus vite que la nourriture, condamnant l'humanité à la misère.",
+            "Les engrais azotés fabriqués industriellement ont permis de nourrir une population bien plus nombreuse que prévu.",
+            "Des projections récentes suggèrent que la population mondiale pourrait atteindre un maximum puis diminuer au cours de ce siècle."
+          ],
+          "ignore": [
+            "Si les limites des sols, de l'eau, du climat et de la biodiversité finiront par s'imposer.",
+            "Si l'innovation continuera de repousser ces limites."
+          ],
+          "dur": [
+            "Les projections à long terme dépendent de la fécondité, de la technologie et des politiques, toutes incertaines.",
+            "Les limites environnementales agissent lentement et de façon inégale selon les régions."
+          ],
+          "enjeu": "La question touche l'alimentation, l'environnement et le niveau de vie des générations futures.",
+          "commencer": [
+            "La démographie, l'agronomie et l'environnement.",
+            "Un premier pas : comprendre la transition démographique.",
+            "Les deux articles ci-dessous : un siècle de production d'ammoniac et les scénarios de population."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/ngeo325"
+          },
+          {
+            "doi": "10.1016/S0140-6736(20)30677-2"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Thomas Malthus thought population would grow faster than food, condemning humanity to misery.",
+            "Industrially made nitrogen fertilisers made it possible to feed a much larger population than expected.",
+            "Recent projections suggest that world population could peak and then decline during this century."
+          ],
+          "ignore": [
+            "Whether the limits of soils, water, climate and biodiversity will eventually prevail.",
+            "Whether innovation will keep pushing those limits back."
+          ],
+          "dur": [
+            "Long-term projections depend on fertility, technology and policies, all uncertain.",
+            "Environmental limits act slowly and unevenly across regions."
+          ],
+          "enjeu": "The question touches food, the environment and the living standards of future generations.",
+          "commencer": [
+            "Demography, agronomy and the environment.",
+            "A first step: understand the demographic transition.",
+            "The two articles below: a century of ammonia production and population scenarios."
+          ]
+        }
       }
     },
     {
@@ -6566,6 +6678,62 @@
       "nom": {
         "fr": "Protéines inconnues",
         "en": "Unknown proteins"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Protéome",
+          "en": "Proteome"
+        },
+        "fr": {
+          "savoir": [
+            "Le séquençage des génomes donne la liste des protéines d'un organisme, mais pas leur rôle. Pour une part importante d'entre elles, la fonction biologique est inconnue.",
+            "Même dans une bactérie réduite au minimum, conçue par l'équipe de Craig Venter avec le moins de gènes possible, près d'un tiers des gènes indispensables ont une fonction inconnue.",
+            "Les prédictions de structure par intelligence artificielle aident à deviner certains rôles, sans les démontrer."
+          ],
+          "ignore": [
+            "À quoi servent ces protéines « orphelines », et pourquoi elles sont si difficiles à étudier.",
+            "Combien de fonctions biologiques fondamentales restent à découvrir."
+          ],
+          "dur": [
+            "Les recherches se concentrent sur les protéines déjà connues : on étudie ce qui est déjà étudié.",
+            "Beaucoup de ces protéines n'ont d'effet visible que dans des conditions précises, difficiles à deviner."
+          ],
+          "enjeu": "Comprendre complètement le fonctionnement d'une cellule, et trouver de nouvelles cibles pour des médicaments.",
+          "commencer": [
+            "La biologie moléculaire, la biochimie et la bioinformatique.",
+            "Un premier pas : comprendre comment on devine la fonction d'une protéine par comparaison avec d'autres.",
+            "Les deux articles ci-dessous : ce qui reste à découvrir dans le protéome, et la bactérie au génome minimal."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1098/rsob.180241"
+          },
+          {
+            "doi": "10.1126/science.aad6253"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Sequencing genomes gives the list of an organism's proteins, but not their roles. For a large share of them, the biological function is unknown.",
+            "Even in a bacterium stripped to the minimum, designed by Craig Venter's team with as few genes as possible, nearly a third of the essential genes have an unknown function.",
+            "Structure predictions by artificial intelligence help guess some roles, without proving them."
+          ],
+          "ignore": [
+            "What these “orphan” proteins do, and why they are so hard to study.",
+            "How many fundamental biological functions remain to be discovered."
+          ],
+          "dur": [
+            "Research concentrates on proteins already known: what is already studied gets studied.",
+            "Many of these proteins have a visible effect only under specific conditions, hard to guess."
+          ],
+          "enjeu": "Fully understanding how a cell works, and finding new targets for drugs.",
+          "commencer": [
+            "Molecular biology, biochemistry and bioinformatics.",
+            "A first step: understand how a protein's function is guessed by comparison with others.",
+            "The two articles below: what remains to be discovered in the proteome, and the bacterium with a minimal genome."
+          ]
+        }
       }
     },
     {
@@ -6586,6 +6754,62 @@
       "nom": {
         "fr": "Taille des cellules",
         "en": "Cell size"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Croissance cellulaire",
+          "en": "Cell growth"
+        },
+        "fr": {
+          "savoir": [
+            "Les cellules d'une même espèce se divisent à une taille assez régulière : si elles étaient trop petites ou trop grosses, elles fonctionneraient mal.",
+            "Chez les bactéries, les mesures récentes montrent une règle simple : chaque cellule ajoute à peu près la même quantité de volume entre deux divisions (le modèle de « l'incrément »).",
+            "Chez les levures et les cellules animales, d'autres mécanismes, comme la dilution d'une protéine inhibitrice, sont proposés."
+          ],
+          "ignore": [
+            "Quelles molécules mesurent réellement la taille, et comment ce signal déclenche la division.",
+            "Si un principe commun existe chez tous les êtres vivants, ou si chaque groupe a sa solution."
+          ],
+          "dur": [
+            "Les cellules varient beaucoup d'une à l'autre, et il faut suivre des milliers d'individus.",
+            "Taille, croissance et cycle cellulaire sont liés : il est difficile d'agir sur l'un sans toucher les autres."
+          ],
+          "enjeu": "Comprendre un principe de base du vivant, et ce qui se dérègle dans les cellules cancéreuses.",
+          "commencer": [
+            "La biologie cellulaire, la microbiologie et la physique du vivant.",
+            "Un premier pas : comprendre la différence entre les modèles « taille seuil », « temps fixe » et « incrément ».",
+            "Les deux articles ci-dessous : deux études sur la régulation de la taille chez les bactéries."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1103/PhysRevLett.112.208102"
+          },
+          {
+            "doi": "10.1016/j.cub.2014.12.009"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Cells of the same species divide at a fairly regular size: if they were too small or too large, they would work poorly.",
+            "In bacteria, recent measurements show a simple rule: each cell adds roughly the same amount of volume between two divisions (the “adder” model).",
+            "In yeast and animal cells, other mechanisms are proposed, such as the dilution of an inhibitory protein."
+          ],
+          "ignore": [
+            "Which molecules actually measure size, and how this signal triggers division.",
+            "Whether a common principle exists in all living things, or whether each group has its own solution."
+          ],
+          "dur": [
+            "Cells vary a lot from one to the next, and thousands of individuals must be followed.",
+            "Size, growth and the cell cycle are linked: it is hard to act on one without touching the others."
+          ],
+          "enjeu": "Understanding a basic principle of life, and what goes wrong in cancer cells.",
+          "commencer": [
+            "Cell biology, microbiology and the physics of living systems.",
+            "A first step: understand the difference between the “sizer”, “timer” and “adder” models.",
+            "The two articles below: two studies of size regulation in bacteria."
+          ]
+        }
       }
     },
     {
@@ -6683,6 +6907,62 @@
       "nom": {
         "fr": "Forme des organes",
         "en": "Organ shape"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Morphogenèse",
+          "en": "Morphogenesis"
+        },
+        "fr": {
+          "savoir": [
+            "Les organes atteignent une forme et une taille remarquablement fiables : nos deux bras ont presque la même longueur.",
+            "Alan Turing a proposé que des substances qui diffusent et réagissent entre elles créent des motifs ; ce mécanisme explique certaines rayures et taches.",
+            "Des voies de signalisation, comme la voie Hippo, freinent la croissance quand l'organe a atteint la bonne taille ; les forces mécaniques jouent aussi un rôle."
+          ],
+          "ignore": [
+            "Comment un organe « sait » qu'il a atteint sa taille finale.",
+            "Comment signaux chimiques, forces mécaniques et croissance se coordonnent pour produire une forme précise en trois dimensions."
+          ],
+          "dur": [
+            "Le contrôle se fait à plusieurs échelles, de la molécule à l'organe entier.",
+            "Les mesures dans un embryon vivant, sans le perturber, sont difficiles."
+          ],
+          "enjeu": "Comprendre les malformations et les cancers, et fabriquer des organes en laboratoire.",
+          "commencer": [
+            "La biologie du développement, la physique et la modélisation.",
+            "Un premier pas : comprendre comment un gradient de substance peut indiquer une position.",
+            "Les deux articles ci-dessous : l'article de Turing sur la morphogenèse, et une revue sur la voie Hippo."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1098/rstb.1952.0012"
+          },
+          {
+            "doi": "10.1242/dev.045500"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Organs reach a remarkably reliable shape and size: our two arms are almost the same length.",
+            "Alan Turing proposed that substances that diffuse and react with each other create patterns; this mechanism explains some stripes and spots.",
+            "Signalling pathways, such as the Hippo pathway, slow growth once the organ has reached the right size; mechanical forces also play a role."
+          ],
+          "ignore": [
+            "How an organ “knows” it has reached its final size.",
+            "How chemical signals, mechanical forces and growth are coordinated to produce a precise three-dimensional shape."
+          ],
+          "dur": [
+            "Control happens at several scales, from the molecule to the whole organ.",
+            "Measurements in a living embryo, without disturbing it, are difficult."
+          ],
+          "enjeu": "Understanding malformations and cancers, and growing organs in the laboratory.",
+          "commencer": [
+            "Developmental biology, physics and modelling.",
+            "A first step: understand how a gradient of a substance can indicate a position.",
+            "The two articles below: Turing's paper on morphogenesis, and a review of the Hippo pathway."
+          ]
+        }
       }
     },
     {
@@ -6779,6 +7059,62 @@
       "nom": {
         "fr": "Paradoxe du plancton",
         "en": "Paradox of the plankton"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Paradoxe du plancton",
+          "en": "Paradox of the plankton"
+        },
+        "fr": {
+          "savoir": [
+            "Selon le principe d'exclusion compétitive, des espèces qui exploitent les mêmes ressources ne peuvent pas coexister durablement : la meilleure devrait éliminer les autres.",
+            "Pourtant, des centaines d'espèces de plancton végétal partagent la même eau et les mêmes quelques nutriments. G. Evelyn Hutchinson a appelé cela le « paradoxe du plancton ».",
+            "Plusieurs explications existent : l'environnement change avant que la compétition se termine, les prédateurs et virus freinent les espèces dominantes, ou la compétition produit elle-même des oscillations chaotiques."
+          ],
+          "ignore": [
+            "Quel mécanisme domine dans les océans et les lacs réels.",
+            "Si ces explications valent aussi pour d'autres communautés très diverses, comme les forêts tropicales ou les microbes du sol."
+          ],
+          "dur": [
+            "Les communautés de plancton sont immenses, changeantes, et difficiles à suivre espèce par espèce.",
+            "Les mécanismes proposés ne s'excluent pas et peuvent agir ensemble."
+          ],
+          "enjeu": "Comprendre ce qui maintient la biodiversité, et prévoir les effets du changement climatique sur les océans.",
+          "commencer": [
+            "L'écologie, l'océanographie et la modélisation.",
+            "Un premier pas : comprendre le principe d'exclusion compétitive.",
+            "Les deux articles ci-dessous : le texte de Hutchinson, et le modèle des oscillations chaotiques."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1086/282171"
+          },
+          {
+            "doi": "10.1038/46540"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "According to the competitive exclusion principle, species that use the same resources cannot coexist for long: the best should eliminate the others.",
+            "Yet hundreds of species of plant plankton share the same water and the same few nutrients. G. Evelyn Hutchinson called this the “paradox of the plankton”.",
+            "Several explanations exist: the environment changes before competition ends, predators and viruses hold back dominant species, or competition itself produces chaotic oscillations."
+          ],
+          "ignore": [
+            "Which mechanism dominates in real oceans and lakes.",
+            "Whether these explanations also apply to other highly diverse communities, such as tropical forests or soil microbes."
+          ],
+          "dur": [
+            "Plankton communities are vast, changing, and hard to follow species by species.",
+            "The proposed mechanisms are not mutually exclusive and may act together."
+          ],
+          "enjeu": "Understanding what maintains biodiversity, and predicting the effects of climate change on the oceans.",
+          "commencer": [
+            "Ecology, oceanography and modelling.",
+            "A first step: understand the competitive exclusion principle.",
+            "The two articles below: Hutchinson's paper, and the chaotic oscillations model."
+          ]
+        }
       }
     },
     {
@@ -6952,6 +7288,59 @@
       "nom": {
         "fr": "Groupes sanguins",
         "en": "Blood types"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Groupe sanguin",
+          "en": "Blood type"
+        },
+        "fr": {
+          "savoir": [
+            "Les groupes sanguins, comme A, B, AB et O, correspondent à des molécules à la surface des globules rouges. Ils existent aussi chez d'autres primates.",
+            "Ils sont liés au risque de certaines maladies : le groupe O semble protéger contre les formes graves du paludisme, d'autres groupes sont associés à des infections ou des maladies du sang.",
+            "Leurs fréquences varient beaucoup d'une région du monde à l'autre."
+          ],
+          "ignore": [
+            "Pourquoi ces variations sont apparues et se sont maintenues pendant des millions d'années.",
+            "Si les groupes sanguins ont une fonction propre, ou s'ils ne sont que la trace de luttes passées contre des microbes."
+          ],
+          "dur": [
+            "Les pressions de sélection anciennes, comme des épidémies passées, ont laissé peu de traces.",
+            "Les associations avec des maladies sont souvent faibles et difficiles à interpréter."
+          ],
+          "enjeu": "Comprendre l'évolution humaine face aux maladies, et améliorer les transfusions et les greffes.",
+          "commencer": [
+            "L'hématologie, la génétique et la biologie évolutive.",
+            "Un premier pas : comprendre pourquoi un donneur O peut donner aux groupes A et B.",
+            "L'article ci-dessous : une revue sur les liens entre groupes sanguins et maladies."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1182/blood-2010-01-261859"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Blood groups, such as A, B, AB and O, correspond to molecules on the surface of red blood cells. They also exist in other primates.",
+            "They are linked to the risk of certain diseases: group O seems to protect against severe malaria, other groups are associated with infections or blood disorders.",
+            "Their frequencies vary greatly from one region of the world to another."
+          ],
+          "ignore": [
+            "Why these variations arose and have persisted for millions of years.",
+            "Whether blood groups have a function of their own, or are only the trace of past struggles against microbes."
+          ],
+          "dur": [
+            "Ancient selection pressures, such as past epidemics, have left few traces.",
+            "Associations with diseases are often weak and hard to interpret."
+          ],
+          "enjeu": "Understanding human evolution in the face of disease, and improving transfusions and transplants.",
+          "commencer": [
+            "Haematology, genetics and evolutionary biology.",
+            "A first step: understand why an O donor can give to groups A and B.",
+            "The article below: a review of the links between blood groups and disease."
+          ]
+        }
       }
     },
     {
@@ -6972,6 +7361,59 @@
       "nom": {
         "fr": "Orientation des animaux",
         "en": "Animal navigation"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Navigation animale",
+          "en": "Animal navigation"
+        },
+        "fr": {
+          "savoir": [
+            "Des oiseaux, des tortues marines, des saumons ou des papillons monarques retrouvent des lieux précis à des milliers de kilomètres.",
+            "Ils utilisent plusieurs « boussoles » : le Soleil et une horloge interne, les étoiles, le champ magnétique terrestre, les odeurs.",
+            "Avoir une boussole ne suffit pas : pour naviguer, il faut aussi une « carte » qui indique où l'on est."
+          ],
+          "ignore": [
+            "Comment fonctionne la carte : quels indices donnent la position, et comment l'animal les combine.",
+            "Ce qui est inné et ce qui est appris pendant les premiers voyages."
+          ],
+          "dur": [
+            "Il faut suivre des animaux sur de très longues distances, souvent avec des balises très légères.",
+            "Les sens en jeu sont parfois très éloignés des nôtres, comme la perception magnétique."
+          ],
+          "enjeu": "Comprendre des capacités animales spectaculaires, et protéger les espèces migratrices face aux changements de leur environnement.",
+          "commencer": [
+            "La biologie du comportement, l'écologie et la neurobiologie.",
+            "Un premier pas : comprendre la différence entre une boussole et une carte.",
+            "L'article ci-dessous : une revue sur la navigation à longue distance des animaux migrateurs."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/s41586-018-0176-1"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Birds, sea turtles, salmon and monarch butterflies find precise places thousands of kilometres away.",
+            "They use several “compasses”: the Sun and an internal clock, the stars, the Earth's magnetic field, smells.",
+            "A compass is not enough: to navigate, one also needs a “map” that says where one is."
+          ],
+          "ignore": [
+            "How the map works: which cues give position, and how the animal combines them.",
+            "What is innate and what is learned during the first journeys."
+          ],
+          "dur": [
+            "Animals must be tracked over very long distances, often with very light tags.",
+            "The senses involved are sometimes very different from ours, such as magnetic perception."
+          ],
+          "enjeu": "Understanding spectacular animal abilities, and protecting migratory species as their environment changes.",
+          "commencer": [
+            "Behavioural biology, ecology and neurobiology.",
+            "A first step: understand the difference between a compass and a map.",
+            "The article below: a review of long-distance navigation in migratory animals."
+          ]
+        }
       }
     },
     {
@@ -6992,6 +7434,62 @@
       "nom": {
         "fr": "Libre arbitre",
         "en": "Free will"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Libre arbitre",
+          "en": "Neuroscience of free will"
+        },
+        "fr": {
+          "savoir": [
+            "Dans des expériences célèbres, Benjamin Libet a mesuré une activité du cerveau, le « potentiel de préparation », qui commence avant le moment où les participants disent avoir décidé de bouger.",
+            "Certains en ont conclu que nos décisions sont prises inconsciemment avant que nous en ayons conscience.",
+            "Aaron Schurger et ses collègues ont proposé une autre lecture : ce signal refléterait des fluctuations aléatoires de l'activité, pas une décision déjà prise."
+          ],
+          "ignore": [
+            "Ce que mesurent vraiment ces signaux, et ce qu'ils disent de la décision consciente.",
+            "Si la question du libre arbitre peut être tranchée par l'expérience, ou si elle reste philosophique."
+          ],
+          "dur": [
+            "Le moment de la décision consciente repose sur ce que rapportent les participants, une mesure fragile.",
+            "Les mouvements étudiés en laboratoire sont très simples, loin des vraies décisions de la vie."
+          ],
+          "enjeu": "Comprendre comment nous décidons, avec des conséquences pour la responsabilité morale et le droit.",
+          "commencer": [
+            "Les neurosciences, la psychologie et la philosophie.",
+            "Un premier pas : comprendre le protocole de l'expérience de Libet.",
+            "Les deux articles ci-dessous : l'expérience de Libet, et le modèle d'accumulation de Schurger."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1093/brain/106.3.623"
+          },
+          {
+            "doi": "10.1073/pnas.1210467109"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "In famous experiments, Benjamin Libet measured a brain activity, the “readiness potential”, that begins before the moment participants say they decided to move.",
+            "Some concluded that our decisions are made unconsciously before we are aware of them.",
+            "Aaron Schurger and colleagues proposed another reading: this signal would reflect random fluctuations of activity, not a decision already made."
+          ],
+          "ignore": [
+            "What these signals really measure, and what they say about conscious decision.",
+            "Whether the question of free will can be settled by experiment, or remains philosophical."
+          ],
+          "dur": [
+            "The moment of conscious decision relies on what participants report, a fragile measure.",
+            "The movements studied in the laboratory are very simple, far from real-life decisions."
+          ],
+          "enjeu": "Understanding how we decide, with consequences for moral responsibility and law.",
+          "commencer": [
+            "Neuroscience, psychology and philosophy.",
+            "A first step: understand the protocol of Libet's experiment.",
+            "The two articles below: Libet's experiment, and Schurger's accumulator model."
+          ]
+        }
       }
     },
     {
@@ -7012,6 +7510,62 @@
       "nom": {
         "fr": "Problème de la liaison",
         "en": "The binding problem"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Problème de la liaison",
+          "en": "Binding problem"
+        },
+        "fr": {
+          "savoir": [
+            "Le cerveau traite la couleur, la forme, le mouvement et le sens d'un objet dans des régions différentes.",
+            "Pourtant, nous percevons un objet unique : une balle rouge qui roule, pas une liste de propriétés séparées.",
+            "Anne Treisman a proposé que l'attention « lie » ces propriétés ; Wolf Singer a proposé que les neurones concernés se synchronisent."
+          ],
+          "ignore": [
+            "Par quel mécanisme le cerveau associe les bonnes propriétés au bon objet.",
+            "Si la synchronisation des neurones joue vraiment ce rôle, ou n'en est qu'un effet secondaire."
+          ],
+          "dur": [
+            "Il faudrait enregistrer en même temps de nombreuses régions avec une grande précision dans le temps.",
+            "La question touche à la nature de l'expérience consciente, difficile à mesurer."
+          ],
+          "enjeu": "Comprendre comment naît une perception unifiée, et certains troubles où elle se défait.",
+          "commencer": [
+            "Les neurosciences cognitives et la psychologie.",
+            "Un premier pas : comprendre les « conjonctions illusoires », quand on associe la mauvaise couleur à la mauvaise forme.",
+            "Les deux articles ci-dessous : la théorie de l'intégration des traits, et l'hypothèse de la synchronisation."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1016/0010-0285(80)90005-5"
+          },
+          {
+            "doi": "10.1146/annurev.ne.18.030195.003011"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The brain processes an object's colour, shape, motion and meaning in different regions.",
+            "Yet we perceive a single object: a rolling red ball, not a list of separate properties.",
+            "Anne Treisman proposed that attention “binds” these properties; Wolf Singer proposed that the neurons involved synchronise."
+          ],
+          "ignore": [
+            "By what mechanism the brain attaches the right properties to the right object.",
+            "Whether neural synchronisation really plays this role, or is only a side effect."
+          ],
+          "dur": [
+            "Many regions would have to be recorded at once with great precision in time.",
+            "The question touches on the nature of conscious experience, which is hard to measure."
+          ],
+          "enjeu": "Understanding how a unified perception arises, and some disorders in which it comes apart.",
+          "commencer": [
+            "Cognitive neuroscience and psychology.",
+            "A first step: understand “illusory conjunctions”, when the wrong colour is attached to the wrong shape.",
+            "The two articles below: feature integration theory, and the synchronisation hypothesis."
+          ]
+        }
       }
     },
     {
@@ -7032,6 +7586,62 @@
       "nom": {
         "fr": "Langage et cerveau",
         "en": "Language and the brain"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Neurolinguistique",
+          "en": "Neurolinguistics"
+        },
+        "fr": {
+          "savoir": [
+            "On sait depuis le XIXe siècle, grâce à Paul Broca et Carl Wernicke, que certaines lésions du cerveau gauche perturbent le langage.",
+            "Gregory Hickok et David Poeppel ont proposé une organisation en deux voies : l'une relie les sons au sens, l'autre les sons à la parole articulée.",
+            "Des enregistrements pendant l'écoute d'histoires montrent que le sens des mots active de vastes régions, réparties sur tout le cortex, selon leur thème."
+          ],
+          "ignore": [
+            "Comment le cerveau construit le sens d'une phrase à partir de celui des mots.",
+            "Ce qu'est le sens lui-même, en termes d'activité neuronale."
+          ],
+          "dur": [
+            "Le langage est propre à l'humain : on ne peut pas l'étudier en détail chez l'animal.",
+            "L'imagerie cérébrale est soit précise dans l'espace, soit dans le temps, rarement les deux."
+          ],
+          "enjeu": "Soigner les troubles du langage après un accident vasculaire, et comprendre ce qui fait la spécificité humaine.",
+          "commencer": [
+            "Les neurosciences, la linguistique et la psychologie.",
+            "Un premier pas : comprendre les aphasies de Broca et de Wernicke.",
+            "Les deux articles ci-dessous : l'organisation corticale du traitement de la parole, et les cartes sémantiques du cortex."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nrn2113"
+          },
+          {
+            "doi": "10.1038/nature17637"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Since the 19th century, thanks to Paul Broca and Carl Wernicke, it has been known that some lesions of the left brain disrupt language.",
+            "Gregory Hickok and David Poeppel proposed an organisation into two pathways: one links sounds to meaning, the other links sounds to articulated speech.",
+            "Recordings made while people listen to stories show that word meaning activates vast regions, spread over the whole cortex, according to topic."
+          ],
+          "ignore": [
+            "How the brain builds the meaning of a sentence from that of its words.",
+            "What meaning itself is, in terms of neural activity."
+          ],
+          "dur": [
+            "Language is specific to humans: it cannot be studied in detail in animals.",
+            "Brain imaging is precise either in space or in time, rarely both."
+          ],
+          "enjeu": "Treating language disorders after a stroke, and understanding what makes humans unique.",
+          "commencer": [
+            "Neuroscience, linguistics and psychology.",
+            "A first step: understand Broca's and Wernicke's aphasias.",
+            "The two articles below: the cortical organisation of speech processing, and the semantic maps of the cortex."
+          ]
+        }
       }
     },
     {
@@ -7052,6 +7662,62 @@
       "nom": {
         "fr": "Acquisition du langage",
         "en": "Language acquisition"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Acquisition du langage",
+          "en": "Language acquisition"
+        },
+        "fr": {
+          "savoir": [
+            "Les enfants apprennent à parler très vite, sans cours, à partir de ce qu'ils entendent autour d'eux.",
+            "Jenny Saffran et ses collègues ont montré que des bébés de huit mois repèrent les mots dans un flot de syllabes en calculant quelles syllabes se suivent souvent.",
+            "Patricia Kuhl a montré que, dès la première année, les bébés se spécialisent dans les sons de leur langue et perdent la capacité de distinguer certains sons étrangers."
+          ],
+          "ignore": [
+            "Quelle part de la capacité de langage est innée, et quelle part vient de l'apprentissage.",
+            "Comment les enfants apprennent la grammaire avec si peu d'exemples, alors que les machines en ont besoin d'énormément."
+          ],
+          "dur": [
+            "On ne peut étudier les bébés que par des mesures indirectes : temps de regard, succion, imagerie douce.",
+            "Les modèles de langage informatiques apprennent autrement que les enfants, ce qui rend les comparaisons délicates."
+          ],
+          "enjeu": "Comprendre une capacité humaine centrale, aider les enfants qui ont des troubles du langage, et mieux apprendre les langues.",
+          "commencer": [
+            "La psychologie du développement, la linguistique et les neurosciences.",
+            "Un premier pas : comprendre l'expérience des syllabes de Saffran.",
+            "Les deux articles ci-dessous : l'apprentissage statistique des bébés, et une revue sur l'acquisition précoce du langage."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1126/science.274.5294.1926"
+          },
+          {
+            "doi": "10.1038/nrn1533"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Children learn to speak very fast, without lessons, from what they hear around them.",
+            "Jenny Saffran and colleagues showed that eight-month-old babies pick out words in a stream of syllables by computing which syllables often follow one another.",
+            "Patricia Kuhl showed that, within the first year, babies specialise in the sounds of their language and lose the ability to tell apart some foreign sounds."
+          ],
+          "ignore": [
+            "How much of the capacity for language is innate, and how much comes from learning.",
+            "How children learn grammar from so few examples, when machines need enormous amounts."
+          ],
+          "dur": [
+            "Babies can only be studied through indirect measures: looking time, sucking, gentle imaging.",
+            "Computer language models learn differently from children, which makes comparisons delicate."
+          ],
+          "enjeu": "Understanding a central human ability, helping children with language disorders, and learning languages better.",
+          "commencer": [
+            "Developmental psychology, linguistics and neuroscience.",
+            "A first step: understand Saffran's syllable experiment.",
+            "The two articles below: statistical learning in babies, and a review of early language acquisition."
+          ]
+        }
       }
     },
     {
@@ -7073,6 +7739,62 @@
       "nom": {
         "fr": "Conscience animale",
         "en": "Animal consciousness"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Conscience animale",
+          "en": "Animal consciousness"
+        },
+        "fr": {
+          "savoir": [
+            "Thomas Nagel a posé la question ainsi : y a-t-il « quelque chose que cela fait » d'être une chauve-souris ? C'est la définition la plus courante d'une expérience consciente.",
+            "Beaucoup d'animaux montrent des comportements qui évoquent la douleur, l'émotion ou l'attention, des mammifères aux pieuvres et aux abeilles.",
+            "Jonathan Birch et ses collègues proposent de décrire la conscience animale selon plusieurs dimensions, plutôt que de répondre oui ou non."
+          ],
+          "ignore": [
+            "Quels animaux ont une expérience subjective, et à quoi elle ressemble.",
+            "Quels signes comportementaux ou cérébraux en sont de bons indicateurs."
+          ],
+          "dur": [
+            "L'expérience consciente n'est observable directement que de l'intérieur ; il faut l'inférer chez les autres.",
+            "Les cerveaux animaux sont parfois très différents du nôtre, ce qui rend les comparaisons incertaines."
+          ],
+          "enjeu": "Décider comment traiter les animaux, en élevage, en recherche et dans la loi.",
+          "commencer": [
+            "La philosophie de l'esprit, les neurosciences et l'éthologie.",
+            "Un premier pas : comprendre le test du miroir et ses limites.",
+            "Les deux articles ci-dessous : l'article de Nagel, et les dimensions de la conscience animale."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.2307/2183914"
+          },
+          {
+            "doi": "10.1016/j.tics.2020.07.007"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Thomas Nagel put the question this way: is there “something it is like” to be a bat? This is the most common definition of a conscious experience.",
+            "Many animals show behaviours suggesting pain, emotion or attention, from mammals to octopuses and bees.",
+            "Jonathan Birch and colleagues propose describing animal consciousness along several dimensions, rather than answering yes or no."
+          ],
+          "ignore": [
+            "Which animals have subjective experience, and what it is like.",
+            "Which behavioural or brain signs are good indicators of it."
+          ],
+          "dur": [
+            "Conscious experience can only be observed directly from the inside; in others it must be inferred.",
+            "Animal brains are sometimes very different from ours, which makes comparisons uncertain."
+          ],
+          "enjeu": "Deciding how to treat animals, in farming, research and law.",
+          "commencer": [
+            "Philosophy of mind, neuroscience and ethology.",
+            "A first step: understand the mirror test and its limits.",
+            "The two articles below: Nagel's paper, and the dimensions of animal consciousness."
+          ]
+        }
       }
     },
     {
@@ -7093,6 +7815,65 @@
       "nom": {
         "fr": "Plasticité du cerveau",
         "en": "Brain plasticity"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Plasticité neuronale",
+          "en": "Neuroplasticity"
+        },
+        "fr": {
+          "savoir": [
+            "Le cerveau adulte change avec l'expérience : apprendre à jongler modifie en quelques mois le volume de certaines régions, comme l'a montré Bogdan Draganski.",
+            "Les connexions entre neurones se renforcent ou s'affaiblissent avec l'usage ; c'est la base de l'apprentissage et de la rééducation.",
+            "La naissance de nouveaux neurones chez l'adulte humain est débattue : deux études publiées la même année sont arrivées à des conclusions opposées pour l'hippocampe."
+          ],
+          "ignore": [
+            "Jusqu'où le cerveau adulte peut se réorganiser, par exemple après une lésion.",
+            "Si l'humain adulte fabrique encore des neurones, et en quelle quantité."
+          ],
+          "dur": [
+            "Les mesures chez l'humain sont souvent indirectes ou faites sur des tissus prélevés après la mort.",
+            "Les résultats dépendent beaucoup des méthodes de préparation et de comptage."
+          ],
+          "enjeu": "Mieux rééduquer après un accident vasculaire ou un traumatisme, et lutter contre le déclin lié à l'âge.",
+          "commencer": [
+            "Les neurosciences et la médecine.",
+            "Un premier pas : comprendre ce qu'est une synapse et comment elle se renforce.",
+            "Les articles ci-dessous : l'effet du jonglage sur le cerveau, et les deux études opposées sur les nouveaux neurones."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/427311a"
+          },
+          {
+            "doi": "10.1038/nature25975"
+          },
+          {
+            "doi": "10.1016/j.stem.2018.03.015"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The adult brain changes with experience: learning to juggle alters the volume of some regions within months, as Bogdan Draganski showed.",
+            "Connections between neurons strengthen or weaken with use; this is the basis of learning and rehabilitation.",
+            "The birth of new neurons in adult humans is debated: two studies published the same year reached opposite conclusions for the hippocampus."
+          ],
+          "ignore": [
+            "How far the adult brain can reorganise, for example after an injury.",
+            "Whether adult humans still make neurons, and how many."
+          ],
+          "dur": [
+            "Measurements in humans are often indirect or made on tissue taken after death.",
+            "Results depend heavily on preparation and counting methods."
+          ],
+          "enjeu": "Better rehabilitation after a stroke or injury, and fighting age-related decline.",
+          "commencer": [
+            "Neuroscience and medicine.",
+            "A first step: understand what a synapse is and how it strengthens.",
+            "The articles below: the effect of juggling on the brain, and the two opposing studies on new neurons."
+          ]
+        }
       }
     },
     {
@@ -7113,6 +7894,62 @@
       "nom": {
         "fr": "Bases biologiques des maladies mentales",
         "en": "Biology of mental illness"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Trouble mental",
+          "en": "Mental disorder"
+        },
+        "fr": {
+          "savoir": [
+            "Les troubles mentaux comme la schizophrénie, la dépression ou les addictions ont une part génétique importante, mesurée par les études de familles et de jumeaux.",
+            "De grandes études génétiques ont trouvé de nombreuses régions du génome associées à la schizophrénie, chacune avec un petit effet.",
+            "L'une d'elles concerne un gène du système immunitaire, C4, qui joue sur l'élagage des connexions entre neurones à l'adolescence."
+          ],
+          "ignore": [
+            "Comment ces nombreux petits facteurs génétiques, combinés à l'environnement, produisent la maladie.",
+            "Quels circuits du cerveau sont touchés, et pourquoi les symptômes apparaissent souvent à un âge donné."
+          ],
+          "dur": [
+            "Le cerveau vivant est difficile à étudier au niveau des cellules, et les modèles animaux reproduisent mal ces troubles.",
+            "Les diagnostics regroupent des personnes dont les causes peuvent être différentes."
+          ],
+          "enjeu": "Trouver de meilleurs traitements pour des maladies parmi les plus invalidantes.",
+          "commencer": [
+            "La psychiatrie, la génétique et les neurosciences.",
+            "Un premier pas : comprendre ce qu'est un facteur de risque génétique.",
+            "Les deux articles ci-dessous : une grande étude génétique de la schizophrénie, et le rôle du gène C4."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature13595"
+          },
+          {
+            "doi": "10.1038/nature16549"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Mental disorders such as schizophrenia, depression or addictions have a large genetic component, measured by family and twin studies.",
+            "Large genetic studies have found many regions of the genome associated with schizophrenia, each with a small effect.",
+            "One of them involves an immune system gene, C4, which affects the pruning of connections between neurons in adolescence."
+          ],
+          "ignore": [
+            "How these many small genetic factors, combined with the environment, produce the illness.",
+            "Which brain circuits are affected, and why symptoms often appear at a given age."
+          ],
+          "dur": [
+            "The living brain is hard to study at the level of cells, and animal models reproduce these disorders poorly.",
+            "Diagnoses group together people whose causes may differ."
+          ],
+          "enjeu": "Finding better treatments for some of the most disabling illnesses.",
+          "commencer": [
+            "Psychiatry, genetics and neuroscience.",
+            "A first step: understand what a genetic risk factor is.",
+            "The two articles below: a large genetic study of schizophrenia, and the role of the C4 gene."
+          ]
+        }
       }
     },
     {
@@ -7946,6 +8783,62 @@
       "nom": {
         "fr": "Prime de risque des actions",
         "en": "Equity premium puzzle"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Prime de risque",
+          "en": "Equity premium puzzle"
+        },
+        "fr": {
+          "savoir": [
+            "Sur le long terme, les actions ont rapporté beaucoup plus que les obligations d'État, réputées sans risque.",
+            "Rajnish Mehra et Edward Prescott ont montré que les modèles économiques standard n'expliquent cet écart qu'avec une aversion au risque invraisemblablement élevée : c'est « l'énigme de la prime de risque ».",
+            "Shlomo Benartzi et Richard Thaler ont proposé une explication psychologique : les investisseurs regardent trop souvent leurs pertes et les craignent plus que de raison."
+          ],
+          "ignore": [
+            "Quelle explication est la bonne : psychologie des investisseurs, rares catastrophes économiques, frictions des marchés, ou biais des données.",
+            "Si l'écart se maintiendra à l'avenir."
+          ],
+          "dur": [
+            "Les séries historiques fiables sont courtes et concernent surtout des pays qui ont prospéré, ce qui peut biaiser l'estimation.",
+            "Plusieurs explications prédisent les mêmes données."
+          ],
+          "enjeu": "Comprendre comment les marchés valorisent le risque, avec des conséquences pour l'épargne et les retraites.",
+          "commencer": [
+            "L'économie financière et l'économie comportementale.",
+            "Un premier pas : comprendre ce qu'est l'aversion au risque.",
+            "Les deux articles ci-dessous : l'énigme de Mehra et Prescott, et l'explication par l'aversion myope aux pertes."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1016/0304-3932(85)90061-3"
+          },
+          {
+            "doi": "10.2307/2118511"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Over the long run, stocks have returned much more than government bonds, considered risk-free.",
+            "Rajnish Mehra and Edward Prescott showed that standard economic models explain this gap only with implausibly high risk aversion: this is the “equity premium puzzle”.",
+            "Shlomo Benartzi and Richard Thaler proposed a psychological explanation: investors look at their losses too often and fear them more than they should."
+          ],
+          "ignore": [
+            "Which explanation is right: investor psychology, rare economic disasters, market frictions, or biased data.",
+            "Whether the gap will persist in the future."
+          ],
+          "dur": [
+            "Reliable historical series are short and mostly concern countries that prospered, which can bias the estimate.",
+            "Several explanations predict the same data."
+          ],
+          "enjeu": "Understanding how markets price risk, with consequences for savings and pensions.",
+          "commencer": [
+            "Financial economics and behavioural economics.",
+            "A first step: understand what risk aversion is.",
+            "The two articles below: Mehra and Prescott's puzzle, and the explanation by myopic loss aversion."
+          ]
+        }
       }
     },
     {
@@ -7965,6 +8858,62 @@
       "nom": {
         "fr": "Énigme des dividendes",
         "en": "Dividend puzzle"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Dividende",
+          "en": "Dividend policy"
+        },
+        "fr": {
+          "savoir": [
+            "Merton Miller et Franco Modigliani ont montré que, dans un marché idéal, verser des dividendes ou garder les bénéfices ne change pas la valeur d'une entreprise.",
+            "Dans la réalité, les dividendes sont souvent plus taxés que les plus-values, et pourtant les entreprises en versent beaucoup et les investisseurs les apprécient.",
+            "Fischer Black a résumé le problème : « plus on étudie les dividendes, plus ils ressemblent à un puzzle dont les pièces ne s'emboîtent pas »."
+          ],
+          "ignore": [
+            "Pourquoi les entreprises versent des dividendes, et pourquoi elles hésitent tant à les réduire.",
+            "Quelle part revient au signal envoyé aux investisseurs, à la discipline imposée aux dirigeants, ou aux préférences des actionnaires."
+          ],
+          "dur": [
+            "Les explications sont nombreuses et difficiles à tester séparément.",
+            "Les pratiques changent selon les pays, les époques et la fiscalité."
+          ],
+          "enjeu": "Comprendre la finance des entreprises et le comportement des investisseurs.",
+          "commencer": [
+            "La finance d'entreprise et l'économie.",
+            "Un premier pas : comprendre pourquoi, en théorie, un dividende ne crée pas de valeur.",
+            "Les deux articles ci-dessous : le théorème de Miller et Modigliani, et l'énigme des dividendes de Black."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1086/294442"
+          },
+          {
+            "doi": "10.3905/jpm.1976.408558"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Merton Miller and Franco Modigliani showed that, in an ideal market, paying dividends or keeping profits does not change a firm's value.",
+            "In reality, dividends are often taxed more than capital gains, and yet firms pay a lot of them and investors like them.",
+            "Fischer Black summed up the problem: “the harder we look at the dividend picture, the more it seems like a puzzle, with pieces that just don't fit together”."
+          ],
+          "ignore": [
+            "Why firms pay dividends, and why they are so reluctant to cut them.",
+            "How much is due to the signal sent to investors, the discipline imposed on managers, or shareholders' preferences."
+          ],
+          "dur": [
+            "The explanations are many and hard to test separately.",
+            "Practices change with country, period and taxation."
+          ],
+          "enjeu": "Understanding corporate finance and investor behaviour.",
+          "commencer": [
+            "Corporate finance and economics.",
+            "A first step: understand why, in theory, a dividend creates no value.",
+            "The two articles below: the Miller–Modigliani theorem, and Black's dividend puzzle."
+          ]
+        }
       }
     },
     {
@@ -7985,6 +8934,59 @@
       "nom": {
         "fr": "Biais national des placements",
         "en": "Home bias"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Biais domestique",
+          "en": "Home bias in trade puzzle"
+        },
+        "fr": {
+          "savoir": [
+            "La théorie financière recommande de diversifier ses placements dans le monde entier pour réduire le risque.",
+            "Pourtant, les investisseurs de chaque pays détiennent surtout des actions de leur propre pays : c'est le biais domestique.",
+            "Le biais a diminué avec la mondialisation financière, mais il reste important."
+          ],
+          "ignore": [
+            "Pourquoi les investisseurs renoncent à ces gains de diversification.",
+            "Quelle part revient aux coûts et aux règles, à l'information, à la couverture du risque de change, ou à des préférences psychologiques comme la familiarité."
+          ],
+          "dur": [
+            "Les coûts mesurables de l'investissement à l'étranger semblent trop faibles pour expliquer l'écart.",
+            "Les explications psychologiques sont difficiles à mesurer directement."
+          ],
+          "enjeu": "Comprendre les flux de capitaux entre pays, et aider les épargnants à mieux répartir leurs risques.",
+          "commencer": [
+            "La finance internationale et l'économie comportementale.",
+            "Un premier pas : comprendre pourquoi la diversification réduit le risque.",
+            "L'article ci-dessous : une revue des explications du biais domestique."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1257/jel.37.2.571"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Financial theory recommends diversifying investments across the whole world to reduce risk.",
+            "Yet investors in each country hold mostly shares of their own country: this is home bias.",
+            "The bias has decreased with financial globalisation, but remains large."
+          ],
+          "ignore": [
+            "Why investors give up these diversification gains.",
+            "How much is due to costs and rules, information, hedging currency risk, or psychological preferences such as familiarity."
+          ],
+          "dur": [
+            "The measurable costs of investing abroad seem too small to explain the gap.",
+            "Psychological explanations are hard to measure directly."
+          ],
+          "enjeu": "Understanding capital flows between countries, and helping savers spread their risks better.",
+          "commencer": [
+            "International finance and behavioural economics.",
+            "A first step: understand why diversification reduces risk.",
+            "The article below: a review of explanations for home bias."
+          ]
+        }
       }
     },
     {
@@ -8004,6 +9006,59 @@
       "nom": {
         "fr": "Énigme de Feldstein-Horioka",
         "en": "Feldstein–Horioka puzzle"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Énigme de Feldstein-Horioka",
+          "en": "Feldstein–Horioka puzzle"
+        },
+        "fr": {
+          "savoir": [
+            "Si les capitaux circulaient librement, l'épargne d'un pays devrait aller là où elle rapporte le plus, n'importe où dans le monde.",
+            "Martin Feldstein et Charles Horioka ont pourtant observé que, dans les pays riches, l'épargne nationale et l'investissement national évoluent presque ensemble.",
+            "La corrélation a baissé depuis, mais reste plus forte que ne le prévoit un monde de capitaux parfaitement mobiles."
+          ],
+          "ignore": [
+            "Si cette corrélation montre une faible mobilité des capitaux, ou si elle a d'autres causes (politiques budgétaires, chocs communs, contraintes de solvabilité).",
+            "Pourquoi elle persiste malgré la libéralisation financière."
+          ],
+          "dur": [
+            "Plusieurs mécanismes produisent la même corrélation, ce qui rend son interprétation ambiguë.",
+            "Les données macroéconomiques sont peu nombreuses et dépendent des périodes étudiées."
+          ],
+          "enjeu": "Comprendre comment les pays financent leur développement, et les déséquilibres commerciaux.",
+          "commencer": [
+            "La macroéconomie internationale.",
+            "Un premier pas : comprendre le lien comptable entre épargne, investissement et balance courante.",
+            "L'article ci-dessous : l'étude originale de Feldstein et Horioka."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.2307/2231790"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "If capital moved freely, a country's savings should go wherever they earn most, anywhere in the world.",
+            "Martin Feldstein and Charles Horioka nevertheless observed that, in rich countries, national saving and national investment move almost together.",
+            "The correlation has fallen since, but remains stronger than a world of perfectly mobile capital would predict."
+          ],
+          "ignore": [
+            "Whether this correlation shows low capital mobility, or has other causes (fiscal policies, common shocks, solvency constraints).",
+            "Why it persists despite financial liberalisation."
+          ],
+          "dur": [
+            "Several mechanisms produce the same correlation, which makes its interpretation ambiguous.",
+            "Macroeconomic data are scarce and depend on the periods studied."
+          ],
+          "enjeu": "Understanding how countries finance their development, and trade imbalances.",
+          "commencer": [
+            "International macroeconomics.",
+            "A first step: understand the accounting link between saving, investment and the current account.",
+            "The article below: Feldstein and Horioka's original study."
+          ]
+        }
       }
     },
     {
@@ -8023,6 +9078,59 @@
       "nom": {
         "fr": "Parité des pouvoirs d'achat",
         "en": "PPP puzzle"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Parité de pouvoir d'achat",
+          "en": "Purchasing power parity"
+        },
+        "fr": {
+          "savoir": [
+            "Selon la parité de pouvoir d'achat, un même panier de biens devrait coûter à peu près autant partout une fois converti en une même monnaie.",
+            "À long terme, les taux de change tendent bien vers cette parité ; mais les écarts se résorbent très lentement, souvent sur plusieurs années.",
+            "Les taux de change, eux, bougent beaucoup d'un jour à l'autre : il est difficile de concilier cette volatilité et cette lenteur."
+          ],
+          "ignore": [
+            "Pourquoi les écarts de prix entre pays se résorbent si lentement.",
+            "Quelle part revient aux coûts de transport, aux biens non échangeables, à la fixation des prix par les entreprises, ou aux mouvements de capitaux."
+          ],
+          "dur": [
+            "Les indices de prix ne comparent pas exactement les mêmes biens d'un pays à l'autre.",
+            "Il faut de très longues séries pour mesurer des ajustements aussi lents."
+          ],
+          "enjeu": "Comprendre les taux de change, comparer les niveaux de vie entre pays, et guider les politiques monétaires.",
+          "commencer": [
+            "La macroéconomie internationale.",
+            "Un premier pas : comprendre l'indice Big Mac.",
+            "L'article ci-dessous : une revue du débat sur la parité de pouvoir d'achat."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1257/0895330042632744"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "According to purchasing power parity, the same basket of goods should cost roughly the same everywhere once converted into one currency.",
+            "In the long run, exchange rates do tend towards this parity; but gaps close very slowly, often over several years.",
+            "Exchange rates themselves move a lot from day to day: it is hard to reconcile this volatility with this slowness."
+          ],
+          "ignore": [
+            "Why price gaps between countries close so slowly.",
+            "How much is due to transport costs, non-traded goods, firms' price setting, or capital flows."
+          ],
+          "dur": [
+            "Price indices do not compare exactly the same goods from one country to another.",
+            "Very long series are needed to measure such slow adjustments."
+          ],
+          "enjeu": "Understanding exchange rates, comparing living standards across countries, and guiding monetary policy.",
+          "commencer": [
+            "International macroeconomics.",
+            "A first step: understand the Big Mac index.",
+            "The article below: a review of the purchasing power parity debate."
+          ]
+        }
       }
     },
     {
@@ -8043,6 +9151,62 @@
       "nom": {
         "fr": "Biais de comportement",
         "en": "Behavioural biases"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Biais cognitif",
+          "en": "Behavioral economics"
+        },
+        "fr": {
+          "savoir": [
+            "L'économie classique suppose des agents rationnels, qui pèsent correctement les probabilités et les gains.",
+            "Amos Tversky et Daniel Kahneman ont montré que nos jugements suivent des raccourcis (heuristiques) qui produisent des erreurs systématiques.",
+            "Leur théorie des perspectives décrit les choix risqués : nous craignons davantage une perte qu'un gain de même taille ne nous réjouit."
+          ],
+          "ignore": [
+            "Si les nombreux biais observés relèvent de quelques principes communs, ou forment une liste sans unité.",
+            "Comment intégrer ces biais dans les modèles économiques sans perdre leur pouvoir de prédiction."
+          ],
+          "dur": [
+            "Certains biais célèbres se répliquent mal, et leur taille dépend du contexte.",
+            "Un modèle qui explique tout risque de ne plus rien prédire."
+          ],
+          "enjeu": "Concevoir des politiques publiques, des contrats et des produits financiers qui tiennent compte de la façon dont les gens décident vraiment.",
+          "commencer": [
+            "La psychologie, l'économie comportementale et la théorie de la décision.",
+            "Un premier pas : comprendre l'effet de cadrage avec le « problème de la maladie asiatique ».",
+            "Les deux articles ci-dessous : les heuristiques et biais, et la théorie des perspectives."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1126/science.185.4157.1124"
+          },
+          {
+            "doi": "10.2307/1914185"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Classical economics assumes rational agents, who weigh probabilities and payoffs correctly.",
+            "Amos Tversky and Daniel Kahneman showed that our judgements follow shortcuts (heuristics) that produce systematic errors.",
+            "Their prospect theory describes risky choices: we fear a loss more than a gain of the same size pleases us."
+          ],
+          "ignore": [
+            "Whether the many observed biases stem from a few common principles, or form a list with no unity.",
+            "How to build these biases into economic models without losing predictive power."
+          ],
+          "dur": [
+            "Some famous biases replicate poorly, and their size depends on context.",
+            "A model that explains everything risks predicting nothing."
+          ],
+          "enjeu": "Designing public policies, contracts and financial products that take into account how people really decide.",
+          "commencer": [
+            "Psychology, behavioural economics and decision theory.",
+            "A first step: understand the framing effect with the “Asian disease problem”.",
+            "The two articles below: heuristics and biases, and prospect theory."
+          ]
+        }
       }
     },
     {
@@ -8062,6 +9226,59 @@
       "nom": {
         "fr": "Controverse du capital",
         "en": "Cambridge capital controversy"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Controverse des deux Cambridge",
+          "en": "Cambridge capital controversy"
+        },
+        "fr": {
+          "savoir": [
+            "Les modèles de croissance traitent souvent le capital (machines, bâtiments, outils) comme une seule quantité qu'on peut additionner.",
+            "Joan Robinson, à Cambridge en Angleterre, a objecté que des biens si différents ne peuvent être additionnés qu'en les évaluant en prix, et que ces prix dépendent eux-mêmes du taux de profit.",
+            "Le débat qui a suivi avec des économistes du MIT, à Cambridge dans le Massachusetts, a montré des cas où les modèles simples donnent des résultats paradoxaux."
+          ],
+          "ignore": [
+            "Quelle portée pratique ont ces paradoxes pour l'économie réelle.",
+            "Comment mesurer le capital de façon cohérente dans les modèles de croissance et de répartition des revenus."
+          ],
+          "dur": [
+            "Le débat est à la fois technique et politique, car il touche la théorie de la répartition entre salaires et profits.",
+            "Les modèles agrégés restent utilisés pour leur simplicité, malgré les objections."
+          ],
+          "enjeu": "Comprendre la croissance économique et le partage des revenus entre travail et capital.",
+          "commencer": [
+            "L'économie, l'histoire de la pensée économique et la théorie de la croissance.",
+            "Un premier pas : comprendre ce qu'est une fonction de production.",
+            "L'article ci-dessous : le texte de Joan Robinson qui a lancé la controverse."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.2307/2296002"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Growth models often treat capital (machines, buildings, tools) as a single quantity that can be added up.",
+            "Joan Robinson, at Cambridge in England, objected that such different goods can only be added by valuing them at prices, and that these prices themselves depend on the rate of profit.",
+            "The debate that followed with economists at MIT, in Cambridge, Massachusetts, showed cases where simple models give paradoxical results."
+          ],
+          "ignore": [
+            "How much practical weight these paradoxes have for the real economy.",
+            "How to measure capital consistently in models of growth and income distribution."
+          ],
+          "dur": [
+            "The debate is both technical and political, since it touches the theory of distribution between wages and profits.",
+            "Aggregate models remain in use for their simplicity, despite the objections."
+          ],
+          "enjeu": "Understanding economic growth and the sharing of income between labour and capital.",
+          "commencer": [
+            "Economics, history of economic thought and growth theory.",
+            "A first step: understand what a production function is.",
+            "The article below: Joan Robinson's paper that launched the controversy."
+          ]
+        }
       }
     },
     {
@@ -8083,6 +9300,62 @@
       "nom": {
         "fr": "Définition de la maladie",
         "en": "Defining disease"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Maladie",
+          "en": "Disease"
+        },
+        "fr": {
+          "savoir": [
+            "Il n'existe pas de définition de la maladie acceptée par tous : le dysfonctionnement d'un organe, la souffrance du patient et les normes sociales ne coïncident pas toujours.",
+            "Christopher Boorse a proposé une définition « naturaliste » : la maladie est un écart à la fonction biologique normale de l'espèce.",
+            "Jerome Wakefield a proposé de combiner les deux : un trouble est une défaillance d'une fonction naturelle qui cause aussi un tort selon des valeurs sociales."
+          ],
+          "ignore": [
+            "Si la maladie peut être définie de façon purement scientifique, ou si elle contient forcément des jugements de valeur.",
+            "Où placer la limite entre normal et pathologique pour des états comme l'hypertension légère, le vieillissement ou certains troubles psychiques."
+          ],
+          "dur": [
+            "La notion de fonction « normale » est elle-même difficile à définir en biologie.",
+            "Les normes sociales et les techniques médicales changent, et avec elles ce qu'on appelle maladie."
+          ],
+          "enjeu": "Décider ce qui doit être soigné et remboursé, éviter de médicaliser des différences normales, et ne pas en ignorer d'autres.",
+          "commencer": [
+            "La philosophie de la médecine et la médecine.",
+            "Un premier pas : chercher des exemples d'états qui ont été considérés comme maladies puis ne l'ont plus été.",
+            "Les deux articles ci-dessous : la définition de Boorse, et celle de Wakefield pour les troubles mentaux."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1086/288768"
+          },
+          {
+            "doi": "10.1037/0003-066X.47.3.373"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "There is no definition of disease that everyone accepts: the malfunction of an organ, the patient's suffering and social norms do not always coincide.",
+            "Christopher Boorse proposed a “naturalist” definition: disease is a departure from the species' normal biological function.",
+            "Jerome Wakefield proposed combining the two: a disorder is a failure of a natural function that also causes harm according to social values."
+          ],
+          "ignore": [
+            "Whether disease can be defined purely scientifically, or necessarily contains value judgements.",
+            "Where to draw the line between normal and pathological for states such as mild hypertension, ageing or some psychological conditions."
+          ],
+          "dur": [
+            "The notion of “normal” function is itself hard to define in biology.",
+            "Social norms and medical techniques change, and with them what is called disease."
+          ],
+          "enjeu": "Deciding what should be treated and reimbursed, avoiding the medicalisation of normal differences, and not ignoring others.",
+          "commencer": [
+            "Philosophy of medicine and medicine.",
+            "A first step: look for examples of states once considered diseases and later no longer.",
+            "The two articles below: Boorse's definition, and Wakefield's for mental disorders."
+          ]
+        }
       }
     },
     {
@@ -8104,6 +9377,62 @@
       "nom": {
         "fr": "Médecine fondée sur les preuves",
         "en": "Evidence-based medicine"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Médecine fondée sur les faits",
+          "en": "Evidence-based medicine"
+        },
+        "fr": {
+          "savoir": [
+            "La médecine fondée sur les preuves demande d'appuyer les décisions sur les meilleures études disponibles, notamment les essais randomisés, combinées à l'expérience du médecin et aux préférences du patient.",
+            "David Sackett et ses collègues ont précisé ce qu'elle est et ce qu'elle n'est pas : pas une « médecine de livre de recettes ».",
+            "Un essai donne un effet moyen ; or les patients réagissent différemment. Des méthodes de prédiction cherchent à estimer l'effet pour un patient donné."
+          ],
+          "ignore": [
+            "Comment passer de façon fiable de l'effet moyen d'un essai à la meilleure décision pour une personne.",
+            "Comment traiter les patients qui ressemblent peu à ceux inclus dans les essais (âgés, plusieurs maladies)."
+          ],
+          "dur": [
+            "Les essais ne sont pas assez grands pour repérer de manière fiable les sous-groupes qui réagissent différemment.",
+            "Chercher beaucoup de sous-groupes produit des faux positifs."
+          ],
+          "enjeu": "Soigner chaque patient au mieux, et éviter les traitements inutiles ou nocifs.",
+          "commencer": [
+            "L'épidémiologie, les statistiques et la médecine clinique.",
+            "Un premier pas : comprendre ce qu'est un essai randomisé.",
+            "Les deux articles ci-dessous : la définition de Sackett, et les approches prédictives des effets hétérogènes."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1136/bmj.312.7023.71"
+          },
+          {
+            "doi": "10.1136/bmj.k4245"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Evidence-based medicine asks for decisions to rest on the best available studies, notably randomised trials, combined with the doctor's experience and the patient's preferences.",
+            "David Sackett and colleagues spelled out what it is and what it is not: not “cookbook medicine”.",
+            "A trial gives an average effect; yet patients respond differently. Prediction methods try to estimate the effect for a given patient."
+          ],
+          "ignore": [
+            "How to go reliably from a trial's average effect to the best decision for one person.",
+            "How to treat patients who resemble those in trials only a little (older, several illnesses)."
+          ],
+          "dur": [
+            "Trials are not large enough to spot reliably the subgroups that respond differently.",
+            "Searching many subgroups produces false positives."
+          ],
+          "enjeu": "Treating each patient as well as possible, and avoiding useless or harmful treatments.",
+          "commencer": [
+            "Epidemiology, statistics and clinical medicine.",
+            "A first step: understand what a randomised trial is.",
+            "The two articles below: Sackett's definition, and predictive approaches to heterogeneous effects."
+          ]
+        }
       }
     },
     {
@@ -8124,6 +9453,62 @@
       "nom": {
         "fr": "Fiabilité des diagnostics",
         "en": "Diagnostic reliability"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "DSM-5",
+          "en": "DSM-5"
+        },
+        "fr": {
+          "savoir": [
+            "Les troubles mentaux sont diagnostiqués à partir de symptômes décrits dans des manuels comme le DSM, sans test biologique.",
+            "Les essais de terrain du DSM-5 ont mesuré l'accord entre deux cliniciens : il est bon pour certains troubles et faible pour d'autres, comme la dépression majeure ou l'anxiété généralisée.",
+            "Des chercheurs proposent de remplacer les catégories par des dimensions continues, comme la classification HiTOP."
+          ],
+          "ignore": [
+            "Comment obtenir des diagnostics fiables et utiles pour tous les troubles.",
+            "Si les catégories actuelles correspondent à des réalités naturelles, ou à des regroupements commodes."
+          ],
+          "dur": [
+            "Les symptômes se chevauchent beaucoup entre troubles, et varient dans le temps.",
+            "Sans marqueur biologique, il n'y a pas de référence objective pour vérifier un diagnostic."
+          ],
+          "enjeu": "Mieux soigner les patients, mieux mener la recherche, et réduire les erreurs de diagnostic.",
+          "commencer": [
+            "La psychiatrie, la psychologie clinique et les statistiques.",
+            "Un premier pas : comprendre ce que mesure la fiabilité inter-juges.",
+            "Les deux articles ci-dessous : la fiabilité mesurée lors des essais du DSM-5, et l'alternative dimensionnelle HiTOP."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1176/appi.ajp.2012.12070999"
+          },
+          {
+            "doi": "10.1037/abn0000258"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Mental disorders are diagnosed from symptoms described in manuals such as the DSM, without a biological test.",
+            "The DSM-5 field trials measured agreement between two clinicians: it is good for some disorders and poor for others, such as major depression or generalised anxiety.",
+            "Researchers propose replacing categories with continuous dimensions, such as the HiTOP classification."
+          ],
+          "ignore": [
+            "How to obtain reliable and useful diagnoses for all disorders.",
+            "Whether current categories correspond to natural realities, or to convenient groupings."
+          ],
+          "dur": [
+            "Symptoms overlap a lot between disorders, and vary over time.",
+            "Without a biological marker, there is no objective reference to check a diagnosis."
+          ],
+          "enjeu": "Treating patients better, doing better research, and reducing diagnostic errors.",
+          "commencer": [
+            "Psychiatry, clinical psychology and statistics.",
+            "A first step: understand what inter-rater reliability measures.",
+            "The two articles below: the reliability measured in the DSM-5 trials, and the dimensional alternative HiTOP."
+          ]
+        }
       }
     },
     {
@@ -8144,6 +9529,62 @@
       "nom": {
         "fr": "Classification des troubles mentaux",
         "en": "Classifying mental disorders"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Classification des troubles mentaux",
+          "en": "Research Domain Criteria"
+        },
+        "fr": {
+          "savoir": [
+            "En médecine du corps, de nombreuses maladies sont classées selon leur cause : une infection par tel microbe, une mutation de tel gène.",
+            "En psychiatrie, les classifications reposent sur les symptômes, car les causes sont mal connues.",
+            "L'institut américain de santé mentale a lancé le cadre RDoC pour étudier les troubles à partir des circuits cérébraux et des fonctions ; les études génétiques montrent des facteurs de risque partagés entre plusieurs troubles."
+          ],
+          "ignore": [
+            "Si l'on peut construire une classification des troubles mentaux fondée sur leurs causes.",
+            "Si les troubles actuels correspondent à des causes distinctes, ou si des causes communes produisent plusieurs troubles."
+          ],
+          "dur": [
+            "Chaque trouble résulte de très nombreux facteurs génétiques et environnementaux qui s'additionnent.",
+            "Les mesures du cerveau ne permettent pas encore de distinguer de façon fiable un patient d'un autre."
+          ],
+          "enjeu": "Trouver des traitements ciblés sur les causes plutôt que sur les symptômes.",
+          "commencer": [
+            "La psychiatrie, les neurosciences et la génétique.",
+            "Un premier pas : comparer la classification d'une maladie infectieuse et celle de la dépression.",
+            "Les deux articles ci-dessous : le cadre RDoC, et les facteurs génétiques communs à cinq troubles psychiatriques."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1176/appi.ajp.2010.09091379"
+          },
+          {
+            "doi": "10.1016/S0140-6736(12)62129-1"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "In bodily medicine, many diseases are classified by their cause: an infection with a given microbe, a mutation in a given gene.",
+            "In psychiatry, classifications rest on symptoms, because the causes are poorly known.",
+            "The US National Institute of Mental Health launched the RDoC framework to study disorders from brain circuits and functions; genetic studies show risk factors shared across several disorders."
+          ],
+          "ignore": [
+            "Whether a classification of mental disorders based on their causes can be built.",
+            "Whether current disorders correspond to distinct causes, or common causes produce several disorders."
+          ],
+          "dur": [
+            "Each disorder results from very many genetic and environmental factors that add up.",
+            "Brain measurements cannot yet reliably tell one patient from another."
+          ],
+          "enjeu": "Finding treatments aimed at causes rather than symptoms.",
+          "commencer": [
+            "Psychiatry, neuroscience and genetics.",
+            "A first step: compare the classification of an infectious disease with that of depression.",
+            "The two articles below: the RDoC framework, and genetic factors shared by five psychiatric disorders."
+          ]
+        }
       }
     },
     {
@@ -8164,6 +9605,62 @@
       "nom": {
         "fr": "Maladies idiopathiques",
         "en": "Idiopathic diseases"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Idiopathique",
+          "en": "Idiopathic disease"
+        },
+        "fr": {
+          "savoir": [
+            "Une maladie est dite idiopathique quand sa cause est inconnue. C'est le cas de nombreuses maladies courantes ou graves.",
+            "La fibrose pulmonaire idiopathique, par exemple, durcit progressivement les poumons sans cause identifiée ; elle est définie en partie par l'exclusion des autres causes.",
+            "Pour la maladie de Parkinson, on connaît des facteurs de risque génétiques et environnementaux, mais la plupart des cas restent sans cause précise."
+          ],
+          "ignore": [
+            "Pourquoi tant de maladies n'ont pas de cause identifiable : causes multiples, combinaisons de petits facteurs, ou causes encore inconnues.",
+            "Comment les découvrir."
+          ],
+          "dur": [
+            "Les maladies se déclarent souvent longtemps après les expositions qui pourraient les causer.",
+            "Il faut suivre de très grandes populations pendant des années pour repérer des facteurs faibles."
+          ],
+          "enjeu": "Prévenir ces maladies et mieux les traiter, en agissant sur leurs causes.",
+          "commencer": [
+            "L'épidémiologie, la médecine et la génétique.",
+            "Un premier pas : comprendre la différence entre cause et facteur de risque.",
+            "Les deux articles ci-dessous : les recommandations sur la fibrose pulmonaire idiopathique, et l'épidémiologie de la maladie de Parkinson."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1164/rccm.2009-040GL"
+          },
+          {
+            "doi": "10.1016/S1474-4422(16)30230-7"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "A disease is called idiopathic when its cause is unknown. This is true of many common or serious diseases.",
+            "Idiopathic pulmonary fibrosis, for example, progressively stiffens the lungs with no identified cause; it is defined partly by ruling out other causes.",
+            "For Parkinson's disease, genetic and environmental risk factors are known, but most cases have no precise cause."
+          ],
+          "ignore": [
+            "Why so many diseases have no identifiable cause: multiple causes, combinations of small factors, or causes still unknown.",
+            "How to discover them."
+          ],
+          "dur": [
+            "Diseases often appear long after the exposures that could cause them.",
+            "Very large populations must be followed for years to spot weak factors."
+          ],
+          "enjeu": "Preventing these diseases and treating them better, by acting on their causes.",
+          "commencer": [
+            "Epidemiology, medicine and genetics.",
+            "A first step: understand the difference between a cause and a risk factor.",
+            "The two articles below: guidelines on idiopathic pulmonary fibrosis, and the epidemiology of Parkinson's disease."
+          ]
+        }
       }
     },
     {
@@ -8184,6 +9681,62 @@
       "nom": {
         "fr": "Mécanisme d'action des médicaments",
         "en": "Mechanism of action of drugs"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Anesthésie générale",
+          "en": "General anaesthesia"
+        },
+        "fr": {
+          "savoir": [
+            "Des médicaments très utilisés agissent sans qu'on sache exactement comment : c'est le cas des anesthésiques généraux et de la metformine contre le diabète.",
+            "Pour les anesthésiques, on est passé de l'idée d'un effet sur les graisses des membranes à celle d'une action sur certaines protéines des neurones.",
+            "Pour la metformine, plusieurs cibles ont été proposées, dans le foie et dans l'intestin, et le tableau complet reste flou."
+          ],
+          "ignore": [
+            "Quelles cibles moléculaires produisent vraiment l'effet, et dans quel ordre.",
+            "Comment un même produit peut faire perdre conscience, ou baisser le sucre sanguin, par plusieurs voies à la fois."
+          ],
+          "dur": [
+            "Un médicament touche souvent de nombreuses cibles, et les effets observés en laboratoire ne se retrouvent pas toujours chez le patient.",
+            "Les doses utiles chez l'humain sont parfois très différentes de celles des expériences."
+          ],
+          "enjeu": "Comprendre le mécanisme permet de rendre les traitements plus sûrs, de prévoir les effets indésirables et d'en inventer de meilleurs.",
+          "commencer": [
+            "La pharmacologie et la neurobiologie.",
+            "Un premier pas : comprendre ce qu'est un récepteur et une cible de médicament.",
+            "Les deux articles ci-dessous : une synthèse sur l'anesthésie générale et une sur la metformine."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nrn2372"
+          },
+          {
+            "doi": "10.1007/s00125-017-4342-z"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Widely used drugs work without our knowing exactly how: this is the case of general anaesthetics and of metformin against diabetes.",
+            "For anaesthetics, the idea moved from an effect on membrane fats to an action on certain neuron proteins.",
+            "For metformin, several targets have been proposed, in the liver and in the gut, none of which explains everything."
+          ],
+          "ignore": [
+            "Which molecular targets truly produce the effect, and in what order.",
+            "How the same product can cause loss of consciousness, or lower blood sugar, through several routes at once."
+          ],
+          "dur": [
+            "A drug often hits many targets, and effects seen in the lab are not always found in patients.",
+            "Useful doses in humans are sometimes very different from those used in experiments."
+          ],
+          "enjeu": "Understanding the mechanism makes treatments safer, helps predict side effects and helps invent better ones.",
+          "commencer": [
+            "Pharmacology and neurobiology.",
+            "A first step: understand what a receptor and a drug target are.",
+            "The two articles below: a review on general anaesthesia and one on metformin."
+          ]
+        }
       }
     },
     {
@@ -8203,6 +9756,62 @@
       "nom": {
         "fr": "Erreurs systématiques",
         "en": "Systematic errors"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Crise de la reproductibilité",
+          "en": "Replication crisis"
+        },
+        "fr": {
+          "savoir": [
+            "Une erreur systématique (un biais) fausse tous les résultats dans le même sens, et refaire la mesure ne la fait pas disparaître.",
+            "John Ioannidis a soutenu que, dans de nombreux domaines, une bonne partie des résultats publiés sont probablement faux, à cause de petits échantillons et de biais.",
+            "Une grande collaboration a refait une centaine d'expériences de psychologie : beaucoup de résultats ont été plus faibles ou n'ont pas été retrouvés."
+          ],
+          "ignore": [
+            "Comment repérer un biais dont on ne soupçonne pas l'existence.",
+            "Quelles réformes (préenregistrement, partage des données, réplications) corrigent vraiment le problème."
+          ],
+          "dur": [
+            "Un biais caché ne laisse souvent aucune trace dans les données elles-mêmes.",
+            "Les incitations à publier des résultats nouveaux et positifs restent fortes."
+          ],
+          "enjeu": "La confiance dans la science, la médecine et les politiques publiques dépend de résultats fiables.",
+          "commencer": [
+            "La méthodologie et les statistiques.",
+            "Un premier pas : distinguer erreur aléatoire et erreur systématique.",
+            "Les deux articles ci-dessous : l'argument d'Ioannidis et le grand projet de réplication en psychologie."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1371/journal.pmed.0020124"
+          },
+          {
+            "doi": "10.1126/science.aac4716"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "A systematic error (a bias) skews all results in the same direction, and repeating the measurement does not remove it.",
+            "John Ioannidis argued that, in many fields, a large share of published findings are probably false, because of small samples and biases.",
+            "A large collaboration repeated about a hundred psychology experiments: many results came out weaker or were not found again."
+          ],
+          "ignore": [
+            "How to spot a bias whose existence nobody suspects.",
+            "Which reforms (preregistration, data sharing, replications) really fix the problem."
+          ],
+          "dur": [
+            "A hidden bias often leaves no trace in the data themselves.",
+            "Incentives to publish new and positive results remain strong."
+          ],
+          "enjeu": "Trust in science, medicine and public policy depends on reliable results.",
+          "commencer": [
+            "Methodology and statistics.",
+            "A first step: tell random error from systematic error.",
+            "The two articles below: Ioannidis's argument and the large replication project in psychology."
+          ]
+        }
       }
     },
     {
@@ -8222,6 +9831,59 @@
       "nom": {
         "fr": "Comparaisons multiples",
         "en": "Multiple comparisons"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Comparaisons multiples",
+          "en": "Multiple comparisons problem"
+        },
+        "fr": {
+          "savoir": [
+            "Plus on teste d'hypothèses, plus on trouve par hasard des résultats qui semblent significatifs.",
+            "Yoav Benjamini et Yosef Hochberg ont proposé de contrôler la proportion de fausses découvertes parmi les résultats retenus, plutôt que d'interdire toute erreur.",
+            "Cette méthode est devenue courante en génomique, où l'on teste des milliers de gènes à la fois."
+          ],
+          "ignore": [
+            "Quelle correction choisir quand les tests sont liés entre eux.",
+            "Comment tenir compte de tous les tests qu'un chercheur a envisagés sans les rapporter."
+          ],
+          "dur": [
+            "Corriger trop sévèrement fait manquer de vraies découvertes ; corriger trop peu laisse passer des faux résultats.",
+            "Le nombre réel de comparaisons faites est souvent invisible dans un article."
+          ],
+          "enjeu": "De nombreux faux résultats en science et en médecine viennent de ce problème.",
+          "commencer": [
+            "Les statistiques.",
+            "Un premier pas : comprendre ce qu'est une valeur p.",
+            "L'article ci-dessous : la méthode de Benjamini et Hochberg."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1111/j.2517-6161.1995.tb02031.x"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The more hypotheses one tests, the more results one finds by chance that look significant.",
+            "Yoav Benjamini and Yosef Hochberg proposed controlling the proportion of false discoveries among the results kept, rather than forbidding any error.",
+            "This method became standard in genomics, where thousands of genes are tested at once."
+          ],
+          "ignore": [
+            "Which correction to choose when tests are linked to each other.",
+            "How to account for all the tests a researcher considered without reporting them."
+          ],
+          "dur": [
+            "Correcting too harshly misses real discoveries; correcting too little lets false results through.",
+            "The real number of comparisons made is often invisible in a paper."
+          ],
+          "enjeu": "Many false results in science and medicine come from this problem.",
+          "commencer": [
+            "Statistics.",
+            "A first step: understand what a p-value is.",
+            "The article below: the Benjamini and Hochberg method."
+          ]
+        }
       }
     },
     {
@@ -8242,6 +9904,62 @@
       "nom": {
         "fr": "Problème des espèces",
         "en": "Sampling of species problem"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Estimateur de Good-Turing",
+          "en": "Good–Turing frequency estimation"
+        },
+        "fr": {
+          "savoir": [
+            "Quand on observe des espèces, des mots ou des événements, il faut estimer la chance de tomber sur quelque chose qu'on n'a pas encore vu.",
+            "Alan Turing et I. J. Good ont proposé une méthode pour estimer cette probabilité à partir des éléments vus une seule fois.",
+            "Le philosophe Sandy Zabell a montré que la question touche un vieux problème : comment raisonner sur l'imprévisible."
+          ],
+          "ignore": [
+            "Comment attribuer une probabilité à une catégorie dont on ignore l'existence.",
+            "Quelle règle générale permet de réviser ses croyances face à une vraie surprise."
+          ],
+          "dur": [
+            "Les données ne disent rien directement de ce qui n'a pas été observé.",
+            "Les méthodes reposent sur des hypothèses difficiles à vérifier."
+          ],
+          "enjeu": "Ces estimations servent en écologie, en traitement du langage et en sécurité informatique.",
+          "commencer": [
+            "Les probabilités et la philosophie des sciences.",
+            "Un premier pas : comprendre la règle de Bayes.",
+            "Les deux articles ci-dessous : l'article de Good et l'analyse de Zabell."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1093/biomet/40.3-4.237"
+          },
+          {
+            "doi": "10.1007/BF00485351"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "When observing species, words or events, one must estimate the chance of meeting something never seen before.",
+            "Alan Turing and I. J. Good proposed a method to estimate this probability from the items seen only once.",
+            "The philosopher Sandy Zabell showed that the question touches an old problem: how to reason about the unpredictable."
+          ],
+          "ignore": [
+            "How to assign a probability to a category whose existence is unknown.",
+            "Which general rule lets one revise beliefs in the face of a real surprise."
+          ],
+          "dur": [
+            "The data say nothing directly about what has not been observed.",
+            "The methods rest on assumptions that are hard to check."
+          ],
+          "enjeu": "These estimates are used in ecology, language processing and computer security.",
+          "commencer": [
+            "Probability and philosophy of science.",
+            "A first step: understand Bayes' rule.",
+            "The two articles below: Good's article and Zabell's analysis."
+          ]
+        }
       }
     },
     {
@@ -8262,6 +9980,59 @@
       "nom": {
         "fr": "Argument de l'apocalypse",
         "en": "Doomsday argument"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Argument de l'apocalypse",
+          "en": "Doomsday argument"
+        },
+        "fr": {
+          "savoir": [
+            "L'argument de l'apocalypse dit que, si nous sommes des humains « ordinaires » parmi tous ceux qui naîtront, l'humanité ne devrait pas durer extrêmement longtemps.",
+            "L'astrophysicien Richard Gott a utilisé un raisonnement proche, fondé sur le principe copernicien, pour estimer des durées de vie futures.",
+            "De nombreux philosophes et statisticiens contestent la manière dont l'argument choisit la population de référence."
+          ],
+          "ignore": [
+            "Si le raisonnement est valide, ou s'il contient une erreur cachée.",
+            "Dans quelle classe d'observateurs il est légitime de se considérer comme pris au hasard."
+          ],
+          "dur": [
+            "L'argument ne se teste pas par une expérience.",
+            "Les objections dépendent de choix philosophiques sur les probabilités."
+          ],
+          "enjeu": "La question touche à la façon de raisonner sur notre propre position dans le temps et sur les risques pour l'humanité.",
+          "commencer": [
+            "La philosophie et les probabilités.",
+            "Un premier pas : comprendre le principe copernicien.",
+            "L'article ci-dessous : l'article de Gott."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/363315a0"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The doomsday argument says that, if we are “ordinary” humans among all those who will ever be born, humanity should not last extremely long.",
+            "The astrophysicist Richard Gott used a similar reasoning, based on the Copernican principle, to estimate future lifetimes.",
+            "Many philosophers and statisticians dispute how the argument picks the reference population."
+          ],
+          "ignore": [
+            "Whether the reasoning is valid, or contains a hidden error.",
+            "In which class of observers one may rightly consider oneself randomly chosen."
+          ],
+          "dur": [
+            "The argument cannot be tested by an experiment.",
+            "The objections depend on philosophical choices about probability."
+          ],
+          "enjeu": "The question touches on how to reason about our own position in time and about risks to humanity.",
+          "commencer": [
+            "Philosophy and probability.",
+            "A first step: understand the Copernican principle.",
+            "The article below: Gott's article."
+          ]
+        }
       }
     },
     {
@@ -8956,6 +10727,62 @@
       "nom": {
         "fr": "Gauchers et droitiers",
         "en": "Handedness"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Gaucher",
+          "en": "Handedness"
+        },
+        "fr": {
+          "savoir": [
+            "Environ une personne sur dix est gauchère, dans toutes les populations étudiées.",
+            "Une grande étude génétique a trouvé de nombreux petits variants liés au fait d'être gaucher, chacun avec un effet très faible.",
+            "Une méta-analyse a précisé la proportion de gauchers dans le monde et montré qu'elle varie selon la façon de la mesurer."
+          ],
+          "ignore": [
+            "Pourquoi cette proportion reste stable au fil des générations.",
+            "Quelle part revient aux gènes, au développement avant la naissance et à la culture."
+          ],
+          "dur": [
+            "Chaque gène n'explique qu'une toute petite part, et le hasard du développement semble compter beaucoup.",
+            "Les pressions culturelles contre les gauchers ont faussé les mesures dans le passé."
+          ],
+          "enjeu": "Comprendre la latéralité éclaire l'organisation du cerveau et le développement de l'embryon.",
+          "commencer": [
+            "La génétique et les neurosciences.",
+            "Un premier pas : comprendre ce qu'est la latéralisation du cerveau.",
+            "Les deux articles ci-dessous : l'étude génétique et la méta-analyse."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/s41562-020-00956-y"
+          },
+          {
+            "doi": "10.1037/bul0000229"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "About one person in ten is left-handed, in all populations studied.",
+            "A large genetic study found many small variants linked to left-handedness, each with a very weak effect.",
+            "A meta-analysis refined the share of left-handers worldwide and showed that it varies with how it is measured."
+          ],
+          "ignore": [
+            "Why this share remains stable across generations.",
+            "How much comes from genes, from development before birth and from culture."
+          ],
+          "dur": [
+            "Each gene explains only a tiny part, and chance in development seems to matter a lot.",
+            "Cultural pressure against left-handers skewed measurements in the past."
+          ],
+          "enjeu": "Understanding handedness sheds light on brain organisation and embryo development.",
+          "commencer": [
+            "Genetics and neuroscience.",
+            "A first step: understand what brain lateralisation is.",
+            "The two articles below: the genetic study and the meta-analysis."
+          ]
+        }
       }
     },
     {
@@ -8976,6 +10803,59 @@
       "nom": {
         "fr": "Bâillement",
         "en": "Yawning"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Bâillement",
+          "en": "Yawn"
+        },
+        "fr": {
+          "savoir": [
+            "Presque tous les vertébrés bâillent, et le bâillement est contagieux chez l'humain et quelques autres animaux.",
+            "L'idée ancienne que le bâillement apporte de l'oxygène n'a pas été confirmée.",
+            "Andrew Gallup et Gordon Gallup ont proposé que le bâillement sert à refroidir le cerveau."
+          ],
+          "ignore": [
+            "Quelle est la fonction principale du bâillement, s'il en a une.",
+            "Pourquoi il est contagieux, et ce que cela dit de l'empathie."
+          ],
+          "dur": [
+            "Le bâillement est difficile à provoquer et à mesurer en laboratoire.",
+            "Plusieurs fonctions peuvent coexister, ce qui brouille les tests."
+          ],
+          "enjeu": "Un geste banal reste mal compris, ce qui montre les limites de notre connaissance du cerveau et du comportement.",
+          "commencer": [
+            "La physiologie et l'éthologie.",
+            "Un premier pas : comprendre comment le cerveau régule sa température.",
+            "L'article ci-dessous : l'hypothèse du refroidissement du cerveau."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1177/147470490700500109"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Almost all vertebrates yawn, and yawning is contagious in humans and a few other animals.",
+            "The old idea that yawning brings in oxygen has not been confirmed.",
+            "Andrew Gallup and Gordon Gallup proposed that yawning serves to cool the brain."
+          ],
+          "ignore": [
+            "What the main function of yawning is, if it has one.",
+            "Why it is contagious, and what that says about empathy."
+          ],
+          "dur": [
+            "Yawning is hard to trigger and measure in the lab.",
+            "Several functions may coexist, which blurs the tests."
+          ],
+          "enjeu": "A common gesture remains poorly understood, which shows the limits of our knowledge of the brain and behaviour.",
+          "commencer": [
+            "Physiology and ethology.",
+            "A first step: understand how the brain regulates its temperature.",
+            "The article below: the brain-cooling hypothesis."
+          ]
+        }
       }
     },
     {
@@ -8996,6 +10876,62 @@
       "nom": {
         "fr": "Température du corps",
         "en": "Body temperature"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Température du corps humain",
+          "en": "Human body temperature"
+        },
+        "fr": {
+          "savoir": [
+            "La valeur classique de la température du corps humain a été fixée au XIXe siècle.",
+            "Une étude sur des dossiers médicaux américains a trouvé que la température moyenne a baissé depuis cette époque.",
+            "Chez les Tsimane de Bolivie, une baisse rapide a aussi été observée en quelques années seulement."
+          ],
+          "ignore": [
+            "Ce qui cause cette baisse : moins d'infections, meilleur confort thermique, changement du métabolisme.",
+            "Quelle part vient des thermomètres et des méthodes de mesure."
+          ],
+          "dur": [
+            "Les mesures anciennes ont été faites avec d'autres instruments et sur d'autres populations.",
+            "De nombreux facteurs ont changé en même temps."
+          ],
+          "enjeu": "La température normale sert à définir la fièvre et peut renseigner sur la santé d'une population.",
+          "commencer": [
+            "La physiologie et l'épidémiologie.",
+            "Un premier pas : comprendre comment le corps produit sa chaleur.",
+            "Les deux articles ci-dessous : l'étude américaine et celle chez les Tsimane."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.7554/eLife.49555"
+          },
+          {
+            "doi": "10.1126/sciadv.abc6599"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The classic value of human body temperature was set in the nineteenth century.",
+            "A study of American medical records found that average temperature has fallen since then.",
+            "Among the Tsimane of Bolivia, a rapid fall was also seen over just a few years."
+          ],
+          "ignore": [
+            "What causes this fall: fewer infections, better thermal comfort, change in metabolism.",
+            "How much comes from thermometers and measurement methods."
+          ],
+          "dur": [
+            "Old measurements were made with other instruments and on other populations.",
+            "Many factors changed at the same time."
+          ],
+          "enjeu": "Normal temperature is used to define fever and can tell us about a population's health.",
+          "commencer": [
+            "Physiology and epidemiology.",
+            "A first step: understand how the body produces its heat.",
+            "The two articles below: the American study and the Tsimane study."
+          ]
+        }
       }
     },
     {
@@ -9016,6 +10952,65 @@
       "nom": {
         "fr": "Origine des serpents",
         "en": "Origin of snakes"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Évolution des serpents",
+          "en": "Evolution of snakes"
+        },
+        "fr": {
+          "savoir": [
+            "Les serpents descendent de lézards qui ont perdu leurs pattes, mais on ne sait pas dans quel milieu.",
+            "Une hypothèse les fait venir de lézards marins, une autre de lézards fouisseurs vivant sous terre.",
+            "Des fossiles de serpents à petites pattes, comme Najash, alimentent le débat ; l'interprétation de Tetrapodophis comme serpent à quatre pattes est contestée."
+          ],
+          "ignore": [
+            "Si les premiers serpents vivaient dans l'eau ou sous terre.",
+            "Quels lézards actuels sont leurs plus proches parents."
+          ],
+          "dur": [
+            "Les fossiles de serpents anciens sont rares et souvent incomplets.",
+            "Les arbres de parenté changent selon qu'on utilise l'ADN ou l'anatomie."
+          ],
+          "enjeu": "C'est un cas d'école pour comprendre comment un plan du corps peut changer radicalement.",
+          "commencer": [
+            "La paléontologie et la biologie de l'évolution.",
+            "Un premier pas : comprendre comment on construit un arbre de parenté.",
+            "Les trois articles ci-dessous : un serpent marin à pattes, Tetrapodophis et Najash."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/386705a0"
+          },
+          {
+            "doi": "10.1126/science.aaa9208"
+          },
+          {
+            "doi": "10.1126/sciadv.aax5833"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "Snakes descend from lizards that lost their legs, but it is unknown in which setting.",
+            "One hypothesis has them come from marine lizards, another from burrowing lizards living underground.",
+            "Fossils of snakes with small legs, such as Najash, feed the debate; the reading of Tetrapodophis as a four-legged snake is disputed."
+          ],
+          "ignore": [
+            "Whether the first snakes lived in water or underground.",
+            "Which living lizards are their closest relatives."
+          ],
+          "dur": [
+            "Fossils of early snakes are rare and often incomplete.",
+            "Family trees change depending on whether DNA or anatomy is used."
+          ],
+          "enjeu": "It is a textbook case for understanding how a body plan can change radically.",
+          "commencer": [
+            "Palaeontology and evolutionary biology.",
+            "A first step: understand how a family tree is built.",
+            "The three articles below: a marine snake with legs, Tetrapodophis and Najash."
+          ]
+        }
       }
     },
     {
@@ -9036,6 +11031,62 @@
       "nom": {
         "fr": "Origine des tortues",
         "en": "Origin of turtles"
+      },
+      "fiche": {
+        "wiki": {
+          "fr": "Origine des tortues",
+          "en": "Turtle"
+        },
+        "fr": {
+          "savoir": [
+            "La carapace des tortues est une structure unique, et leur place dans l'arbre des reptiles a longtemps été discutée.",
+            "Odontochelys, une tortue fossile avec une carapace ventrale mais une carapace dorsale incomplète, a montré un stade intermédiaire.",
+            "Pappochelys, plus ancien encore, a des côtes élargies qui annoncent la carapace."
+          ],
+          "ignore": [
+            "Comment et pourquoi la carapace s'est formée, et si elle servait d'abord à creuser plutôt qu'à se protéger.",
+            "De quels reptiles les tortues sont les plus proches."
+          ],
+          "dur": [
+            "Les fossiles des étapes précoces sont rares.",
+            "Les données de l'ADN et de l'anatomie ont longtemps donné des réponses opposées."
+          ],
+          "enjeu": "Les tortues sont un exemple clair de la façon dont une structure nouvelle apparaît au cours de l'évolution.",
+          "commencer": [
+            "La paléontologie.",
+            "Un premier pas : comprendre comment se forme la carapace chez l'embryon de tortue.",
+            "Les deux articles ci-dessous : Odontochelys et Pappochelys."
+          ]
+        },
+        "refs": [
+          {
+            "doi": "10.1038/nature07533"
+          },
+          {
+            "doi": "10.1038/nature14472"
+          }
+        ],
+        "en": {
+          "savoir": [
+            "The turtle shell is a unique structure, and turtles' place in the reptile tree has long been debated.",
+            "Odontochelys, a fossil turtle with a belly shell but an incomplete back shell, showed an intermediate stage.",
+            "Pappochelys, older still, has widened ribs that foreshadow the shell."
+          ],
+          "ignore": [
+            "How and why the shell formed, and whether it first served for digging rather than protection.",
+            "Which reptiles turtles are closest to."
+          ],
+          "dur": [
+            "Fossils of early stages are rare.",
+            "DNA and anatomy long gave opposite answers."
+          ],
+          "enjeu": "Turtles are a clear example of how a new structure appears during evolution.",
+          "commencer": [
+            "Palaeontology.",
+            "A first step: understand how the shell forms in the turtle embryo.",
+            "The two articles below: Odontochelys and Pappochelys."
+          ]
+        }
       }
     },
     {
