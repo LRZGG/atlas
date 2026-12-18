@@ -18,6 +18,11 @@ const audio = Object.fromEntries(
     ]),
 )
 let page = read(dir + 'index.html')
+  .replace('<link rel="manifest" href="manifest.webmanifest">', '')
+  .replace(
+    'href="icon-192.png"',
+    'href="data:image/png;base64,' + fs.readFileSync(dir + 'icon-192.png').toString('base64') + '"',
+  )
   .replace(
     '<link rel="stylesheet" href="style.css">',
     () => '<style>' + embed(read(dir + 'style.css')) + '</style>',

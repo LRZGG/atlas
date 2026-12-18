@@ -1,3 +1,4 @@
+import { view } from './display.js'
 import { $, D, pi, loc, tr, esc, lang, ornament, rng, tex } from './common.js'
 
 const palette = ['#7addbf', '#ffbc75', '#8bbdff', '#f19499']
@@ -234,6 +235,7 @@ export function openAtlas(action) {
     let box = canvas.getBoundingClientRect()
     let x = (e.clientX - box.left) / box.width - 0.5,
       y = (e.clientY - box.top) / box.height - 0.5
+    if (view.rotated) [x, y] = [y, -x]
     if (Math.hypot(x, y) > 0.47 || Math.hypot(x, y) < 0.12) return -1
     return Math.floor((((Math.atan2(y, x) + 2.5 * pi) % (2 * pi)) * groups.length) / (2 * pi))
   }

@@ -1,3 +1,4 @@
+import { view } from './display.js'
 import { dial, publications, tableStars } from './atlas.js'
 import { bindings, coverTexture } from './bindings.js'
 import { night } from './horizon.js'
@@ -897,8 +898,8 @@ function build(i, focus) {
     solids.push([u.getWorldPosition(V()).x, u.getWorldPosition(V()).z, 1.21])
   }
   flush()
-  cam.position.set(0, 1.71, innerWidth / innerHeight < 0.95 ? 5.06 : 4.48)
-  yaw = innerWidth / innerHeight < 0.83 ? 0.475 : 0
+  cam.position.set(0, 1.71, view.width / view.height < 0.95 ? 5.06 : 4.48)
+  yaw = view.width / view.height < 0.83 ? 0.475 : 0
   pitch = -0.156
   if (i === 5) torch.intensity = 17
   $('place').textContent = rooms[i]
@@ -944,16 +945,16 @@ function activate(o) {
   fn(k, v)
 }
 function hit(x, y) {
-  ray.setFromCamera({ x: (x / innerWidth) * 2 - 1, y: 1 - (y / innerHeight) * 2 }, cam)
+  ray.setFromCamera({ x: (x / view.width) * 2 - 1, y: 1 - (y / view.height) * 2 }, cam)
   let hits = ray.intersectObjects(targets, false)
   return hits.find((h) => h.object.visible)?.object
 }
 function resize() {
   if (!r || !cam) return
-  cam.aspect = innerWidth / innerHeight
+  cam.aspect = view.width / view.height
   cam.fov = cam.aspect < 1 ? 79 : 62
   cam.updateProjectionMatrix()
-  r.setSize(innerWidth, innerHeight, false)
+  r.setSize(view.width, view.height, false)
   if (!enabled) render()
   wake()
 }
@@ -977,16 +978,16 @@ function render() {
     v.y += dy
     let reach = v.distanceTo(cam.position)
     v.project(cam)
-    let x = ((v.x + 1) * innerWidth) / 2,
-      y = ((1 - v.y) * innerHeight) / 2
+    let x = ((v.x + 1) * view.width) / 2,
+      y = ((1 - v.y) * view.height) / 2
     b.hidden =
       v.z > 1 ||
       v.z < 0 ||
       reach > 7 ||
       y < 110 ||
-      y > innerHeight - 85 ||
+      y > view.height - 85 ||
       x < 56 ||
-      x > innerWidth - 56 ||
+      x > view.width - 56 ||
       used.some(([u, v]) => Math.abs(u - x) < 159 && Math.abs(v - y) < 45) ||
       !!handOff
     if (!b.hidden) {
@@ -1005,7 +1006,7 @@ function render() {
       ' tris · ' +
       (samples.length ? Math.round((1000 * samples.length) / samples.reduce((a, b) => a + b, 0)) : '–') +
       ' fps'
-  if (locked() && enabled) hover = hit(innerWidth / 2, innerHeight / 2)
+  if (locked() && enabled) hover = hit(view.width / 2, view.height / 2)
   document.body.classList.toggle('aim', !!hover)
   let info = hover?.userData.action?.[2]
   let hint = info
@@ -1079,12 +1080,13 @@ function glide(to, a, c, d = 750) {
   hover = null
   wake()
 }
-function clickRoom(x, y) {
+function clickRoom(x, y, touch = false) {
   let o = hit(x, y)
   if (o) {
     activate(o)
     return
   }
+  if (touch) $('world').dispatchEvent(new Event('roomtap'))
   let p = ray.ray.intersectPlane(new T.Plane(V(0, 1, 0), 0), V())
   if (p) {
     let start = cam.position.clone()
@@ -1208,7 +1210,10 @@ export function world(callback) {
   document.body.classList.toggle('metrics', showPerf)
   build(get('room', 0))
   render()
-  addEventListener('resize', resize)
+  addEventListener('resize', () => {
+    if (stick || down) resetInput()
+    resize()
+  })
   $('torch').onclick = () => {
     torch.intensity = torch.intensity ? 0 : 21
     $('torch').classList.toggle('active', !!torch.intensity)
@@ -1252,12 +1257,13 @@ export function world(callback) {
     }
   }
   c.onpointerdown = (e) => {
+    const point = view.point(e)
     if (!enabled || handOff || e.button !== 0) return
     if (locked()) {
       cancelTravel()
-      if (e.shiftKey) clickRoom(innerWidth / 2, innerHeight / 2)
+      if (e.shiftKey) clickRoom(view.width / 2, view.height / 2)
       else {
-        let o = hit(innerWidth / 2, innerHeight / 2)
+        let o = hit(view.width / 2, view.height / 2)
         if (o) activate(o)
       }
       return
@@ -1267,25 +1273,26 @@ export function world(callback) {
       return
     }
     // One pointer per thumb. Lifting the view finger must not stop walking.
-    const move = e.pointerType === 'touch' && e.clientX < innerWidth * 0.37 && e.clientY > innerHeight * 0.49
+    const move = e.pointerType === 'touch' && point.x < view.width * 0.37 && point.y > view.height * 0.49
     if (move ? stick : down) return
     cancelTravel()
     c.setPointerCapture(e.pointerId)
-    let start = { id: e.pointerId, x: e.clientX, y: e.clientY, a: yaw, b: pitch }
+    let start = { id: e.pointerId, x: point.x, y: point.y, a: yaw, b: pitch }
     if (move) stick = start
     else down = start
     if (stick && down) stick.moved = down.moved = true
   }
   c.onpointermove = (e) => {
+    const point = view.point(e)
     if (!enabled || handOff || locked()) return
     let start = stick?.id === e.pointerId ? stick : down?.id === e.pointerId ? down : null
     if (torch.intensity && (!stick || start !== stick)) {
-      let v = V((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2, 0.4).unproject(cam)
+      let v = V((point.x / view.width) * 2 - 1, 1 - (point.y / view.height) * 2, 0.4).unproject(cam)
       torch.aim = cam.worldToLocal(v).toArray()
     }
     if (start) {
-      let dx = e.clientX - start.x,
-        dy = e.clientY - start.y
+      let dx = point.x - start.x,
+        dy = point.y - start.y
       start.moved ||= Math.hypot(dx, dy) > 6
       if (!start.moved) return
       if (start === stick) {
@@ -1301,17 +1308,19 @@ export function world(callback) {
         pitch = clamp(start.b - dy * 0.004, -1.34, 1.46)
       }
       hover = null
-    } else if (e.pointerType === 'mouse') hover = hit(e.clientX, e.clientY)
+    } else if (e.pointerType === 'mouse') hover = hit(point.x, point.y)
     else return
     wake()
   }
   c.onpointerup = (e) => {
+    const point = view.point(e)
     let move = stick?.id === e.pointerId
     let start = move ? stick : down
     if (!start || start.id !== e.pointerId) return
     if (move) clearStick()
     else down = null
-    if (!start.moved && e.button === 0 && enabled && !locked()) clickRoom(e.clientX, e.clientY)
+    if (!start.moved && e.button === 0 && enabled && !locked())
+      clickRoom(point.x, point.y, e.isTrusted && e.pointerType === 'touch')
     wake()
   }
   c.onpointercancel = c.onlostpointercapture = (e) => {
@@ -1331,7 +1340,7 @@ export function world(callback) {
     let k = e.key.toLowerCase()
     if (k === 'e') {
       if (e.repeat) return
-      let o = hit(innerWidth / 2, innerHeight / 2)
+      let o = hit(view.width / 2, view.height / 2)
       if (o) activate(o)
       else fn('catalog', current)
       return

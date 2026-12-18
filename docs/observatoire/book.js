@@ -1,3 +1,4 @@
+import { view } from './display.js'
 import { wrap, engraving, coverTexture } from './bindings.js'
 import {
   T,
@@ -407,7 +408,7 @@ let maps = new Map(),
   focus = 0,
   pan = 0,
   zoom = false
-const single = () => zoom || innerWidth / innerHeight < 1.07
+const single = () => zoom || view.width / view.height < 1.07
 function fill(a, n) {
   if (!maps.has(n)) maps.set(n, printPage(book, pages[n], n))
   a.material.map = maps.get(n)
@@ -431,7 +432,7 @@ function draw() {
   if (!scene || flat) return
   let port = single()
   let scale = port ? Math.max(1.19 / cam.aspect, 1.94) : Math.max(1.94, 2.55 / cam.aspect)
-  if (innerHeight <= 520 && !port) scale = Math.max(scale, 2.12)
+  if (view.height <= 520 && !port) scale = Math.max(scale, 2.12)
   let axis = port ? ((mode ? 1 - turn : pan) - 0.5) * smooth(opening) : 0
   let angle = 1 - opening,
     u = mode ? turn : 0,
@@ -497,8 +498,8 @@ function resize() {
   if (!R || reader.hidden || flat) return
   toolbar()
   R.setPixelRatio(Math.min(2, devicePixelRatio))
-  R.setSize(innerWidth, innerHeight, false)
-  cam.aspect = innerWidth / innerHeight
+  R.setSize(view.width, view.height, false)
+  cam.aspect = view.width / view.height
   cam.updateProjectionMatrix()
   draw()
 }
@@ -544,7 +545,7 @@ function mark() {
 function toolbar() {
   $('prev').disabled = !idx && (!single() || !focus)
   $('next').disabled = idx + 2 >= pages.length && (!single() || !!focus)
-  $('focus').hidden = flat || innerWidth / innerHeight < 1.07
+  $('focus').hidden = flat || view.width / view.height < 1.07
   $('focus').textContent = zoom ? tr('Deux pages', 'Spread') : tr('Une page', 'Single page')
   $('count').title = tr('Sommaire', 'Contents')
   $('count').textContent =
@@ -844,16 +845,18 @@ export function readBook(data, fn, text = false, anchor = '') {
   }
 }
 desk.onpointerdown = (e) => {
+  const point = view.point(e)
   if (working || drag || flat || e.button !== 0) return
   desk.setPointerCapture(e.pointerId)
   peekDest = peek = 0
-  drag = { x: e.clientX, y: e.clientY, id: e.pointerId, time: performance.now() }
+  drag = { x: point.x, y: point.y, id: e.pointerId, time: performance.now() }
 }
 desk.onpointerleave = () => edgeLift(0)
 desk.onpointermove = (e) => {
+  const point = view.point(e)
   if (!drag && !working && !flat && e.pointerType === 'mouse' && !single()) {
-    let x = (e.clientX - innerWidth * 0.5) / innerHeight,
-      y = e.clientY / innerHeight
+    let x = (point.x - view.width * 0.5) / view.height,
+      y = point.y / view.height
     corner = (y - 0.5) * 2
     let near =
       Math.abs(x) > 0.39 && Math.abs(x) < 0.61 && Math.abs(y - 0.5) > 0.146 && Math.abs(y - 0.5) < 0.4
@@ -861,24 +864,25 @@ desk.onpointermove = (e) => {
     edgeLift(near && (x > 0 ? idx + 2 < pages.length : idx > 0) ? Math.sign(x) * 0.019 : 0)
   }
   if (!drag || drag.id !== e.pointerId || working) return
-  let dx = drag.x - e.clientX,
-    dy = drag.y - e.clientY
+  let dx = drag.x - point.x,
+    dy = drag.y - point.y
   if (!mode && Math.abs(dx) > 6) start(Math.sign(dx))
   if (mode) {
-    turn = clamp((mode < 0 ? 1 : 0) + dx / Math.min(innerWidth * 0.67, innerHeight * 0.95))
-    corner = clamp((drag.y / innerHeight - 0.5) * 2.5 + dy / innerHeight, -1.2, 1.2)
+    turn = clamp((mode < 0 ? 1 : 0) + dx / Math.min(view.width * 0.67, view.height * 0.95))
+    corner = clamp((drag.y / view.height - 0.5) * 2.5 + dy / view.height, -1.2, 1.2)
     draw()
   }
 }
 desk.onpointerup = (e) => {
+  const point = view.point(e)
   if (!drag || drag.id !== e.pointerId) return
-  let dx = drag.x - e.clientX,
+  let dx = drag.x - point.x,
     dt = performance.now() - drag.time
   drag = null
-  if (mode) finish(Math.abs(dx) > innerWidth * 0.15 || (Math.abs(dx) > 32 && dt < 350))
+  if (mode) finish(Math.abs(dx) > view.width * 0.15 || (Math.abs(dx) > 32 && dt < 350))
   else if (Math.abs(dx) > 32 && single()) flip(Math.sign(dx))
   else if (Math.abs(dx) < 9) {
-    let u = e.clientX / innerWidth
+    let u = point.x / view.width
     if (single() || Math.abs(u - 0.5) > 0.045) flip(u < 0.5 ? -1 : 1)
   }
 }
@@ -901,4 +905,7 @@ addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') flip(1)
   if (e.key === 'ArrowLeft') flip(-1)
 })
-addEventListener('resize', resize)
+addEventListener('resize', () => {
+  if (drag) desk.onpointercancel()
+  resize()
+})

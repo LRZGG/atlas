@@ -871,7 +871,7 @@ iframe {
     top: calc(46px + max(10px, env(safe-area-inset-top)));
   }
 }
-@media (orientation: landscape) and (max-height: 520px) {
+@container stage (orientation: landscape) and (max-height: 520px) {
   #top {
     flex-wrap: nowrap;
     gap: 5px;
@@ -899,7 +899,7 @@ iframe {
     padding: 5px 9px;
   }
   #year {
-    width: min(17vw, 150px);
+    width: min(17cqw, 150px);
   }
   #yearlabel {
     font-size: 13px;
@@ -921,12 +921,198 @@ iframe {
     bottom: 19%;
   }
 }
-@media (orientation: landscape) and (max-height: 520px) and (max-width: 710px) {
+@container stage (orientation: landscape) and (max-height: 520px) and (max-width: 710px) {
   #room {
     visibility: hidden;
   }
   #top button {
     font-size: 14px;
     padding-inline: 5px;
+  }
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  container: stage / size;
+}
+#showUI svg,
+#expand svg,
+#landscape svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#top :is(#expand, #landscape) {
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+#expand[aria-pressed='false'] path:last-child,
+#expand[aria-pressed='true'] path:first-child {
+  display: none;
+}
+#landscape[aria-pressed='true'] {
+  background: #4d361c;
+  border-color: var(--gold);
+}
+@media (min-width: 1025px) and (pointer: fine) {
+  #top #landscape {
+    display: none;
+  }
+}
+@container stage (max-width: 440px) {
+  #top :is(#showUI, #expand, #landscape, #sound, #lang, #help) {
+    width: 37px;
+    height: 41px;
+    padding: 0;
+  }
+  #brand {
+    min-width: 0;
+    flex: 1;
+  }
+  #brand b {
+    font-size: clamp(16px, 5.6cqw, 23px);
+  }
+  #brand #place {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@container stage (max-width: 365px) {
+  #top {
+    gap: 3px;
+  }
+  #top :is(#showUI, #expand, #landscape, #sound, #lang, #help) {
+    width: 33px;
+  }
+  #brand b {
+    font-size: 16px;
+  }
+}
+@container stage (orientation: landscape) and (max-height: 520px) {
+  #top :is(#showUI, #expand, #landscape) {
+    width: 37px;
+    height: 37px;
+  }
+  #top {
+    flex-wrap: nowrap;
+  }
+  #menu {
+    min-width: 0;
+  }
+  #top #menu button {
+    white-space: nowrap;
+  }
+  #reader .bar {
+    padding-block: 4px;
+  }
+}
+@container stage (orientation: landscape) and (max-width: 630px) {
+  #top {
+    gap: 3px;
+  }
+  #top :is(#showUI, #expand, #landscape) {
+    width: 32px;
+  }
+  #top button {
+    padding-inline: 4px;
+  }
+}
+.compact #top {
+  justify-content: flex-end;
+}
+.compact #top > :not(#showUI, #expand, #landscape),
+.compact #bottom,
+.compact #years,
+.compact #marks {
+  display: none;
+}
+.compact #ui {
+  background: none;
+}
+.compact #toast {
+  width: max-content;
+  max-width: min(86cqw, 480px);
+  bottom: 14%;
+  font-size: 16px;
+}
+.sideways #stage {
+  inset: 0 auto auto 100%;
+  width: 100dvh;
+  height: 100vw;
+  transform-origin: 0 0;
+  transform: rotate(90deg);
+}
+.sideways #top,
+.sideways .bar {
+  padding-top: 5px;
+  padding-left: max(12px, env(safe-area-inset-top));
+  padding-right: max(12px, env(safe-area-inset-bottom));
+}
+.sideways #bottom {
+  left: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-bottom));
+}
+.sideways #years,
+.sideways #bottom {
+  bottom: 10px;
+}
+.sideways #foot {
+  bottom: 4px;
+}
+.sideways #chapters {
+  max-height: 60cqh;
+  width: min(410px, 90cqw);
+}
+.sideways #plain {
+  top: 48px;
+}
+.sideways #dial {
+  width: min(90cqw, 68cqh);
+}
+.sideways #toast {
+  max-width: 86cqw;
+}
+.sideways dialog[open] {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  margin: 0;
+  width: min(780px, 90dvh);
+  max-width: none;
+  max-height: 91vw;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+#top #showUI[hidden] {
+  display: none;
+}
+.compact #showUI {
+  margin-right: auto;
+}
+@container stage (max-width: 440px) {
+  #top:has(#showUI:not([hidden])) #brand {
+    display: none;
+  }
+}
+@container stage (max-width: 660px) and (orientation: landscape) {
+  #top:has(#showUI:not([hidden])) #brand {
+    display: none;
+  }
+  #top:has(#showUI:not([hidden])) {
+    gap: 3px;
+  }
+  #top:has(#showUI:not([hidden])) button {
+    padding-inline: 3px;
   }
 }

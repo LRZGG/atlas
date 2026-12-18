@@ -1,3 +1,4 @@
+import { displayControls, installTip } from './display.js'
 import { openAtlas } from './atlas.js'
 import { $, get, set, D, tr, loc, esc, lang, audioButton, toggleMusic, sound, reduce } from './common.js'
 import { world, travel, pause, roomId, performanceMode } from './world.js'
@@ -39,10 +40,10 @@ const button = (k, id, label, cls = '') =>
 const line = (...a) => '<div class="line">' + a.join('') + '</div>'
 const head = (x) => '<h1>' + esc(x) + '</h1>',
   sub = (x) => '<p class="sub">' + esc(x) + '</p>'
-function notify(s) {
+function notify(s, duration = 2900) {
   clearTimeout(toastId)
   $('toast').textContent = s
-  toastId = setTimeout(() => ($('toast').textContent = ''), 2900)
+  toastId = setTimeout(() => ($('toast').textContent = ''), duration)
 }
 function panel(label, html) {
   pause(true)
@@ -868,6 +869,13 @@ function help() {
   panel(
     tr('Mode d’emploi', 'Visitor guide'),
     head(tr('Visiter l’Observatoire', 'Visiting the Observatory')) +
+      sub(
+        tr(
+          'Les quatre coins activent le plein écran. Le téléphone avec une flèche active le mode paysage. Touche à nouveau pour revenir.',
+          'Tap the corners for fullscreen, or the phone with an arrow for landscape. Tap again to go back.',
+        ),
+      ) +
+      (navigator.maxTouchPoints ? sub(installTip) : '') +
       '<p>' +
       tr(
         'Clique dans la salle pour capturer la souris. Vise et clique ou appuie sur E pour interagir. Échap libère la souris. Marche avec ZQSD, WASD ou les flèches. Maj + clic au sol lance un trajet. Sur mobile, glisse en bas à gauche pour marcher et ailleurs pour regarder.',
@@ -936,6 +944,7 @@ $('lang').onclick = () => {
 $('help').onclick = help
 $('torch').title = tr('Lampe torche', 'Torch')
 audioButton()
+displayControls(notify)
 addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey || !$('reader').hidden || dlg.open) return
   if (!$('atlas').hidden) {
