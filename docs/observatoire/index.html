@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unknownpedia • L’Observatoire</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="world" aria-label="Observatoire"></canvas>
+<main id="ui">
+<header id="top"><div id="brand"><b>Unknownpedia</b><span id="place"></span></div>
+<nav id="menu"></nav>
+<button id="sound" aria-label="Son">♪</button><button id="lang">EN</button><button id="help">?</button></header>
+<div id="years" hidden><label id="yearlabel" for="year"></label><input id="year" type="range" min="1990" max="2026" value="2026"><button id="timeplay">▷</button></div><div id="marks"></div>
+<div id="bottom"><button id="room"></button><button id="hint"></button><button id="torch">☼</button></div>
+<div id="stick" hidden></div></main>
+<div id="veil"></div>
+<dialog id="panel"><div class="bar"><span id="label"></span><button id="close" aria-label="Fermer">×</button></div><div id="content"></div></dialog>
+<section id="map" hidden><div class="bar"><strong>Unknownpedia</strong><button id="return"></button></div><iframe title="Atlas"></iframe></section>
+<section id="reader" hidden><canvas id="desk"></canvas><div class="bar"><button id="back"></button><span id="title"></span><button id="focus"></button><button id="hold"></button><button id="save"></button><button id="read"></button></div>
+<div id="chapters" hidden></div><article id="plain" hidden tabindex="0"></article>
+<footer id="foot"><button id="prev">←</button><button id="count" aria-live="polite"></button><button id="next">→</button><button id="source"></button></footer>
+</section>
+<div id="toast" role="status"></div><div id="loading">Unknownpedia</div>
+<script src="data.js"></script><script type="module" src="app.js"></script></body></html>

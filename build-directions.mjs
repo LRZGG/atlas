@@ -322,3 +322,6 @@ for (const lang of ['fr', 'en']) for (const q of Q) {
 writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/fr/', '/en/', ...PAGES].map(p => `  <url><loc>${BASE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`plafond ${cap} articles, ${links.length} liens gardés, ${T.length / 5} sujets placés, ${Q.filter(q => !q.adv).length} questions, ${Q.filter(q => q.adv).length} advances`);
+
+// Keep the optional 3D edition aligned with the published map.
+if (existsSync('docs/observatoire/index.html')) await import('./build-observatory.mjs');
