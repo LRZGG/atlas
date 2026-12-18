@@ -1,27 +1,17 @@
 import { $, tr } from './common.js'
 
-// Rendering, hit testing and gestures share the same logical viewport.
-// Only rotate the stage while the OS still reports a portrait viewport.
-let landscape = false
+// Never rotate the page independently of the OS and its keyboard.
 export const view = {
-  get rotated() {
-    return landscape && innerWidth < innerHeight
-  },
   get width() {
-    return this.rotated ? innerHeight : innerWidth
+    return innerWidth
   },
   get height() {
-    return this.rotated ? innerWidth : innerHeight
+    return innerHeight
   },
   point(e) {
-    return this.rotated ? { x: e.clientY, y: innerWidth - e.clientX } : { x: e.clientX, y: e.clientY }
+    return { x: e.clientX, y: e.clientY }
   },
 }
-
-export const installTip = tr(
-  'Dans Safari sur iPhone, touche Partager puis « Sur l’écran d’accueil ». Active « Ouvrir comme app web » si proposé, puis lance Unknownpedia depuis son icône.',
-  'On iPhone, in Safari, tap Share, then Add to Home Screen. Enable “Open as Web App” if available and launch Unknownpedia from its icon.',
-)
 
 export function displayControls(notify) {
   const root = document.documentElement
@@ -53,7 +43,6 @@ export function displayControls(notify) {
       !compact,
       compact ? tr('Afficher les menus', 'Show menus') : tr('Masquer les menus', 'Hide menus'),
     )
-    document.body.classList.toggle('sideways', view.rotated)
     state(
       full,
       compact || !!native(),
@@ -61,10 +50,8 @@ export function displayControls(notify) {
     )
     state(
       rotate,
-      landscape,
-      landscape
-        ? tr('Rotation automatique', 'Automatic rotation')
-        : tr('Forcer le mode paysage', 'Force landscape'),
+      orientationLocked,
+      orientationLocked ? tr('Rotation automatique', 'Automatic rotation') : tr('Mode paysage', 'Landscape'),
     )
   }
   function releaseOrientation() {
@@ -73,8 +60,8 @@ export function displayControls(notify) {
         screen.orientation.unlock()
       } catch {}
     }
-    orientationLocked = landscape = false
-    dispatchEvent(new Event('resize'))
+    orientationLocked = false
+    update()
   }
   $('showUI').onclick = () => {
     compact = !compact
@@ -82,7 +69,7 @@ export function displayControls(notify) {
   }
   function changed() {
     compact = !!native()
-    if (!compact && landscape) releaseOrientation()
+    if (!compact && orientationLocked) releaseOrientation()
     update()
   }
   async function enter() {
@@ -114,12 +101,7 @@ export function displayControls(notify) {
         compact = true
         if (!native() && !installed)
           notify(
-            ios
-              ? installTip
-              : tr(
-                  'Le navigateur limite le plein écran. Les menus sont masqués.',
-                  'Fullscreen is unavailable. The menus are hidden.',
-                ),
+            tr('Plein écran indisponible dans ce navigateur.', 'Fullscreen is unavailable in this browser.'),
             7000,
           )
       }
@@ -128,14 +110,10 @@ export function displayControls(notify) {
       update()
     }
   }
-  rotate.onclick = async () => {
-    if (busy) return
-    auto = false
-    if (landscape) {
-      notify('')
-      return releaseOrientation()
-    }
+  async function requestLandscape() {
+    if (busy || orientationLocked) return
     busy = true
+    auto = false
     try {
       try {
         await enter()
@@ -144,15 +122,20 @@ export function displayControls(notify) {
         try {
           await screen.orientation.lock('landscape')
           orientationLocked = true
-        } catch {}
+        } catch {
+          // The mobile guide stays in portrait until the OS rotates.
+        }
       }
-      landscape = true
-      dispatchEvent(new Event('resize'))
-      if (view.rotated) notify(tr('Tourne ton téléphone vers la gauche.', 'Turn your phone to the left.'))
     } finally {
       busy = false
       update()
     }
+  }
+  rotate.onclick = async () => {
+    if (orientationLocked) return releaseOrientation()
+    await requestLandscape()
+    if (innerHeight > innerWidth)
+      notify(tr('Tourne ton appareil à l’horizontale.', 'Turn your device sideways.'))
   }
   // Native fullscreen requires a user gesture. Try once on the first direct
   // tap in the room, never on a drag, a menu click or after an explicit exit.
@@ -170,12 +153,13 @@ export function displayControls(notify) {
     installed,
     supported,
     native,
-    get landscape() {
-      return landscape
+    get locked() {
+      return orientationLocked
     },
-    start(sideways) {
+    releaseOrientation,
+    requestLandscape,
+    start() {
       auto = false
-      if (sideways && !landscape) return rotate.onclick()
       if (!installed && !native() && supported) return enter().catch(() => {})
     },
   }

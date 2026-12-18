@@ -1047,53 +1047,6 @@ iframe {
   bottom: 14%;
   font-size: 16px;
 }
-.sideways #stage {
-  inset: 0 auto auto 100%;
-  width: 100dvh;
-  height: 100vw;
-  transform-origin: 0 0;
-  transform: rotate(90deg);
-}
-.sideways #top,
-.sideways .bar {
-  padding-top: 5px;
-  padding-left: max(12px, env(safe-area-inset-top));
-  padding-right: max(12px, env(safe-area-inset-bottom));
-}
-.sideways #bottom {
-  left: max(14px, env(safe-area-inset-top));
-  right: max(14px, env(safe-area-inset-bottom));
-}
-.sideways #years,
-.sideways #bottom {
-  bottom: 10px;
-}
-.sideways #foot {
-  bottom: 4px;
-}
-.sideways #chapters {
-  max-height: 60cqh;
-  width: min(410px, 90cqw);
-}
-.sideways #plain {
-  top: 48px;
-}
-.sideways #dial {
-  width: min(90cqw, 68cqh);
-}
-.sideways #toast {
-  max-width: 86cqw;
-}
-.sideways dialog[open] {
-  position: fixed;
-  inset: 50% auto auto 50%;
-  margin: 0;
-  width: min(780px, 90dvh);
-  max-width: none;
-  max-height: 91vw;
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-
 #top #showUI[hidden] {
   display: none;
 }
@@ -1174,10 +1127,6 @@ iframe {
   box-shadow:
     0 -5px,
     0 5px;
-}
-.sideways #mobileMenu {
-  top: 10px;
-  right: max(12px, env(safe-area-inset-bottom));
 }
 #mobile {
   width: min(440px, 93vw);
@@ -1287,10 +1236,6 @@ iframe {
   min-height: 44px;
   padding: 5px;
 }
-.sideways #mobile[open] {
-  width: min(620px, 92dvh);
-  max-height: calc(100vw - 20px);
-}
 @container stage (orientation: landscape) and (max-height: 540px) {
   #mobile {
     width: min(680px, 92cqw);
@@ -1329,5 +1274,38 @@ iframe {
   .mobileGrid {
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
+  }
+}
+
+/* Keep the controls in the part of the window above the system keyboard. */
+.mobile #panel.typing {
+  inset: var(--visible-top) auto auto 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  max-height: var(--visible-height);
+  overscroll-behavior: contain;
+}
+.mobile #panel.typing .bar {
+  padding: 4px 12px;
+}
+.mobile #panel.typing #content {
+  padding: 6px 12px;
+}
+.mobile #panel.typing #search {
+  padding: 8px;
+  margin-bottom: 6px;
+}
+@container stage (orientation:landscape) and (max-height:540px) {
+  #mobile .installSteps {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+@container stage (orientation:landscape) and (max-width:595px) {
+  #mobile .installSteps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #mobile .installSteps li {
+    display: grid;
+    text-align: left;
   }
 }
