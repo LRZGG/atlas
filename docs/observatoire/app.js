@@ -1,4 +1,5 @@
-import { displayControls, installTip } from './display.js'
+import { displayControls } from './display.js'
+import { mobileControls } from './mobile.js'
 import { openAtlas } from './atlas.js'
 import { $, get, set, D, tr, loc, esc, lang, audioButton, toggleMusic, sound, reduce } from './common.js'
 import { world, travel, pause, roomId, performanceMode } from './world.js'
@@ -869,30 +870,46 @@ function help() {
   panel(
     tr('Mode d’emploi', 'Visitor guide'),
     head(tr('Visiter l’Observatoire', 'Visiting the Observatory')) +
-      sub(
-        tr(
-          'Les quatre coins activent le plein écran. Le téléphone avec une flèche active le mode paysage. Touche à nouveau pour revenir.',
-          'Tap the corners for fullscreen, or the phone with an arrow for landscape. Tap again to go back.',
-        ),
-      ) +
-      (navigator.maxTouchPoints ? sub(installTip) : '') +
+      (mobile.enabled()
+        ? sub(
+            tr(
+              'Glisse en bas à gauche pour marcher et à droite pour regarder. Touche un losange doré pour interagir. Dans le menu, ouvre Réglages pour changer l’affichage ou Revoir le guide pour retrouver les gestes.',
+              'Drag at bottom left to walk and on the right to look around. Tap a gold diamond to interact. In the menu, open Settings to change the display or Replay guide to review the gestures.',
+            ),
+          )
+        : sub(
+            tr(
+              'Les quatre coins activent le plein écran. Le téléphone avec une flèche active le mode paysage. Touche à nouveau pour revenir.',
+              'Tap the corners for fullscreen, or the phone with an arrow for landscape. Tap again to go back.',
+            ),
+          ) +
+          '<p>' +
+          tr(
+            'Clique dans la salle pour capturer la souris. Vise et clique ou appuie sur E pour interagir. Échap libère la souris. Marche avec ZQSD, WASD ou les flèches. Maj + clic au sol lance un trajet.',
+            'Click the room to capture the mouse. Aim and click or press E. Escape releases the mouse. Walk with WASD, ZQSD or arrows. Shift-click the floor to walk there.',
+          ) +
+          '</p>') +
       '<p>' +
-      tr(
-        'Clique dans la salle pour capturer la souris. Vise et clique ou appuie sur E pour interagir. Échap libère la souris. Marche avec ZQSD, WASD ou les flèches. Maj + clic au sol lance un trajet. Sur mobile, glisse en bas à gauche pour marcher et ailleurs pour regarder.',
-        'Click the room to capture the mouse. Aim and click or press E. Escape releases the mouse. Walk with WASD, ZQSD or arrows. Shift-click the floor to walk there. On a phone, drag at lower left to move.',
-      ) +
-      '</p>' +
-      '<p>' +
-      tr(
-        'Prends un livre sur un pupitre. Tire un coin vers la page opposée ou utilise les flèches. Échap pour ranger.',
-        'Take a book from a stand. Pull a corner across or use the arrow keys. Escape to put it back.',
-      ) +
+      (mobile.enabled()
+        ? tr(
+            'Sur un pupitre, touche un livre. Glisse le coin de la page ou utilise les flèches. Touche « Ranger » pour revenir.',
+            'Tap a book on a stand. Drag a page corner or use the arrows. Tap Return to go back.',
+          )
+        : tr(
+            'Prends un livre sur un pupitre. Tire un coin vers la page opposée ou utilise les flèches. Échap pour ranger.',
+            'Take a book from a stand. Pull a corner across or use the arrow keys. Escape to put it back.',
+          )) +
       '</p>' +
       sub(
-        tr(
-          'L ouvre le catalogue, M la carte, F la lampe, C le carnet. Le relief représente les publications, pas le degré de certitude.',
-          'L opens search, M the map, F the light, C the notebook. Relief measures publications, not certainty.',
-        ),
+        mobile.enabled()
+          ? tr(
+              'Le relief représente les publications, pas le degré de certitude.',
+              'Relief measures publications, not certainty.',
+            )
+          : tr(
+              'L ouvre le catalogue, M la carte, F la lampe, C le carnet. Le relief représente les publications, pas le degré de certitude.',
+              'L opens search, M the map, F the light, C the notebook. Relief measures publications, not certainty.',
+            ),
       ) +
       line(
         button('music', 0, (get('music', true) ? '✓ ' : '') + tr('Musique d’ambiance', 'Ambient music')),
@@ -944,9 +961,9 @@ $('lang').onclick = () => {
 $('help').onclick = help
 $('torch').title = tr('Lampe torche', 'Torch')
 audioButton()
-displayControls(notify)
+const mobile = mobileControls(displayControls(notify), pause)
 addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.altKey || e.metaKey || !$('reader').hidden || dlg.open) return
+  if (e.ctrlKey || e.altKey || e.metaKey || !$('reader').hidden || dlg.open || $('mobile').open) return
   if (!$('atlas').hidden) {
     if (e.key === 'Escape') $('exitAtlas').click()
     return
@@ -989,17 +1006,13 @@ async function boot() {
       { defi: 'daily', annonces: 'claims', statistiques: 'stats', priorites: 'pr', priorities: 'pr' }[h] || h,
     )
   else if (h.startsWith('claim=')) plate('claims', h.slice(6))
+  else if (!fallback && mobile.enabled()) mobile.welcome()
   else if (!fallback && !get('intro', false)) {
     notify(
-      matchMedia('(pointer: coarse)').matches
-        ? tr(
-            'Glisse en bas à gauche pour marcher, à droite pour regarder. Touche un livre pour le lire.',
-            'Drag at bottom left to walk, on the right to look. Tap a book to read it.',
-          )
-        : tr(
-            'Clic pour entrer • ZQSD pour marcher • Échap pour libérer la souris',
-            'Click to enter • WASD to walk • Esc to release the mouse',
-          ),
+      tr(
+        'Clic pour entrer • ZQSD pour marcher • Échap pour libérer la souris',
+        'Click to enter • WASD to walk • Esc to release the mouse',
+      ),
     )
     set('intro', true)
   }

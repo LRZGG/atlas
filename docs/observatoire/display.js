@@ -28,6 +28,9 @@ export function displayControls(notify) {
   const full = $('expand'),
     rotate = $('landscape')
   const native = () => document.fullscreenElement || document.webkitFullscreenElement
+  const supported = !!(root.requestFullscreen
+    ? document.fullscreenEnabled !== false
+    : root.webkitRequestFullscreen && document.webkitFullscreenEnabled !== false)
   const installed =
     navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches
   const ios =
@@ -134,10 +137,10 @@ export function displayControls(notify) {
     }
     busy = true
     try {
+      try {
+        await enter()
+      } catch {}
       if (screen.orientation?.lock) {
-        try {
-          await enter()
-        } catch {}
         try {
           await screen.orientation.lock('landscape')
           orientationLocked = true
@@ -162,4 +165,18 @@ export function displayControls(notify) {
   document.addEventListener('webkitfullscreenchange', changed)
   addEventListener('resize', update)
   update()
+  return {
+    ios,
+    installed,
+    supported,
+    native,
+    get landscape() {
+      return landscape
+    },
+    start(sideways) {
+      auto = false
+      if (sideways && !landscape) return rotate.onclick()
+      if (!installed && !native() && supported) return enter().catch(() => {})
+    },
+  }
 }

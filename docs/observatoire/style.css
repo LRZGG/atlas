@@ -1116,3 +1116,218 @@ iframe {
     padding-inline: 3px;
   }
 }
+
+/* Touch navigation keeps the room visible, including in native fullscreen. */
+.mobile #ui {
+  background: none;
+}
+.mobile #ui > :is(#top, #bottom, #years),
+.mobile.exploring #mobileMenu {
+  display: none;
+}
+.mobile:not(.exploring) #marks {
+  display: block;
+}
+.mobile #marks button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  font-size: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.mobile #marks button:after {
+  inset: 16px;
+  width: 12px;
+  height: 12px;
+  box-shadow:
+    0 0 0 4px #38260de0,
+    0 0 0 5px #ffda9199,
+    0 0 16px #f7bd4c;
+}
+#mobileMenu {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  min-height: 44px;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 24px;
+  font:
+    18px Narrow,
+    sans-serif;
+  color: #ffe7b9;
+  background: #101520ed;
+  border-color: #e4bd7d99;
+  box-shadow: 0 2px 12px #08080d66;
+  z-index: 1;
+}
+#mobileMenu:before {
+  content: '';
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  box-shadow:
+    0 -5px,
+    0 5px;
+}
+.sideways #mobileMenu {
+  top: 10px;
+  right: max(12px, env(safe-area-inset-bottom));
+}
+#mobile {
+  width: min(440px, 93vw);
+  max-height: calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding: 12px 22px 22px;
+  border-radius: 16px;
+  font:
+    18px/1.3 Narrow,
+    sans-serif;
+  background: linear-gradient(135deg, #1d2735, #0e141e 80%);
+  overscroll-behavior: contain;
+  -webkit-text-size-adjust: 100%;
+}
+#mobile .mobileBar,
+#mobile .mobileActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+#mobile .mobileBar span {
+  font:
+    21px Fell,
+    Georgia,
+    serif;
+  color: var(--gold);
+}
+#mobile h1 {
+  font:
+    normal 29px/1.1 Fell,
+    Georgia,
+    serif;
+  margin: 12px 0 18px;
+  letter-spacing: -0.02em;
+  outline: none;
+}
+#mobile ol {
+  display: grid;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+#mobile li {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  gap: 6px;
+  color: #ede8df;
+}
+#mobile b,
+#mobile svg,
+#mobile p {
+  color: #f6d397;
+}
+#mobile p {
+  margin: 12px 0 0;
+  font-size: 16px;
+}
+#mobile button {
+  min-height: 46px;
+  padding: 8px;
+  border-radius: 8px;
+  font: inherit;
+  background: #ffffff08;
+}
+#mobile button.quiet {
+  border: none;
+  background: none;
+  color: #e4d7bf;
+}
+#mobile .mobileActions {
+  margin-top: 20px;
+}
+#mobile .mobileActions button {
+  flex: auto;
+}
+#mobile button.primary {
+  background: #efcb8d;
+  color: #171923;
+  font-weight: bold;
+}
+.mobileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+#closeYears {
+  display: none;
+}
+.mobile #ui #years.visible {
+  display: flex;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  width: min(440px, 96cqw);
+  gap: 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+}
+.mobile #year {
+  flex: 1;
+  min-width: 28px;
+  height: 44px;
+}
+.mobile #years button {
+  display: block;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 5px;
+}
+.sideways #mobile[open] {
+  width: min(620px, 92dvh);
+  max-height: calc(100vw - 20px);
+}
+@container stage (orientation: landscape) and (max-height: 540px) {
+  #mobile {
+    width: min(680px, 92cqw);
+    padding: 4px 18px 12px;
+    font-size: 16px;
+    max-height: calc(100cqh - 16px - env(safe-area-inset-bottom));
+    line-height: 1.2;
+  }
+  #mobile .mobileBar {
+    float: right;
+  }
+  #mobile .mobileBar span {
+    display: none;
+  }
+  #mobile h1 {
+    margin: 0;
+    padding: 11px 0;
+    font-size: 24px;
+  }
+  #mobile .mobileGrid,
+  #mobile ol {
+    clear: both;
+  }
+  #mobile .mobileActions {
+    margin-top: 12px;
+  }
+  #mobile ol {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  #mobile li {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  .mobileGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+}
