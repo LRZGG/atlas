@@ -822,7 +822,7 @@ iframe {
   }
 }
 
-.exploring #toast {
+.exploring:not(.drag-look) #toast {
   display: none;
 }
 

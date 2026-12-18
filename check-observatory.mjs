@@ -18,6 +18,21 @@ if (!process.argv[2]) {
   assert.equal(new Set(books.map((b) => b.id)).size, books.length)
   assert.equal(books.length, D.Q.length + D.extra.length)
   assert.equal(D.T.length % 5, 0)
+  // A recenter after 576 mouse counts formerly undid an entire 74° turn.
+  const { relativeAxis } = await import('./docs/observatoire/world.js')
+  for (const sign of [-1, 1]) {
+    const axis = relativeAxis()
+    let time = 0,
+      distance = 0
+    for (let turn = 0; turn < 12; turn++) {
+      for (let i = 0; i < 24; i++) distance += axis(sign * 24, (time += 4))
+      assert.equal(axis(-sign * 576, (time += 4)), 0)
+    }
+    assert.equal(distance, sign * 12 * 576)
+    assert.equal(axis(-sign * 24, (time += 4)), -sign * 24)
+    for (let i = 0; i < 23; i++) axis(-sign * 24, (time += 4))
+    assert.equal(axis(sign * 576, time + 500), sign * 576)
+  }
   const { tableStars, publications } = await import('./docs/observatoire/atlas.js')
   assert.equal(tableStars.length, D.T.length / 5)
   assert.equal(new Set(tableStars.map((star) => star.id)).size, tableStars.length)

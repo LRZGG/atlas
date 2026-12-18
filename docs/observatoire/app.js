@@ -989,7 +989,7 @@ addEventListener('keydown', (e) => {
 async function boot() {
   await Promise.all(['20px Fell', '18px Narrow'].map((f) => document.fonts.load(f).catch(() => {})))
   try {
-    world(dispatch)
+    world(dispatch, notify)
   } catch (e) {
     fallback = true
     console.warn(e)

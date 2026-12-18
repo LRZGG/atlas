@@ -1047,8 +1047,10 @@ function tick(t) {
   if (motion) {
     let u = smooth((t - motion.time) / motion.d)
     cam.position.lerpVectors(motion.from, motion.to, u)
-    yaw = mix(motion.a, motion.b, u)
-    pitch = mix(motion.c, motion.e, u)
+    if (!motion.manualLook) {
+      yaw = mix(motion.a, motion.b, u)
+      pitch = mix(motion.c, motion.e, u)
+    }
     if (u === 1) motion = null
   }
   let distance = Math.hypot(cam.position.x - oldX, cam.position.z - oldZ)
@@ -1105,31 +1107,82 @@ function clickRoom(x, y, touch = false) {
 }
 let vx = 0,
   vz = 0,
-  pending = false,
+  pending = null,
   freeLook = false,
-  resumeLook = false
-function refused() {
-  if (!pending || !enabled) return
+  resumeLook = false,
+  guideLook
+
+// A browser may report its cursor warp as one large reverse mouse sample.
+// Discard that sample only when it undoes a sustained run almost exactly.
+export function relativeAxis() {
+  let run = 0,
+    count = 0,
+    previous = 0,
+    lastTime = 0
+  return (delta, time) => {
+    if (!delta) return 0
+    if (time - lastTime > 250) run = count = 0
+    lastTime = time
+    if (delta * run < 0) {
+      const warp =
+        count >= 3 &&
+        Math.abs(delta) > Math.max(140, 3 * Math.abs(previous)) &&
+        Math.abs(run + delta) < Math.abs(delta) * 0.18
+      run = count = 0
+      if (warp) return 0
+    }
+    run += delta
+    count++
+    previous = delta
+    return delta
+  }
+}
+let mouseX = relativeAxis(),
+  mouseY = relativeAxis()
+function refused(request) {
+  if (pending !== request || !enabled) return
   freeLook = true
   updateCapture()
+  guideLook(
+    tr(
+      'Glisse avec le clic gauche pour tourner. Relâche pour replacer la souris.',
+      'Drag with the left button to look around. Release to reposition the mouse.',
+    ),
+    4400,
+  )
 }
-function capture() {
+function capture(raw = true) {
   if (pending || locked() || !enabled) return
-  pending = true
+  const request = (pending = { legacy: false })
   document.activeElement?.blur()
+  function failed(error) {
+    if (pending !== request) return
+    if (raw && (error?.name === 'NotSupportedError' || error instanceof TypeError)) {
+      pending = null
+      capture(false)
+    } else refused(request)
+  }
   try {
-    $('world').requestPointerLock()?.catch(refused)
-  } catch {
-    refused()
+    const canvas = $('world')
+    const result = raw ? canvas.requestPointerLock({ unadjustedMovement: true }) : canvas.requestPointerLock()
+    // Modern browsers send both a rejection and pointerlockerror. Only the
+    // rejection belongs unambiguously to this request during a retry.
+    if (result) result.catch(failed)
+    else request.legacy = true
+  } catch (error) {
+    failed(error)
   }
 }
 const locked = () => freeLook || document.pointerLockElement === $('world')
 function updateCapture() {
-  pending = false
+  pending = null
+  mouseX = relativeAxis()
+  mouseY = relativeAxis()
   if (!locked()) resetInput()
   torch.aim = null
   hover = null
   document.body.classList.toggle('exploring', locked())
+  document.body.classList.toggle('drag-look', freeLook)
   $('ui').inert = locked() || !$('reader').hidden || !$('map').hidden || !$('atlas').hidden
   wake()
 }
@@ -1153,9 +1206,10 @@ function resetInput() {
 }
 function release() {
   resetInput()
-  pending = false
+  pending = null
   if (freeLook) {
     freeLook = false
+    guideLook('')
     updateCapture()
   } else if (locked()) document.exitPointerLock()
 }
@@ -1201,7 +1255,8 @@ export function travel(i, b, guide = false) {
     reduce.matches ? 0 : 280,
   )
 }
-export function world(callback) {
+export function world(callback, notify) {
+  guideLook = notify
   fn = callback
   let c = $('world')
   r = new T.WebGLRenderer({ canvas: c, antialias: true, powerPreference: 'high-performance' })
@@ -1224,8 +1279,8 @@ export function world(callback) {
     if (document.pointerLockElement === c && (!enabled || !pending)) return document.exitPointerLock()
     updateCapture()
   })
-  // Embedded browsers sometimes deny pointer lock. Keep the same aiming and
-  // click rules until the pointer leaves the viewport or Escape is pressed.
+  // Without pointer lock, only a held drag turns the view. The return
+  // trip across a finite window must leave the camera where it was.
   c.onpointerleave = () => {
     if (freeLook) release()
   }
@@ -1242,11 +1297,17 @@ export function world(callback) {
     },
     true,
   )
-  document.addEventListener('pointerlockerror', refused)
+  document.addEventListener('pointerlockerror', () => {
+    if (pending?.legacy) refused(pending)
+  })
   document.addEventListener('mousemove', (e) => {
-    if (!locked() || !enabled) return
-    yaw -= e.movementX * 0.00225
-    pitch = clamp(pitch - e.movementY * 0.00225, -1.34, 1.46)
+    if (!enabled || document.pointerLockElement !== c) return
+    const dx = mouseX(e.movementX, e.timeStamp)
+    const dy = mouseY(e.movementY, e.timeStamp)
+    if (!dx && !dy) return
+    if (motion) motion.manualLook = true
+    yaw -= dx * 0.00225
+    pitch = clamp(pitch - dy * 0.00225, -1.34, 1.46)
     wake()
   })
   c.oncontextmenu = (e) => e.preventDefault()
@@ -1259,7 +1320,7 @@ export function world(callback) {
   c.onpointerdown = (e) => {
     const point = view.point(e)
     if (!enabled || handOff || e.button !== 0) return
-    if (locked()) {
+    if (locked() && (!freeLook || e.shiftKey)) {
       cancelTravel()
       if (e.shiftKey) clickRoom(view.width / 2, view.height / 2)
       else {
@@ -1268,7 +1329,7 @@ export function world(callback) {
       }
       return
     }
-    if (e.pointerType === 'mouse' && !e.shiftKey) {
+    if (e.pointerType === 'mouse' && !e.shiftKey && !freeLook) {
       capture()
       return
     }
@@ -1284,7 +1345,8 @@ export function world(callback) {
   }
   c.onpointermove = (e) => {
     const point = view.point(e)
-    if (!enabled || handOff || locked()) return
+    if (!enabled || handOff || document.pointerLockElement === c) return
+    if (freeLook && !down) return
     let start = stick?.id === e.pointerId ? stick : down?.id === e.pointerId ? down : null
     if (torch.intensity && (!stick || start !== stick)) {
       let v = V((point.x / view.width) * 2 - 1, 1 - (point.y / view.height) * 2, 0.4).unproject(cam)
@@ -1319,8 +1381,12 @@ export function world(callback) {
     if (!start || start.id !== e.pointerId) return
     if (move) clearStick()
     else down = null
-    if (!start.moved && e.button === 0 && enabled && !locked())
-      clickRoom(point.x, point.y, e.isTrusted && e.pointerType === 'touch')
+    if (!start.moved && e.button === 0 && enabled) {
+      if (freeLook) {
+        const target = hit(view.width / 2, view.height / 2)
+        if (target) activate(target)
+      } else if (!locked()) clickRoom(point.x, point.y, e.isTrusted && e.pointerType === 'touch')
+    }
     wake()
   }
   c.onpointercancel = c.onlostpointercapture = (e) => {
