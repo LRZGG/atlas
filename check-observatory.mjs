@@ -18,6 +18,15 @@ if (!process.argv[2]) {
   assert.equal(new Set(books.map((b) => b.id)).size, books.length)
   assert.equal(books.length, D.Q.length + D.extra.length)
   assert.equal(D.T.length % 5, 0)
+  const { tableStars, publications } = await import('./docs/observatoire/atlas.js')
+  assert.equal(tableStars.length, D.T.length / 5)
+  assert.equal(new Set(tableStars.map((star) => star.id)).size, tableStars.length)
+  for (const { id, domain, x, y } of tableStars) {
+    assert.equal(domain, D.F[D.S[D.T[id * 5 + 3]].f].d)
+    assert.ok(Math.hypot(x, y) >= 107 && Math.hypot(x, y) <= 342)
+    assert.equal(publications(id, 2026), D.T[id * 5 + 2])
+    for (const year of [1990, 2025]) assert.ok(publications(id, year) >= 0)
+  }
   assert.equal(index.filter((b) => b[2] === 'topic').length, D.T.length / 5)
   for (let b of books) {
     assert.ok(b.name && b.title && b.room && b.version, b.id)

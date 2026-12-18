@@ -635,3 +635,298 @@ iframe {
     transition: none !important;
   }
 }
+
+#reticle {
+  display: none;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff5da;
+  box-shadow: 0 0 3px #000;
+}
+.exploring #reticle {
+  display: block;
+}
+.exploring.aim #reticle {
+  outline: 1px solid #fff3cc;
+  outline-offset: 4px;
+}
+.exploring #ui :is(#top, #marks, #years, #room, #torch),
+.reading #ui,
+.reading #reticle {
+  display: none;
+}
+.exploring #hint {
+  opacity: 0;
+  bottom: 15px;
+}
+.exploring.aim #hint {
+  opacity: 1;
+}
+.exploring #ui * {
+  pointer-events: none;
+}
+.exploring,
+.exploring * {
+  cursor: none !important;
+}
+#reader {
+  background: radial-gradient(ellipse at center, #04071028, #0306109e);
+  backdrop-filter: blur(4px);
+}
+
+#atlas {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: auto;
+  background: radial-gradient(ellipse at 30% 46%, #192e42 0%, #0a1422 48%, #070d15);
+}
+.atlasGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(338px, 1fr);
+  align-items: center;
+  gap: 5vw;
+  padding: 26px 6vw;
+  max-width: 1640px;
+  min-height: calc(100% - 72px);
+  margin: auto;
+}
+.plate {
+  min-width: 0;
+}
+#dial {
+  display: block;
+  position: static;
+  width: min(100%, calc(100dvh - 190px));
+  height: auto;
+  margin: auto;
+  cursor: pointer;
+  touch-action: pan-y;
+  border-radius: 50%;
+  box-shadow: 0 12px 64px #010811ab;
+}
+.timeline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px auto 0;
+  color: var(--gold);
+  font: 18px Narrow;
+}
+#period {
+  width: 65%;
+  accent-color: var(--gold);
+  padding: 0;
+  margin: 0;
+}
+#date {
+  min-width: 68px;
+}
+.guide {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 135px);
+}
+#upLevel {
+  align-self: flex-start;
+  border: 0;
+  padding: 0 0 16px;
+  color: #ffe7c0;
+  background: none;
+  font: 17px Narrow;
+}
+.guide h1 {
+  margin: 10px 0 16px;
+  line-height: 1.04;
+  font-size: clamp(29px, 3.55vw, 57px);
+}
+#sectors {
+  overflow: auto;
+  min-height: 108px;
+  scrollbar-color: #94744c #142233;
+}
+#sectors button {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  width: 100%;
+  padding: 14px 12px;
+  font-size: clamp(18px, 1.72vw, 28px);
+  line-height: 1.15;
+  background: none;
+  border: 0;
+  border-top: 1px solid #d6ba8338;
+}
+#sectors b {
+  color: var(--tone);
+  font-weight: 400;
+  text-align: center;
+  width: 34px;
+  flex-shrink: 0;
+}
+#sectors small {
+  display: block;
+  margin-top: 5px;
+  font: 15px Narrow;
+  letter-spacing: 0.045em;
+  text-transform: none;
+  color: var(--tone);
+}
+#sectors i {
+  margin-left: auto;
+  color: var(--tone);
+  font: 28px Georgia;
+}
+#sectors .lit {
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+#atlas .line {
+  margin: 18px 0 0;
+}
+#atlas .line button,
+#exitAtlas {
+  font: 17px Narrow;
+}
+@media (max-width: 800px), (max-height: 550px) {
+  .atlasGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 14px 5vw 36px;
+  }
+  .guide,
+  .plate {
+    width: 100%;
+    max-height: none;
+  }
+  #dial {
+    width: min(100%, 43dvh);
+  }
+  #sectors button {
+    padding: 10px;
+  }
+  .guide h1 {
+    font-size: 30px;
+  }
+  #atlas .bar {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.exploring #toast {
+  display: none;
+}
+
+.exploring.metrics #ui #top {
+  display: block;
+}
+.exploring.metrics #top > :not(#brand),
+.exploring.metrics #brand b {
+  display: none;
+}
+
+/* Keep controls clear of the display cutout and the home indicator. */
+@media (pointer: coarse), (max-width: 850px) {
+  #top,
+  .bar {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-left: max(2.5vw, env(safe-area-inset-left));
+    padding-right: max(2.5vw, env(safe-area-inset-right));
+  }
+  #bottom {
+    left: max(2.5vw, env(safe-area-inset-left));
+    right: max(2.5vw, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+#stick,
+#world,
+#desk {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+@media (max-width: 850px) {
+  #years {
+    bottom: calc(104px + max(12px, env(safe-area-inset-bottom)));
+  }
+  #foot {
+    bottom: max(9px, env(safe-area-inset-bottom));
+  }
+  #toast {
+    bottom: 24%;
+  }
+  #reader .bar {
+    white-space: nowrap;
+  }
+  #plain {
+    top: calc(46px + max(10px, env(safe-area-inset-top)));
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #top {
+    flex-wrap: nowrap;
+    gap: 5px;
+    padding-block: 5px;
+  }
+  #brand {
+    display: none;
+  }
+  #menu {
+    order: 0;
+    width: auto;
+    margin-right: auto;
+  }
+  #top button {
+    padding: 8px 7px;
+    min-width: 0;
+    font-size: 15px;
+  }
+  #hint {
+    display: none;
+  }
+  #years {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 6px;
+    padding: 5px 9px;
+  }
+  #year {
+    width: min(17vw, 150px);
+  }
+  #yearlabel {
+    font-size: 13px;
+  }
+  #bottom button {
+    padding: 9px;
+  }
+  #reader .bar {
+    padding-block: 4px;
+  }
+  #reader button {
+    padding: 6px 9px;
+  }
+  #foot {
+    padding: 1px 5px;
+    bottom: max(4px, env(safe-area-inset-bottom));
+  }
+  #toast {
+    bottom: 19%;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 710px) {
+  #room {
+    visibility: hidden;
+  }
+  #top button {
+    font-size: 14px;
+    padding-inline: 5px;
+  }
+}

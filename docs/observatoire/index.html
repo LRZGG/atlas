@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Unknownpedia • L’Observatoire</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131d2b'/%3E%3Ctext x='6' y='24' font-family='serif' font-size='24' fill='%23efca90'%3EU%3C/text%3E%3C/svg%3E"><title>Unknownpedia • L’Observatoire</title>
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <canvas id="world" aria-label="Observatoire"></canvas>
@@ -11,10 +11,20 @@
 <div id="years" hidden><label id="yearlabel" for="year"></label><input id="year" type="range" min="1990" max="2026" value="2026"><button id="timeplay">▷</button></div><div id="marks"></div>
 <div id="bottom"><button id="room"></button><button id="hint"></button><button id="torch">☼</button></div>
 <div id="stick" hidden></div></main>
-<div id="veil"></div>
+<div id="reticle" aria-hidden="true"></div><div id="veil"></div>
 <dialog id="panel"><div class="bar"><span id="label"></span><button id="close" aria-label="Fermer">×</button></div><div id="content"></div></dialog>
+<section id="atlas" hidden>
+<div class="bar"><strong>Unknownpedia</strong><button id="exitAtlas"></button></div>
+<div class="atlasGrid">
+<div class="plate"><canvas id="dial" width="1440" height="1440" aria-hidden="true"></canvas>
+<div class="timeline"><label for="period" id="date"></label><input id="period" type="range" min="1990" max="2026" value="2026"></div></div>
+<div class="guide"><button id="upLevel"></button><small id="scope"></small><h1 id="atlasName"></h1>
+<p class="sub" id="legend"></p>
+<div id="sectors"></div>
+<div class="line"><button id="atlasBooks"></button><button id="atlasRoom"></button><button id="relief"></button></div>
+</div></div></section>
 <section id="map" hidden><div class="bar"><strong>Unknownpedia</strong><button id="return"></button></div><iframe title="Atlas"></iframe></section>
-<section id="reader" hidden><canvas id="desk"></canvas><div class="bar"><button id="back"></button><span id="title"></span><button id="focus"></button><button id="hold"></button><button id="save"></button><button id="read"></button></div>
+<section id="reader" hidden><canvas id="desk"></canvas><div class="bar"><button id="back"></button><span id="title"></span><button id="focus"></button><button id="save"></button><button id="read"></button></div>
 <div id="chapters" hidden></div><article id="plain" hidden tabindex="0"></article>
 <footer id="foot"><button id="prev">←</button><button id="count" aria-live="polite"></button><button id="next">→</button><button id="source"></button></footer>
 </section>

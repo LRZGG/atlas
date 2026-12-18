@@ -1,4 +1,5 @@
-import { $, get, set, D, tr, loc, esc, lang, audioButton, sound, reduce } from './common.js'
+import { openAtlas } from './atlas.js'
+import { $, get, set, D, tr, loc, esc, lang, audioButton, toggleMusic, sound, reduce } from './common.js'
 import { world, travel, pause, roomId, performanceMode } from './world.js'
 import { readBook } from './book.js'
 import { books, byId, rooms, instruments, norm, index, forRoom } from './catalog.js'
@@ -198,6 +199,13 @@ function showCatalog(id = 0) {
     render()
   }
   search.onkeydown = (e) => {
+    // A native search input consumes Escape to clear its text first.
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      e.stopPropagation()
+      hide()
+      return
+    }
     if (e.key === 'Enter') $('results').querySelector('button')?.click()
     if (e.key === 'ArrowDown') $('results').querySelector('button')?.focus()
   }
@@ -361,6 +369,31 @@ function subfield(i) {
       a.join('') +
       '</div>',
   )
+}
+function atlas() {
+  if (dlg.open) dlg.close()
+  pause(true)
+  $('ui').inert = true
+  $('exitAtlas').textContent = $('return').textContent
+  $('upLevel').textContent = tr('← Niveau précédent', '← Back one level')
+  $('relief').textContent = tr('Relief détaillé', 'Detailed terrain')
+  $('atlasRoom').textContent = tr('Visiter la salle', 'Visit room')
+  $('legend').textContent = tr(
+    'Un point par sujet OpenAlex. Les plus grands correspondent aux sujets qui comptent le plus de publications.',
+    'Each dot is an OpenAlex topic. Larger dots indicate more publications.',
+  )
+  openAtlas((k, id) => {
+    $('exitAtlas').click()
+    if (k === 'relief') plate()
+    else if (k === 'questions')
+      panel(tr('Questions ouvertes', 'Open questions'), list(id.map((q) => byId(q.id))))
+    else dispatch(k, id)
+  })
+}
+$('exitAtlas').onclick = () => {
+  $('atlas').hidden = true
+  $('ui').inert = false
+  pause(false)
 }
 function plate(k = '', id) {
   hide()
@@ -768,7 +801,7 @@ function dispatch(k, id) {
       plate('q', n)
       break
     case 'map':
-      plate()
+      atlas()
       break
     case 'stats':
     case 'pr':
@@ -825,8 +858,8 @@ function dispatch(k, id) {
       performanceMode()
       hide()
       break
-    case 'auto':
-      set('autoHold', !get('autoHold', true))
+    case 'music':
+      toggleMusic()
       help()
       break
   }
@@ -837,14 +870,14 @@ function help() {
     head(tr('Visiter l’Observatoire', 'Visiting the Observatory')) +
       '<p>' +
       tr(
-        'Maintiens le clic et glisse pour regarder autour de toi. Marche avec ZQSD, WASD ou les flèches. Clique sur le sol pour avancer, sur une porte pour entrer. Sur téléphone, glisse en bas à gauche pour marcher.',
-        'Drag to look around. Walk with WASD, ZQSD or the arrows. Click the floor to walk or a door to enter. On a phone, drag at lower left to move.',
+        'Clique dans la salle pour capturer la souris. Vise et clique ou appuie sur E pour interagir. Échap libère la souris. Marche avec ZQSD, WASD ou les flèches. Maj + clic au sol lance un trajet. Sur mobile, glisse en bas à gauche pour marcher et ailleurs pour regarder.',
+        'Click the room to capture the mouse. Aim and click or press E. Escape releases the mouse. Walk with WASD, ZQSD or arrows. Shift-click the floor to walk there. On a phone, drag at lower left to move.',
       ) +
       '</p>' +
       '<p>' +
       tr(
-        'Prends un livre sur un pupitre. Clique sur la tranche centrale ou appuie sur H pour le soulever. Tire un coin vers la page opposée ou utilise les flèches. Échap pour ranger.',
-        'Take a book from a stand. Click the spine or press H to pick it up. Pull a corner across or use the arrow keys. Escape to put it back.',
+        'Prends un livre sur un pupitre. Tire un coin vers la page opposée ou utilise les flèches. Échap pour ranger.',
+        'Take a book from a stand. Pull a corner across or use the arrow keys. Escape to put it back.',
       ) +
       '</p>' +
       sub(
@@ -854,11 +887,7 @@ function help() {
         ),
       ) +
       line(
-        button(
-          'auto',
-          0,
-          (get('autoHold', true) ? '✓ ' : '') + tr('Prise en main automatique', 'Automatically hold books'),
-        ),
+        button('music', 0, (get('music', true) ? '✓ ' : '') + tr('Musique d’ambiance', 'Ambient music')),
         button('domains', 0, tr('Domaines', 'Fields')),
         button('perf', 0, tr('Compteur FPS', 'FPS counter')),
       ) +
@@ -909,19 +938,24 @@ $('torch').title = tr('Lampe torche', 'Torch')
 audioButton()
 addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey || !$('reader').hidden || dlg.open) return
+  if (!$('atlas').hidden) {
+    if (e.key === 'Escape') $('exitAtlas').click()
+    return
+  }
   if (!$('map').hidden) {
     if (e.key === 'Escape') $('return').click()
     return
   }
   let k = e.key.toLowerCase()
+  if (e.repeat) return
   if (k === 'l' || k === '/') {
     e.preventDefault()
     dispatch('catalog', 0)
   }
-  if (k === 'm') plate()
+  if (k === 'm') atlas()
   if (k === 'f') $('torch').click()
   if (k === 'c') study()
-  if (k === 'Escape' || k === '?') help()
+  if (k === '?' || (k === 'Escape' && !document.pointerLockElement)) help()
 })
 async function boot() {
   await Promise.all(['20px Fell', '18px Narrow'].map((f) => document.fonts.load(f).catch(() => {})))
@@ -948,10 +982,15 @@ async function boot() {
   else if (h.startsWith('claim=')) plate('claims', h.slice(6))
   else if (!fallback && !get('intro', false)) {
     notify(
-      tr(
-        'Glisse pour regarder • ZQSD pour marcher • Clique sur un livre',
-        'Drag to look • WASD to walk • Click a book',
-      ),
+      matchMedia('(pointer: coarse)').matches
+        ? tr(
+            'Glisse en bas à gauche pour marcher, à droite pour regarder. Touche un livre pour le lire.',
+            'Drag at bottom left to walk, on the right to look. Tap a book to read it.',
+          )
+        : tr(
+            'Clic pour entrer • ZQSD pour marcher • Échap pour libérer la souris',
+            'Click to enter • WASD to walk • Esc to release the mouse',
+          ),
     )
     set('intro', true)
   }

@@ -1,3 +1,4 @@
+import { wrap, engraving, coverTexture } from './bindings.js'
 import {
   T,
   $,
@@ -6,7 +7,6 @@ import {
   smooth,
   mix,
   tex,
-  wood,
   grain,
   ornament,
   rng,
@@ -18,22 +18,10 @@ import {
   sound,
   dispose,
 } from './common.js'
+import { pickup } from './world.js'
 const W = 1000,
   H = 1350,
   h = 1.35
-function wrap(g, text, width) {
-  let out = [],
-    l = ''
-  for (let word of text.split(/\s+/)) {
-    let n = l ? l + ' ' + word : word
-    if (g.measureText(n).width > width && l) {
-      out.push(l)
-      l = word
-    } else l = n
-  }
-  if (l) out.push(l)
-  return out
-}
 function paginate(book) {
   let g = document.createElement('canvas').getContext('2d'),
     pages = [
@@ -65,87 +53,6 @@ function paginate(book) {
   }
   if (pages.length % 2) pages.push({ end: true, title: tr('Fin du dossier', 'End of file') })
   return pages
-}
-function engraving(g, b) {
-  let r = rng(b.id.split('').reduce((s, c) => s + c.charCodeAt(0), 0))
-  g.save()
-  g.translate(500, 567)
-  g.strokeStyle = '#7d4924'
-  g.lineWidth = 2.4
-  g.fillStyle = '#653414'
-  function line(...p) {
-    g.beginPath()
-    for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1])
-    g.stroke()
-  }
-  for (let R of [265, 257, 242]) {
-    g.beginPath()
-    g.arc(0, 0, R, 0, 2 * pi)
-    g.stroke()
-  }
-  for (let j = 0; j < 180; j++) {
-    g.rotate(pi / 90)
-    g.fillRect(-1, 245, 2, j % 5 ? 5 : 12)
-  }
-  if (b.id === 'wow-e') {
-    g.rotate(-0.43)
-    g.beginPath()
-    g.moveTo(-167, -66)
-    g.quadraticCurveTo(0, 172, 167, -66)
-    g.stroke()
-    for (let n = -6; n <= 6; n++) {
-      g.beginPath()
-      g.moveTo(n * 27, -66)
-      g.quadraticCurveTo(n * 15, 70, 0, 53)
-      g.stroke()
-      line(n * 27, -66, 0, -166)
-    }
-    g.beginPath()
-    g.ellipse(0, -66, 167, 28, 0, 0, pi * 2)
-    g.stroke()
-    g.fillRect(-10, -175, 20, 20)
-    g.rotate(0.43)
-    line(10, 48, -90, 164, 103, 164, 26, 48)
-    line(-63, 132, 88, 132, 8, 66, -61, 132)
-    line(-135, 165, 148, 165)
-    for (let i = 0; i < 35; i++) line(-136 + i * 8, 168, -139 + i * 8, 173 + r() * 8)
-  } else if (b.r === 1 || b.r === 4 || b.id === 'voynich-e') {
-    line(0, 191, 0, -174)
-    for (let i = 0; i < 11; i++) {
-      let s = i % 2 ? 1 : -1
-      g.save()
-      g.translate(0, 140 - i * 27)
-      g.rotate(s * (1.15 - i * 0.065))
-      let l = 110 + r() * 62
-      g.beginPath()
-      g.moveTo(0, 0)
-      g.bezierCurveTo(49, -59, 18, -79, 0, -l)
-      g.bezierCurveTo(-31, -83, -49, -38, 0, 0)
-      g.stroke()
-      line(0, 0, 0, -l)
-      for (let z = 1; z < 9; z++) {
-        let y = (-z * l) / 10
-        line(-17, y - 18, 0, y, 17, y - 18)
-      }
-      g.restore()
-    }
-  } else {
-    for (let i = 0; i < 5; i++) {
-      g.rotate(0.61)
-      g.beginPath()
-      g.ellipse(0, 0, 70 + r() * 145, 48 + r() * 55, 0, 0, 2 * pi)
-      g.stroke()
-      g.beginPath()
-      g.arc(0, 0, 19, 0, 2 * pi)
-      g.fill()
-    }
-    for (let i = 0; i < 75; i++) {
-      let a = r() * 2 * pi,
-        d = 205 * Math.sqrt(r())
-      g.fillRect(d * Math.sin(a), d * Math.cos(a), 4, 4)
-    }
-  }
-  g.restore()
 }
 function printPage(book, p, i) {
   return tex(W, H, (g) => {
@@ -210,35 +117,6 @@ function printPage(book, p, i) {
     grain(g, W, H, 17)
   })
 }
-function coverTexture(book) {
-  return tex(W, H, (g) => {
-    g.fillStyle = book.color
-    g.fillRect(0, 0, W, H)
-    for (let i = 0; i < 42; i++) {
-      g.strokeStyle = i % 2 ? '#ffffff09' : '#12040021'
-      g.strokeRect(i, i, W - 2 * i, H - 2 * i)
-    }
-    g.fillStyle = '#f9d58b'
-    g.strokeStyle = '#d2a463'
-    g.lineWidth = 3
-    for (let d of [51, 60, 95]) g.strokeRect(d, d, W - 2 * d, H - 2 * d)
-    for (let x of [98, 902]) for (let y of [98, 1252]) ornament(g, x, y, 39, 7)
-    ornament(g, 500, 474, 216, 16)
-    g.textAlign = 'center'
-    g.font = '32px Narrow'
-    g.fillText('U N K N O W N P E D I A', 500, 179)
-    g.font = '72px Fell'
-    let ls = wrap(g, book.name, 736)
-    ls.slice(0, 4).forEach((s, j) => g.fillText(s, 500, 832 + j * 78, 743))
-    g.font = '34px Narrow'
-    g.fillText(book.code, 500, 1178)
-    let a = g.createLinearGradient(0, 0, 180, 0)
-    ;['#05020688', '#ffffff21', '#0007', '#ffd98922', '#0000'].forEach((c, j) => a.addColorStop(j * 0.25, c))
-    g.fillStyle = a
-    g.fillRect(0, 0, 180, H)
-    grain(g, W, H, 38)
-  })
-}
 let R,
   scene,
   cam,
@@ -255,18 +133,17 @@ let R,
   caseR,
   limbs,
   leaves,
-  shadow,
+  carrier,
   light,
   folio
 let pages = [],
   idx = 0,
   turn = 0,
   opening = 0,
-  lift = 0,
+  reach = 0,
   corner = 0,
   closed = false,
   flat = false,
-  palm = false,
   drag = null,
   working = false,
   epoch = 0,
@@ -303,31 +180,107 @@ function ell(p, m, x, y, z, sx, sy, sz) {
   return a
 }
 function gloves(side) {
-  let hand = obj(root, side * 1.05, -0.56, -0.105),
-    cloth = mat(0x30272a),
-    cuff = mat(0x18202d),
-    stitch = mat(0x865e3c)
-  let sleeve = ell(hand, cuff, side * 0.18, -0.56, -0.15, 0.202, 0.55, 0.18)
-  sleeve.rotation.z = side * 0.29
-  ell(hand, cloth, side * 0.03, -0.08, -0.02, 0.16, 0.29, 0.12).rotation.z = side * 0.17
-  for (let k = 0; k < 4; k++) {
-    let digit = obj(hand, side * 0.018, 0.14 - k * 0.082, -0.026)
-    digit.rotation.z = side * (0.14 + k * 0.07)
-    ell(digit, cloth, -side * 0.097, 0, 0, 0.184, 0.049, 0.048)
-    ell(digit, cloth, side * 0.032, 0, 0.023, 0.046, 0.047, 0.061)
+  let hand = obj(root),
+    cloth = mat(0x483739, 0.63),
+    cuff = mat(0x172437),
+    stitch = mat(0xab8252)
+  cloth.map = tex(192, 192, (g, w, h) => {
+    g.fillStyle = '#ece4db'
+    g.fillRect(0, 0, w, h)
+    grain(g, w, h, 54)
+  })
+  // Tapered cross-sections form a continuous wrist and thumb, with fingers
+  // curled behind the boards. Mirror the whole grip for the opposite side.
+  hand.scale.x = side
+  function form(parent, material, profile, depth) {
+    let geo = new T.LatheGeometry(
+      profile.map(([r, y]) => new T.Vector2(r, y)),
+      28,
+    )
+    let o = mesh(parent, geo, material)
+    o.scale.z = depth
+    return o
   }
-  let thumb = obj(hand, side * 0.052, -0.055, 0.129)
-  thumb.rotation.z = side * 0.57
-  ell(thumb, cloth, 0, -0.037, -0.046, 0.078, 0.147, 0.089)
-  ell(thumb, cloth, 0, 0.058, 0.02, 0.061, 0.118, 0.059)
-  ell(thumb, cloth, 0, 0.132, 0.026, 0.057, 0.085, 0.05)
-  for (let i = 0; i < 3; i++) ell(thumb, stitch, 0, 0.062 + i * 0.01, 0.074, 0.028, 0.002, 0.003)
-  let band = mesh(hand, new T.CylinderGeometry(0.163, 0.19, 0.125, 36), cuff, side * 0.091, -0.299, -0.046)
-  band.rotation.z = side * 0.29
-  for (let dy of [-0.045, 0.04]) {
-    let trim = mesh(band, new T.TorusGeometry(0.179 - dy * 0.21, 0.006, 6, 36), stitch, 0, dy, 0)
+  let wrist = obj(hand, 0.075, -0.24, -0.077)
+  wrist.rotation.z = 0.34
+  form(
+    wrist,
+    cuff,
+    [
+      [0.203, -1.7],
+      [0.18, -0.26],
+      [0.169, -0.18],
+      [0.176, -0.14],
+      [0.156, -0.113],
+      [0.164, -0.102],
+      [0.162, -0.017],
+      [0.148, 0],
+      [0, 0],
+    ],
+    0.91,
+  )
+  for (let dy of [-0.088, -0.03]) {
+    let trim = mesh(wrist, new T.TorusGeometry(0.163, 0.004, 6, 36), stitch, 0, dy)
     trim.rotation.x = pi / 2
+    trim.scale.y = 0.91
   }
+  let palm = form(
+    hand,
+    cloth,
+    [
+      [0, -0.33],
+      [0.124, -0.24],
+      [0.14, -0.16],
+      [0.151, -0.05],
+      [0.144, 0.046],
+      [0.118, 0.134],
+      [0.08, 0.18],
+      [0, 0.203],
+    ],
+    0.78,
+  )
+  palm.position.set(0.009, -0.01, -0.08)
+  palm.rotation.z = 0.18
+  for (let k = 0; k < 4; k++) {
+    let digit = obj(hand, 0.025, 0.13 - k * 0.083, -0.093)
+    digit.rotation.z = 0.066 + k * 0.066
+    ell(digit, cloth, -0.135, 0, 0, 0.196 - k * 0.011, 0.048, 0.05)
+    ell(digit, cloth, 0.015, 0, 0, 0.057, 0.046, 0.054)
+  }
+  let thumb = obj(hand, 0.074, -0.107, 0.058)
+  thumb.rotation.z = 0.63
+  thumb.rotation.x = 0.39
+  form(
+    thumb,
+    cloth,
+    [
+      [0, -0.114],
+      [0.064, -0.077],
+      [0.082, -0.019],
+      [0.081, 0.052],
+      [0.059, 0.12],
+      [0.058, 0.151],
+      [0.054, 0.166],
+      [0.057, 0.177],
+      [0.055, 0.217],
+      [0.047, 0.251],
+      [0.031, 0.27],
+      [0.017, 0.276],
+      [0, 0.279],
+    ],
+    0.86,
+  )
+  let seam = new T.CatmullRomCurve3(
+    [
+      [0.068, 0, 0.034],
+      [0.047, 0.12, 0.028],
+      [0.047, 0.19, 0.027],
+      [0.038, 0.249, 0.022],
+      [0, 0.277, 0],
+    ].map((v) => new T.Vector3(...v)),
+  )
+  mesh(thumb, new T.TubeGeometry(seam, 18, 0.002, 5, false), stitch)
+  hand.userData.thumb = thumb
   return hand
 }
 function leaf(parent, back = false) {
@@ -373,7 +326,7 @@ function deform(a, f, side, z0, z1, offset = 0) {
 }
 function setup() {
   scene = new T.Scene()
-  scene.background = new T.Color('#100c09')
+
   cam = new T.PerspectiveCamera(36, 1, 0.05, 30)
   let hemi = new T.HemisphereLight(0xfff6e5, 0xc0cef3, 1.66)
   scene.add(hemi)
@@ -386,67 +339,10 @@ function setup() {
   light.shadow.normalBias = 0.003
   light.shadow.bias = -0.00015
   light.shadow.radius = 4
-  let wm = mat(0xc9a381)
-  wm.map = wood()
-  wm.map.wrapS = wm.map.wrapT = T.RepeatWrapping
-  wm.map.repeat.set(3, 8)
-  skin(scene, 18, 16, wm, 0, 0, -0.01)
-  let pad = mat(0xffffff)
-  pad.map = tex(1600, 1000, (g, w, h) => {
-    g.fillStyle = '#263431'
-    g.fillRect(0, 0, w, h)
-    g.strokeStyle = '#b19056'
-    for (let d of [16, 21, 44]) g.strokeRect(d, d, w - d * 2, h - d * 2)
-    for (let x of [80, w - 80]) for (let y of [80, h - 80]) ornament(g, x, y, 43)
-    grain(g, w, h, 27)
-  })
-  skin(scene, 3.16, 1.975, pad, 0, 0, 0.001)
   let brass = mat(0xcea360, 0.32)
   brass.metalness = 0.45
-  let pen = obj(scene, 1.34, 0.02, 0.042)
-  pen.rotation.z = -0.135
-  mesh(pen, new T.CylinderGeometry(0.024, 0.022, 0.79, 24), mat(0x120e14))
-  for (let y of [-0.39, 0.14, 0.17, 0.4])
-    mesh(pen, new T.CylinderGeometry(0.026, 0.026, 0.017, 24), brass, 0, y, 0)
-  mesh(pen, new T.ConeGeometry(0.021, 0.11, 8), brass, 0, -0.46, 0).rotation.z = pi
-  let compass = obj(scene, -1.34, 0.38, 0.034)
-  for (let rad of [0.163, 0.144, 0.123, 0.082]) mesh(compass, new T.TorusGeometry(rad, 0.007, 8, 64), brass)
-  let dial = mat(0xebe0c2)
-  dial.map = tex(384, 384, (g) => {
-    g.fillStyle = '#edd8a5'
-    g.fillRect(0, 0, 384, 384)
-    g.strokeStyle = '#77552b'
-    ornament(g, 192, 192, 147, 8)
-    g.translate(192, 192)
-    for (let i = 0; i < 90; i++) {
-      g.rotate(pi / 45)
-      g.fillStyle = '#5e351f'
-      g.fillRect(-1, 152, 2, 18)
-    }
-    g.rotate(0.48)
-    g.fillStyle = '#88251f'
-    g.fillRect(-4, -134, 8, 253)
-  })
-  mesh(compass, new T.CircleGeometry(0.16, 64), dial, 0, 0, -0.002)
-  shadow = skin(
-    scene,
-    2.62,
-    1.98,
-    new T.MeshBasicMaterial({
-      transparent: true,
-      map: tex(384, 256, (g) => {
-        g.fillStyle = 'black'
-        g.filter = 'blur(12px)'
-        g.fillRect(40, 34, 303, 192)
-      }),
-      depthWrite: false,
-    }),
-    0,
-    -0.018,
-    0.006,
-  )
-  shadow.castShadow = false
-  root = obj(scene)
+  carrier = obj(scene)
+  root = obj(carrier)
   folio = obj(root)
   L = obj(folio)
   Rt = obj(folio)
@@ -503,7 +399,6 @@ function setup() {
 }
 let slip = [],
   spineCover,
-  grip = 0,
   peek = 0,
   peekDest = 0,
   peekFrame = 0
@@ -535,34 +430,29 @@ function progress() {
 function draw() {
   if (!scene || flat) return
   let port = single()
-  let scale = port ? Math.max(1.22 / cam.aspect, 1.98) : Math.max(1.99, 2.51 / cam.aspect)
-  let axis = port ? mix(0, (mode ? 1 - turn : pan) - 0.5, smooth(opening)) : 0
-  let caseView = 1 - opening
-  cam.position.set(
-    axis + 0.023 * (1 - lift) + 0.87 * caseView,
-    -scale * ((port ? 0.14 : 0.4) - 0.25 * lift + 0.37 * caseView),
-    scale * 1.48 + 0.38 * lift - 0.13 * caseView,
-  )
-  cam.lookAt(axis, 0, 0.125 + 0.38 * lift + 0.053 * caseView)
-  cam.zoom = 1 - 0.14 * Math.sin(pi * opening) - 0.045 * caseView
-  cam.updateProjectionMatrix()
+  let scale = port ? Math.max(1.19 / cam.aspect, 1.94) : Math.max(1.94, 2.55 / cam.aspect)
+  if (innerHeight <= 520 && !port) scale = Math.max(scale, 2.12)
+  let axis = port ? ((mode ? 1 - turn : pan) - 0.5) * smooth(opening) : 0
   let angle = 1 - opening,
-    bend = smooth(opening),
-    u = mode ? turn : 0
-  root.position.set(
-    -angle * 0.49 + 0.11 * Math.sin(angle * pi),
-    -0.04 * angle + 0.016 * lift,
-    0.034 + lift * 0.43 + Math.sin(angle * pi) * 0.032,
-  )
+    u = mode ? turn : 0,
+    swing = Math.sin(opening * pi)
+  let frame = scale * (1 + 0.16 * swing)
+  cam.position.set(axis, 0, frame / (2 * Math.tan(pi / 10)) + 0.12)
+  let pose = reach < 1 && pickup(),
+    size = pose ? (pose.height * frame) / 1.417 : 0.84
+  let from = pose
+    ? new T.Vector3((pose.center.x * frame * cam.aspect) / 2, (pose.center.y * frame) / 2, 0.12)
+    : new T.Vector3(0, -frame, 0.12)
+  carrier.position.copy(from).lerp(new T.Vector3(0, 0, 0.12), reach)
+  carrier.scale.setScalar(mix(size, 1, reach))
+  carrier.quaternion.copy(pose?.rotation || new T.Quaternion()).slerp(new T.Quaternion(), reach)
+  root.position.set(-angle * 0.518, -0.054 * Math.sin(reach * pi), -0.1235)
   root.rotation.set(
-    -0.004 * angle + 0.087 * lift,
-    0.005 * angle + lift * 0.018,
-    -0.135 * angle - 0.015 * lift,
+    -0.109 * reach + swing * 0.08,
+    -0.074 * angle * reach,
+    -0.018 * reach - 0.061 * swing,
     'ZYX',
   )
-  shadow.position.x = 0
-  shadow.scale.x = 1 - angle * 0.43
-  shadow.material.opacity = 0.87 - 0.43 * lift
   L.rotation.y = angle * pi
   let spread = (idx + (mode < 0 ? -2 : 0) + 2 * u) / Math.max(2, pages.length - 2)
   let a = 0.033 + 0.09 * spread,
@@ -588,12 +478,18 @@ function draw() {
     deform(verso, u, 1, b + 0.022, a + 0.022)
   }
   for (let [i, m] of limbs.entries()) {
-    m.visible = grip > 0.002
-    let release = mode ? Math.sin(pi * turn) ** 0.55 : 0
-    m.position.x = (i ? 1 : -1) * (1.043 + (1 - grip) * 0.44 + 0.059 * release)
-    m.position.y = -0.57 - (1 - grip) * 0.46 - 0.042 * release
-    m.position.z = -0.077 + (i ? b : a)
-    m.rotation.z = (i ? 1 : -1) * 0.18 * release
+    let release = mode ? Math.sin(pi * turn) ** 0.6 : Math.abs(peek) * 6
+    let grasp = smooth(reach * 2.5),
+      side = i ? 1 : -1
+    let support = i ? 1 : smooth((opening - 0.31) / 0.69)
+    m.position.x = side * (0.052 + 0.989 * support + (1 - grasp) * 0.28 + 0.042 * release)
+    m.position.y = -0.54 - (1 - grasp) * 1.32 - (1 - support) * 0.096 - 0.028 * release
+    m.position.z = -0.038 - (1 - support) * 0.135
+    m.rotation.z = side * (0.16 * release + (1 - support) * 0.36)
+    let thumb = m.userData.thumb
+    thumb.position.z = (i ? mix(0.24, b, smooth(opening * 4)) : a) + 0.013 + 0.04 * release
+    thumb.rotation.z = 0.63 - 0.41 * release - (1 - support) * 0.58
+    m.visible = reach > 0
   }
   R.render(scene, cam)
 }
@@ -603,6 +499,7 @@ function resize() {
   R.setPixelRatio(Math.min(2, devicePixelRatio))
   R.setSize(innerWidth, innerHeight, false)
   cam.aspect = innerWidth / innerHeight
+  cam.updateProjectionMatrix()
   draw()
 }
 function animate(ms, cb, done) {
@@ -652,8 +549,6 @@ function toolbar() {
   $('count').title = tr('Sommaire', 'Contents')
   $('count').textContent =
     '☰  ' + (single() ? idx + 1 + focus : idx + 1 + ' – ' + (idx + 2)) + ' / ' + pages.length
-  $('hold').hidden = flat
-  $('hold').textContent = palm ? tr('Poser', 'Put down') : tr('En main', 'Hold')
   $('read').textContent = flat ? tr('Livre 3D', '3D book') : tr('Texte', 'Text')
   $('save').textContent = get('pin:' + book.id, false) ? tr('✓ Suivi', '✓ Saved') : tr('☆ Suivre', '☆ Save')
   $('foot').hidden = flat
@@ -730,25 +625,6 @@ function edgeLift(v) {
   }
   if (peek !== v) peekFrame = requestAnimationFrame(step)
 }
-function liftBook() {
-  if (flat || drag || mode) return
-  if (working) {
-    epoch++
-    working = false
-    opening = 1
-  }
-  let height = lift,
-    reach = grip
-  palm = !palm
-  sound('cover')
-  toolbar()
-  animate(980, (t) => {
-    // Fingers close before lifting. On the way down the covers land before the hands leave.
-    grip = mix(reach, palm ? 1 : 0, smooth(palm ? t / 0.42 : (t - 0.58) / 0.42))
-    let u = smooth(palm ? (t - 0.25) / 0.75 : t / 0.72)
-    lift = mix(height, palm ? 1 : 0, u) + (palm ? 0.023 * Math.sin(3 * pi * u) * u : 0)
-  })
-}
 function cleanup() {
   clearTimeout(prepare)
   peek = peekDest = 0
@@ -777,14 +653,12 @@ function leave() {
     return
   }
   peek = peekDest = 0
-  sound('cover')
-  let start = lift
+  sound('close')
   animate(
-    800,
+    850,
     (t) => {
-      lift = start * (1 - smooth(t * 2.9))
-      grip = start * (1 - smooth((t - 0.21) / 0.25))
-      opening = 1 - smooth((t - 0.31) / 0.69)
+      opening = 1 - smooth(t / 0.64)
+      reach = 1 - smooth((t - 0.62) / 0.38)
     },
     cleanup,
   )
@@ -800,7 +674,7 @@ function textOnly(sources = false) {
     working = false
     opening = 1
     mode = turn = 0
-    lift = grip = +palm
+    reach = 1
     progress()
   }
   $('chapters').hidden = true
@@ -820,12 +694,11 @@ export function readBook(data, fn, text = false, anchor = '') {
   listener = fn
   book = data
   closed = false
-  grip = 0
+  reach = 0
   focus = pan = 0
   reader.hidden = false
   idx = 0
-  lift = 0
-  palm = false
+  document.body.classList.add('reading')
   turn = mode = 0
   opening = 0
   pages = paginate(book)
@@ -931,10 +804,10 @@ export function readBook(data, fn, text = false, anchor = '') {
   }
   $('read').onclick = () => textOnly()
   $('source').onclick = () => textOnly(true)
-  $('hold').onclick = liftBook
+
   try {
     if (!R) {
-      R = new T.WebGLRenderer({ canvas: desk, antialias: true, alpha: false })
+      R = new T.WebGLRenderer({ canvas: desk, antialias: true, alpha: true })
       R.shadowMap.enabled = true
       R.shadowMap.type = T.PCFShadowMap
     }
@@ -955,19 +828,19 @@ export function readBook(data, fn, text = false, anchor = '') {
     progress()
     resize()
     if (flat) {
-      opening = 1
+      opening = reach = 1
       return
     }
     sound('cover')
-    animate(
-      1510,
-      (t) => {
-        opening = smooth((t - 0.24) / 0.76)
-      },
-      () => {
-        if (get('autoHold', true)) liftBook()
-      },
-    )
+    let sounded = false
+    animate(1320, (t) => {
+      reach = smooth(t / 0.44)
+      opening = smooth((t - 0.39) / 0.61)
+      if (!sounded && t > 0.4) {
+        sounded = true
+        sound('open')
+      }
+    })
   }
 }
 desk.onpointerdown = (e) => {
@@ -1006,14 +879,16 @@ desk.onpointerup = (e) => {
   else if (Math.abs(dx) > 32 && single()) flip(Math.sign(dx))
   else if (Math.abs(dx) < 9) {
     let u = e.clientX / innerWidth
-    if (!single() && Math.abs(u - 0.5) < 0.065) liftBook()
-    else flip(u < 0.5 ? -1 : 1)
+    if (single() || Math.abs(u - 0.5) > 0.045) flip(u < 0.5 ? -1 : 1)
   }
 }
-desk.onpointercancel = () => {
+desk.oncontextmenu = (e) => e.preventDefault()
+desk.onpointercancel = desk.onlostpointercapture = () => {
+  if (!drag) return
   drag = null
   if (mode && !working) finish(false)
 }
+addEventListener('blur', desk.onpointercancel)
 desk.onwheel = (e) => {
   if (Math.abs(e.deltaY) > 20) flip(Math.sign(e.deltaY))
 }
@@ -1025,6 +900,5 @@ addEventListener('keydown', (e) => {
   }
   if (e.key === 'ArrowRight') flip(1)
   if (e.key === 'ArrowLeft') flip(-1)
-  if (e.code === 'KeyH') liftBook()
 })
 addEventListener('resize', resize)

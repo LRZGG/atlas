@@ -85,61 +85,158 @@ export function ornament(g, x, y, r, n = 12) {
   }
   g.restore()
 }
+// Unlock audio on a user gesture. Samples stay local, including in the portable build.
 let ctx,
   master,
-  on = get('sound', false)
-function audio() {
+  echo,
+  nextChord,
+  phrase = 0,
+  lastStep = -1
+let on = get('sound', true),
+  music = get('music', true)
+const clips = new Map()
+const effects = [
+  'bookOpen',
+  'bookClose',
+  'bookFlip1',
+  'bookFlip2',
+  'bookFlip3',
+  'cloth1',
+  ...Array.from({ length: 5 }, (_, i) => 'footstep_wood_00' + i),
+]
+function unlock() {
+  if (!on || !window.AudioContext || document.hidden || ctx?.state === 'running') return
   if (!ctx) {
     ctx = new AudioContext()
     master = ctx.createGain()
-    master.gain.value = 0.45
+    master.gain.value = 0.6
     master.connect(ctx.destination)
-    let noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate),
-      a = noise.getChannelData(0)
-    for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1
-    let b = ctx.createBufferSource(),
-      f = ctx.createBiquadFilter()
-    f.type = 'lowpass'
-    f.frequency.value = 180
-    b.buffer = noise
-    b.loop = true
-    b.connect(f).connect(master)
-    b.start()
+    echo = ctx.createConvolver()
+    let impulse = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 1.65), ctx.sampleRate)
+    for (let ch = 0; ch < 2; ch++) {
+      let a = impulse.getChannelData(ch)
+      for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / a.length) ** 4
+    }
+    echo.buffer = impulse
+    let wet = ctx.createGain()
+    wet.gain.value = 0.24
+    echo.connect(wet).connect(master)
+    musicBus = ctx.createGain()
+    musicBus.connect(master)
+    musicBus.connect(echo)
+    for (let name of effects) {
+      let path = 'audio/' + name + '.mp3'
+      clips.set(
+        name,
+        fetch(window.obsAudio?.[path] || path)
+          .then((r) => r.arrayBuffer())
+          .then((a) => ctx.decodeAudioData(a))
+          .catch(() => null),
+      )
+    }
+    score()
   }
-  if (ctx.state === 'suspended') ctx.resume()
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {})
 }
-export function sound(k = 'page') {
-  if (!on || !window.AudioContext) return
-  audio()
-  let t = ctx.currentTime,
-    b = ctx.createBufferSource(),
-    d = k === 'page' ? 0.54 : 0.25,
-    a = ctx.createBuffer(1, Math.floor(ctx.sampleRate * d), ctx.sampleRate)
-  let v = a.getChannelData(0)
-  for (let i = 0; i < v.length; i++) {
-    let x = i / v.length
-    v[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(pi * x), 2) * (0.15 + 0.1 * Math.sin(x * 20))
+// Original chamber music. Staggered fifths and a sparse upper voice drift over a low pedal.
+function score() {
+  clearTimeout(nextChord)
+  if (!ctx || !on || !music || document.hidden) return
+  let harmony = [
+    [38, 45, 53, 64],
+    [34, 41, 57, 62],
+    [36, 43, 52, 60],
+    [33, 40, 55, 60],
+    [38, 45, 53, 65],
+    [41, 48, 57, 64],
+    [31, 38, 53, 62],
+    [33, 40, 52, 59],
+  ][phrase++ % 8]
+  for (let i = 0; i < 5; i++) {
+    let high = i >= 3,
+      n = i === 4 ? harmony[2] + 12 : harmony[i]
+    let t = ctx.currentTime + [0, 0.41, 1.3, 2.1, 4.5][i],
+      end = t + (high ? 3.8 : 9.5)
+    let o = ctx.createOscillator(),
+      gain = ctx.createGain()
+    o.frequency.value = 440 * 2 ** ((n - 69) / 12)
+    o.type = high ? 'sine' : 'triangle'
+    gain.gain.setValueAtTime(0, t)
+    gain.gain.linearRampToValueAtTime(high ? 0.026 : 0.042, t + (high ? 0.075 : 2.3))
+    gain.gain.exponentialRampToValueAtTime(0.0001, end)
+    o.connect(gain).connect(musicBus)
+    o.start(t)
+    o.stop(end)
   }
-  let f = ctx.createBiquadFilter()
-  f.type = k === 'page' ? 'bandpass' : 'lowpass'
-  f.frequency.value = k === 'page' ? 2600 : 410
-  f.frequency.exponentialRampToValueAtTime(k === 'page' ? 650 : 86, t + d)
-  b.buffer = a
-  b.connect(f).connect(master)
-  b.start()
+  nextChord = setTimeout(score, 6800)
+}
+export async function sound(k = 'page') {
+  if (!on || !ctx || document.hidden) return
+  let step = k === 'step'
+  if (step) lastStep = (lastStep + 1 + Math.floor(Math.random() * 4)) % 5
+  let name = step
+    ? 'footstep_wood_00' + lastStep
+    : k === 'page'
+      ? 'bookFlip' + (1 + Math.floor(Math.random() * 3))
+      : { open: 'bookOpen', close: 'bookClose', cover: 'cloth1' }[k]
+  let start = performance.now(),
+    pan = step ? (lastFoot *= -1) : 0
+  let data = await clips.get(name)
+  if (!data || !on || document.hidden || performance.now() - start > 300) return
+  let src = ctx.createBufferSource(),
+    gain = ctx.createGain(),
+    stereo = ctx.createStereoPanner()
+  src.buffer = data
+  src.playbackRate.value = (step ? 0.81 : 0.88) + Math.random() * 0.13
+  gain.gain.value = step ? 0.46 : 0.72
+  stereo.pan.value = pan
+  src.connect(gain).connect(stereo).connect(master)
+  stereo.connect(echo)
+  src.start()
+}
+let lastFoot = 0.19,
+  musicBus
+export function toggleMusic() {
+  music = !music
+  set('music', music)
+  if (ctx) {
+    musicBus.gain.setTargetAtTime(music ? 1 : 0, ctx.currentTime, 0.16)
+    score()
+  }
 }
 export function audioButton() {
   let b = $('sound')
-  b.classList.toggle('active', on)
-  b.title = tr('Son', 'Sound')
-  b.setAttribute('aria-pressed', String(on))
+  function refresh() {
+    b.classList.toggle('active', on)
+    b.title = on ? tr('Couper le son', 'Mute') : tr('Activer le son', 'Unmute')
+    b.setAttribute('aria-pressed', String(on))
+    b.textContent = on ? '♫' : '♪'
+  }
+  refresh()
   b.onclick = () => {
     on = !on
     set('sound', on)
-    if (on) sound()
-    else ctx?.suspend()
-    audioButton()
+    if (on) {
+      if (ctx) score()
+      unlock()
+      sound('cover')
+    } else {
+      clearTimeout(nextChord)
+      ctx?.suspend()
+    }
+    refresh()
   }
+  for (let event of ['pointerdown', 'keydown']) addEventListener(event, unlock, true)
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx) return
+    if (document.hidden) {
+      clearTimeout(nextChord)
+      ctx.suspend()
+    } else if (on) {
+      unlock()
+      score()
+    }
+  })
 }
 export function dispose(root) {
   let items = new Set()

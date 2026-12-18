@@ -1,3 +1,6 @@
+import { dial, publications, tableStars } from './atlas.js'
+import { bindings, coverTexture } from './bindings.js'
+import { night } from './horizon.js'
 import {
   T,
   $,
@@ -36,15 +39,18 @@ let r,
   motion = null,
   keys = new Set(),
   down = null,
+  stick = null,
   walk = [0, 0],
   hover = null,
   last = 0,
-  guide = null,
+  stride = 0.39,
   handOff = null,
   enabled = true,
   sky
 let batches,
-  materials,
+  leather,
+  opal,
+  shade,
   box,
   cyl,
   ball,
@@ -57,11 +63,8 @@ let batches,
   dark,
   wall,
   back,
-  decor,
   hotMat,
-  table,
-  ambient,
-  clock = 0
+  ambient
 const V = (...a) => new T.Vector3(...a),
   ray = new T.Raycaster(),
   tints = [0x243546, 0x36544c, 0x583933, 0x203961, 0x375955, 0x292831, 0x352535, 0x403328]
@@ -147,33 +150,6 @@ function plaque(p, x, y, z, label, w = 2, h = 0.29) {
   )
   return mesh(p, new T.PlaneGeometry(w, h), m, x, y, z)
 }
-function textureSky() {
-  return tex(1024, 1024, (g, w, h) => {
-    let a = g.createLinearGradient(0, 0, 0, h)
-    a.addColorStop(0, '#040817')
-    a.addColorStop(0.52, current === 1 ? '#406e69' : '#183968')
-    a.addColorStop(1, '#6992ad')
-    g.fillStyle = a
-    g.fillRect(0, 0, w, h)
-    for (let i = 0; i < 2600; i++) {
-      g.fillStyle = 'rgba(233,246,255,' + rnd() + ')'
-      let s = rnd() ** 6 * 3 + 1
-      g.fillRect(rnd() * w, rnd() * h, s, s)
-    }
-    for (let i = 0; i < 4; i++) {
-      g.fillStyle = ['#354b6b', '#223654', '#14233a', '#091323'][i]
-      g.beginPath()
-      g.moveTo(0, h)
-      for (let x = 0; x <= w; x += 4)
-        g.lineTo(
-          x,
-          680 + i * 75 + Math.cos(x * 0.015 + i * 2) * 65 + Math.cos(x * 0.053 + i) * 16 + rnd() * 17,
-        )
-      g.lineTo(w, h)
-      g.fill()
-    }
-  })
-}
 function halo(p, x, y, z, size) {
   let s = new T.Sprite(glow)
   s.position.set(x, y, z)
@@ -181,56 +157,52 @@ function halo(p, x, y, z, size) {
   p.add(s)
 }
 function lantern(p, x, y, z) {
-  C(p, metal, x, y - 0.275, z, 0.125, 0.095)
-  C(p, metal, x, y + 0.237, z, 0.126, 0.055)
-  E(p, hotMat, x, y, z, 0.104, 0.225, 0.104)
-  E(p, metal, x, y + 0.32, z, 0.05, 0.083, 0.05)
-  halo(p, x, y, z, 1.9)
+  // Wall rose, offset arm, brass gallery and an etched opaline shade.
+  if (p !== sc) {
+    C(p, metal, x, y - 0.16, z - 0.36, 0.13, 0.072, null, 0, pi / 2)
+    C(p, oldgold, x, y - 0.18, z - 0.194, 0.026, 0.38, null, 0, pi / 2)
+  }
+  for (let [dy, r, h] of [
+    [-0.25, 0.052, 0.068],
+    [-0.208, 0.082, 0.027],
+    [-0.171, 0.106, 0.055],
+    [-0.136, 0.125, 0.014],
+    [0.172, 0.092, 0.012],
+    [0.196, 0.103, 0.013],
+  ])
+    C(p, metal, x, y + dy, z, r, h)
+  E(p, oldgold, x, y - 0.289, z, 0.034, 0.047, 0.034)
+  instance(p, shade, opal, x, y, z, 1, 1, 1)
+  halo(p, x, y, z, 1.15)
 }
-function shelf(p, seed, n = 5) {
-  let colors =
-    current === 5
-      ? [0x825c40, 0x9b7852, 0x572723, 0x574336]
-      : [0x283343, 0x5c2c22, 0x37221c, 0x253a35, 0x1e2630, 0x785034, 0x5f2320, 0x322338]
+function spine(p, x, y, z, w, h, style) {
+  instance(p, leather.shapes[style], leather.material, x, y + h / 2, z, w, h, 0.269)
+  B(p, paper, x, y + h / 2, z - 0.014, w * 0.85, h - 0.014, 0.24, 0xbe9c70)
+}
+function shelf(p, n = 5) {
   B(p, dark, 0, n * 0.252 + 0.36, 0, 3.38, n * 0.51 + 0.1, 0.17)
   for (let k = 0; k <= n; k++) {
     let y = 0.33 + 0.51 * k
     B(p, woodMat, 0, y, 0.19, 3.35, 0.082, 0.54)
     B(p, oldgold, 0, y + 0.021, 0.468, 3.34, 0.009, 0.012)
     if (k === n) continue
-    let x = -1.52
-    while (x < 1.46) {
-      let w = 0.077 + rnd() * 0.068,
-        h = 0.305 + rnd() * 0.115,
-        z = 0.28 + rnd() * 0.037
-      if (current === 5) w = 0.17
-      let color = colors[Math.floor(rnd() * colors.length)]
-      B(p, back, x + w / 2, y + 0.04 + h / 2, z, w - 0.003, h, 0.266, color)
-      for (let t of [0.18, 0.8, 0.86])
-        B(
-          p,
-          paper,
-          x + w / 2,
-          y + 0.04 + h * t,
-          z + 0.135,
-          w * 0.82,
-          t === 0.8 ? 0.017 : 0.006,
-          0.005,
-          current === 5 ? 0xb9975d : 0xc39c5d,
-        )
-      if (rnd() > 0.46)
-        B(
-          p,
-          paper,
-          x + w / 2,
-          y + 0.04 + h * 0.53,
-          z + 0.135,
-          w * 0.55,
-          current === 5 ? 0.18 : 0.053,
-          0.005,
-          0xb99762,
-        )
-      x += w + 0.003
+    for (let start of [-1.565, 0.058]) {
+      let x = start,
+        style = 0,
+        h = 0,
+        w = 0,
+        left = 0
+      while (x < start + 1.43) {
+        if (left-- <= 0) {
+          left = rnd() < 0.45 ? 1 + Math.floor(rnd() * 4) : 0
+          style = Math.floor(rnd() * 16)
+          w = current === 5 ? 0.158 : 0.061 + rnd() * 0.078
+          h = 0.282 + rnd() * 0.129
+        }
+        let size = Math.min(w, start + 1.5 - x)
+        spine(p, x + size / 2, y + 0.041, 0.282 + rnd() * 0.037, size - 0.003, h + rnd() * 0.009, style)
+        x += size + 0.002
+      }
     }
   }
   for (let x of [-1.625, 0, 1.625]) {
@@ -239,47 +211,68 @@ function shelf(p, seed, n = 5) {
   }
 }
 function volume(p, x, y, z, b, scale = 1, show = false) {
-  let m = mat(
-    0xffffff,
-    tex(384, 540, (g, w, h) => {
-      g.fillStyle = b.color
-      g.fillRect(0, 0, w, h)
-      g.lineWidth = 3
-      g.strokeStyle = g.fillStyle = '#efcb83'
-      g.strokeRect(16, 16, w - 32, h - 32)
-      g.strokeRect(23, 23, w - 46, h - 46)
-      ornament(g, w / 2, 179, 93)
-      g.font = '37px Fell'
-      g.textAlign = 'center'
-      g.fillText(b.name, 192, 365, 320)
-      g.font = '20px Narrow'
-      g.fillText(b.code, 192, 456)
-      let old = get('read:' + b.id, null)
-      if (old && old.version !== b.version) {
-        g.fillStyle = '#bd3324'
-        g.fillRect(298, 0, 34, 143)
-      }
-      grain(g, w, h, 34)
-    }),
-  )
-  // The front and paper edges share one draw call.
-  let geo = new T.BoxGeometry(),
-    uv = geo.attributes.uv
-  let g = m.map.image.getContext('2d')
-  for (let n = 0; n < 12; n++) {
-    g.fillStyle = n % 2 ? '#f9dfae' : '#c49a67'
-    g.fillRect(372 + n, 0, 1, 540)
+  let m = mat(0xffffff, coverTexture(b, show ? 520 : 280))
+  // One mesh per selectable book. Extrude around the rounded binding,
+  // recess the page block between the two slightly overhanging boards.
+  let edge = [
+    [-0.42, 0.5],
+    [-0.47, 0.47],
+    [-0.5, 0.32],
+    [-0.51, 0],
+    [-0.5, -0.32],
+    [-0.47, -0.47],
+    [-0.42, -0.5],
+    [0.5, -0.5],
+    [0.5, -0.39],
+    [0.475, -0.39],
+    [0.475, 0.39],
+    [0.5, 0.39],
+    [0.5, 0.5],
+  ]
+  let image = m.map.image,
+    g = image.getContext('2d')
+  g.resetTransform()
+  let strip = Math.round(image.width * 0.022)
+  for (let n = 0; n < strip; n++) {
+    g.fillStyle = n % 2 ? '#f0d7a2' : '#a97b48'
+    g.fillRect(image.width - strip + n, 0, 1, image.height)
   }
-  for (let j = 0; j < uv.count; j++) {
-    if (j >= 16 && j < 20) uv.setX(j, uv.getX(j) * 0.966)
-    else if (j < 4 || (j >= 8 && j < 16))
-      uv.setXY(j, 0.971 + 0.026 * (j < 4 ? uv.getX(j) : uv.getY(j)), uv.getY(j))
-    else uv.setXY(j, 0.008, 0.402)
+  let coords = [],
+    uv = [],
+    idx = []
+  for (let j = 0; j < edge.length; j++) {
+    let [x, z] = edge[j],
+      [x1, z1] = edge[(j + 1) % edge.length]
+    let cover = j === edge.length - 1,
+      pages = j === 9
+    let u0 = cover ? 0.974 : pages ? 0.981 : 0.009
+    let u1 = cover ? 0 : pages ? 0.998 : 0.015
+    let n = coords.length / 3
+    coords.push(x, -0.5, z, x, 0.5, z, x1, 0.5, z1, x1, -0.5, z1)
+    uv.push(u0, 0, u0, 1, u1, 1, u1, 0)
+    idx.push(n, n + 1, n + 2, n, n + 2, n + 3)
   }
+  for (let sign of [-1, 1]) {
+    let n = coords.length / 3
+    for (let [x, z] of edge) {
+      coords.push(x, sign * 0.5, z)
+      uv.push(0.989 + z * 0.017, x + 0.5)
+    }
+    for (let j = 1; j < edge.length - 1; j++) {
+      if (sign === 1) idx.push(n, n + j + 1, n + j)
+      else idx.push(n, n + j, n + j + 1)
+    }
+  }
+  let geo = new T.BufferGeometry()
+  geo.setAttribute('position', new T.Float32BufferAttribute(coords, 3))
+  geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+  geo.setIndex(idx)
+  geo.computeVertexNormals()
   let a = mesh(p, geo, m, x, y, z)
-  a.scale.set(0.32 * scale, 0.45 * scale, 0.078 * scale)
+  a.scale.set(0.32 * scale, 0.45 * scale, 0.082 * scale)
   a.rotation.x = -0.14
-  return target(a, 'book', b.id, b.name, 0.28 * scale, show)
+  a.userData.volume = true
+  return target(a, 'book', b.id, b.name, 0.252 * scale, show)
 }
 function portal(p, i) {
   B(p, woodMat, 0, 1.48, 0.06, 2.52, 2.96, 0.21)
@@ -348,43 +341,6 @@ function floorMat() {
     }),
   )
 }
-function chart() {
-  return tex(1280, 1280, (g, w, h) => {
-    let a = g.createRadialGradient(640, 640, 45, 640, 640, 635)
-    a.addColorStop(0, '#030916')
-    a.addColorStop(0.72, '#162331')
-    a.addColorStop(1, '#0c1415')
-    g.fillStyle = a
-    g.fillRect(0, 0, w, h)
-    g.translate(640, 640)
-    g.strokeStyle = '#d5b178'
-    g.lineWidth = 2
-    ornament(g, 0, 0, 112, 12)
-    for (let j = 0; j < 360; j++) {
-      g.rotate(pi / 180)
-      g.fillStyle = '#d7aa69'
-      g.fillRect(-1, 591, 2, j % 10 ? 12 : 37)
-    }
-    let A = D.T
-    for (let i = 0; i < A.length; i += 5) {
-      let x = A[i] * 474,
-        y = A[i + 1] * 474
-      g.fillStyle = '#f8db96'
-      let s = clamp(Math.log(A[i + 2] + 1) * 0.31, 1, 5)
-      g.fillRect(x, y, s, s)
-    }
-    for (let q of D.Q) {
-      g.fillStyle = q.adv ? '#99d6d3' : '#ec5540'
-      g.beginPath()
-      g.arc(q.x * 474, q.y * 474, 6, 0, pi * 2)
-      g.fill()
-    }
-    g.font = '42px Fell'
-    g.textAlign = 'center'
-    g.fillStyle = '#f6d69d'
-    g.fillText('T E R R A    I N C O G N I T A', 0, 181)
-  })
-}
 let historyBars, yearTimer
 function yearView() {
   if (!historyBars || !D.Y) return
@@ -398,14 +354,14 @@ function yearView() {
     v = V(),
     s = V(),
     identity = new T.Quaternion()
-  for (let i = 0; i < D.T.length; i += 5) {
-    let x = D.T[i] * 1.441,
-      z = D.T[i + 1] * 1.441
-    if (x * x + z * z > 3.1) continue
-    let t =
-      y === 2026 ? D.T[i + 2] : Math.pow(2, (D.Y.a.charCodeAt((i / 5) * D.Y.n + y - D.Y.y0) - 48) * 0.5) - 1
-    let h = t > 0 ? Math.min(0.29, 0.003 + t / (y === 2026 ? 9100000 : 720000)) : 0
-    m.compose(v.set(x, 0.979 + h / 2, z), identity, s.set(0.007, h, 0.007))
+  for (let star of tableStars) {
+    let t = publications(star.id, y)
+    let h = t ? Math.min(0.175, 0.003 + 0.122 * Math.pow(t / (y === 2026 ? 820000 : 73000), 0.73)) : 0
+    m.compose(
+      v.set((star.x * 1.945) / 400, 0.979 + h / 2, (star.y * 1.945) / 400),
+      identity,
+      s.set(0.005, h, 0.005),
+    )
     g.setMatrixAt(j++, m)
   }
   g.count = j
@@ -422,18 +378,22 @@ function hub() {
     E(p, metal, 0, 0.85, 2.036, 0.025, 0.025, 0.018)
   }
   for (let y of [0.73, 0.87, 0.934]) C(sc, metal, 0, y, 0, 2.03, 0.026)
-  let a = mesh(
-    sc,
-    new T.CylinderGeometry(1.945, 1.945, 0.042, 96),
-    mat(0xffffff, chart(), false),
-    0,
-    0.957,
-    0,
-  )
+  let a = mesh(sc, new T.CylinderGeometry(1.945, 1.945, 0.042, 96), mat(0xffffff, dial(), false), 0, 0.957, 0)
   target(a, 'map', 0, tr('Atlas de la recherche', 'Research atlas'), 0.04)
-  let g = new T.ConeGeometry(1, 1, 6),
-    m = mat(0xe0b478, null, false)
+  let g = new T.CylinderGeometry(0.82, 1, 1, 5, 2),
+    m = mat(0xffffff, null, false)
+  let colors = []
+  for (let n = 0; n < g.attributes.position.count; n++) {
+    let v = g.attributes.position.getY(n)
+    let l = v > 0 ? 1 : v < 0 ? 0.026 : 0.15
+    colors.push(l, l, l)
+  }
+  g.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
+  m.vertexColors = true
   historyBars = new T.InstancedMesh(g, m, D.T.length / 5)
+  tableStars.forEach(({ domain }, j) =>
+    historyBars.setColorAt(j, new T.Color([0x7addbf, 0xffbc75, 0x8bbdff, 0xf19499][domain])),
+  )
   historyBars.frustumCulled = false
   sc.add(historyBars)
   yearView()
@@ -458,9 +418,6 @@ function hub() {
       el.value = Number(el.value) + 1
       yearView()
     }, 510)
-  }
-  for (let q of D.Q.filter((q) => q.k)) {
-    E(sc, decor, q.x * 1.441, 1.064, q.y * 1.441, 0.034, 0.034, 0.034)
   }
 }
 function orrery() {
@@ -625,6 +582,8 @@ function build(i, focus) {
   clearInterval(yearTimer)
   yearTimer = null
   historyBars = null
+  $('year').oninput = null
+  $('timeplay').onclick = null
   $('years').hidden = i !== 0 || !D.Y
   $('timeplay').textContent = '▷'
   $('timeplay').title = tr('Lecture / Pause', 'Play / Pause')
@@ -640,7 +599,7 @@ function build(i, focus) {
   handOff = null
   current = i
   samples = []
-  guide = null
+  resetInput()
   solids = []
   rnd = rng(981 + i)
   batches = new Map()
@@ -650,18 +609,50 @@ function build(i, focus) {
   box = new T.BoxGeometry()
   cyl = new T.CylinderGeometry(1, 1, 1, 48)
   ball = new T.SphereGeometry(1, 14, 10)
-  woodMat = mat(i === 5 ? 0x7d777a : 0xc9a481, wood())
+  woodMat = mat(i === 5 ? 0x7d777a : 0xa29387, wood())
   dark = mat(0x1d1816)
-  metal = mat(0xd0994e)
+  metal = mat(0xb98a53)
   metal.metalness = 0.45
   metal.roughness = 0.34
-  oldgold = mat(0xa37036)
+  oldgold = mat(0x87623c)
   wall = mat(tints[i])
   back = mat(0xffffff)
   paper = mat(0xffffff)
   hotMat = mat(i === 5 ? 0xff6549 : 0xffdf96, null, false)
-  decor = mat(0xff5634, null, false)
-  sky = mat(0xffffff, textureSky(), false)
+  sky = night(sc)
+  leather = bindings(i === 5)
+  shade = new T.LatheGeometry(
+    [
+      [0, -0.14],
+      [0.105, -0.14],
+      [0.14, -0.115],
+      [0.162, -0.062],
+      [0.163, 0.012],
+      [0.144, 0.064],
+      [0.099, 0.112],
+      [0.087, 0.163],
+      [0.101, 0.19],
+      [0, 0.19],
+    ].map(([r, h]) => new T.Vector2(r, h)),
+    36,
+  )
+  opal = mat(
+    0xffffff,
+    tex(256, 256, (g, w, h) => {
+      let tint = g.createLinearGradient(0, 0, 0, h)
+      let tones =
+        i === 5
+          ? ['#982922', '#fb512a', '#ffd79a', '#e23722', '#921d12']
+          : ['#b26f36', '#ffd99b', '#fff7db', '#ffdd98', '#af6436']
+      tones.forEach((v, j) => tint.addColorStop(j / 4, v))
+      g.fillStyle = tint
+      g.fillRect(0, 0, w, h)
+      g.fillStyle = '#8c491515'
+      for (let j = 0; j < w; j += 8) g.fillRect(j, 0, 3, h)
+      grain(g, w, h, 11)
+    }),
+    false,
+  )
   glow = new T.SpriteMaterial({
     map: tex(128, 128, (g) => {
       let a = g.createRadialGradient(64, 64, 5, 64, 64, 64)
@@ -677,9 +668,9 @@ function build(i, focus) {
     color: i === 5 ? 0xff3725 : 0xffe6c6,
   })
   ambient = new T.HemisphereLight(
-    i === 1 ? 0xe1ffe7 : 0xffe0c1,
+    i === 1 ? 0xe1ffe7 : 0xd3ddff,
     0x806454,
-    i === 5 ? 0.68 : i === 6 ? 1.12 : 1.75,
+    i === 5 ? 0.68 : i === 6 ? 1.12 : 1.36,
   )
   sc.add(ambient)
   let moon = new T.DirectionalLight(i === 1 ? 0xc1ffcf : 0xaccdff, i === 5 ? 0.34 : 1.06)
@@ -687,7 +678,7 @@ function build(i, focus) {
   sc.add(moon)
   for (let j = 0; j < 4; j++) {
     let ang = ((j + 0.5) * pi) / 2,
-      l = new T.PointLight(i === 5 ? 0xff4625 : 0xffad5c, i === 5 ? 7 : 13, 7, 1.8)
+      l = new T.PointLight(i === 5 ? 0xff4625 : 0xffbf78, i === 5 ? 6 : 8.5, 7, 1.8)
     l.position.set(4.95 * Math.sin(ang), 2.65, 4.95 * Math.cos(ang))
     sc.add(l)
   }
@@ -709,12 +700,15 @@ function build(i, focus) {
   floorShadow(0, 0, i ? 4.65 : 5.7, i ? 4.65 : 5.7)
   let floor = mesh(sc, new T.PlaneGeometry(14, 14), floorMat(), 0, 0, 0)
   floor.rotation.x = -pi / 2
-  let dome = mesh(sc, new T.SphereGeometry(8.35, 48, 20, 0, 2 * pi, 0, pi / 2), sky, 0, 3.8, 0)
-  sky.side = T.DoubleSide
   for (let j = 0; j < 12; j++) {
     let ang = (j * 2 * pi) / 12,
       p = group(sc, -6.8 * Math.sin(ang), 0, -6.8 * Math.cos(ang), ang)
-    B(p, wall, 0, 2.1, -0.28, 3.77, 4.2, 0.38)
+    let windowBay = j === 0 && [0, 1, 3].includes(i)
+    if (!windowBay) B(p, wall, 0, 2.1, -0.28, 3.77, 4.2, 0.38)
+    else {
+      B(p, woodMat, 0, 0.48, 0, 3.7, 0.96, 0.25)
+      B(p, metal, 0, 0.99, 0, 3.7, 0.06, 0.39)
+    }
     B(p, woodMat, 0, 0.14, 0.08, 3.72, 0.28, 0.59)
     for (let k of [-1, 1]) {
       B(p, woodMat, 1.77 * k, 3.68, 0.17, 0.14, 7.36, 0.41)
@@ -725,12 +719,11 @@ function build(i, focus) {
       j === 3 ? 3 : j === 2 ? 1 : j === 4 ? 4 : j === 6 ? 7 : j === 8 ? 6 : j === 10 ? 5 : j === 9 ? 2 : 0
     if ((i === 0 && id) || (i !== 0 && j === 6)) {
       portal(p, i ? 0 : id)
-    } else if (j === 0 && [0, 1, 3].includes(i)) {
-      B(p, sky, 0, 2, 0.009, 3.46, 3.96, 0.14)
+    } else if (windowBay) {
       telescope(p)
       tracery(p)
     } else {
-      shelf(p, j, 6)
+      shelf(p, 6)
       let section = mesh(p, box, new T.MeshBasicMaterial({ visible: false }), 0, 1.75, 0.477)
       section.scale.set(3.21, 3.2, 0.02)
       target(section, 'catalog', i, tr('Parcourir ce rayon', 'Browse shelf'), 0, false)
@@ -741,14 +734,14 @@ function build(i, focus) {
     B(p, metal, 0, 4.32, 1.01, 3.18, 0.06, 0.065)
     for (let k = -8; k <= 8; k++) B(p, oldgold, k * 0.19, 3.932, 1.01, 0.026, 0.78, 0.024)
     for (let k = -1; k <= 1; k++) {
-      B(p, i === 5 ? dark : sky, k * 1.101, 5.75, -0.1, 1.099, 2.64, 0.12)
+      if (i === 5) B(p, dark, k * 1.101, 5.75, -0.1, 1.099, 2.64, 0.12)
       B(p, woodMat, k * 1.1 - 0.55, 5.75, 0.036, 0.088, 2.74, 0.22)
       B(p, oldgold, k * 1.1, 5.75, 0.06, 0.026, 2.74, 0.035)
       B(p, oldgold, k * 1.1, 5.49, 0.06, 1.1, 0.03, 0.044)
     }
     B(p, woodMat, 0, 8.2, 3.39, 0.17, 0.21, 7.26, null, 0, -0.331)
     B(p, metal, 0, 8.082, 3.39, 0.045, 0.06, 7.26, null, 0, -0.331)
-    lantern(p, 1.65, 2.21, 0.64)
+    if (j % 3 === 1) lantern(p, 1.73, 2.32, 0.76)
     if (i === 1 || i === 6) {
       for (let side of [-1, 1]) {
         C(p, woodMat, side * 1.47, 0.36, 1.08, 0.23, 0.69)
@@ -868,7 +861,7 @@ function build(i, focus) {
     B(a, metal, 0, 1.14, 0, 1.21, 0.04, 0.68)
     B(a, woodMat, 0, 1.21, 0, 1.29, 0.1, 0.8)
     B(a, woodMat, 0, 1.39, -0.21, 1.07, 0.27, 0.14)
-    lantern(a, k * 0.499, 1.57, -0.15)
+
     let b = list[k === -1 ? 0 : 1] || list[0]
     if (b) {
       let v = volume(a, -k * 0.09, 1.574, 0.045, b, 1.44, true)
@@ -894,8 +887,7 @@ function build(i, focus) {
     let names = list.slice(2 + slots * column, 2 + slots * (column + 1))
     if (names.length <= 5) {
       for (let k = 0; k < 15; k++) {
-        B(u, back, (k - 7) * 0.14, 1.74, 0, 0.132, 0.408, 0.18, k % 2 ? 0x362925 : 0x171f2d)
-        B(u, paper, (k - 7) * 0.14, 1.74, 0.095, 0.093, 0.104, 0.01, 0xdaaa69)
+        spine(u, (k - 7) * 0.14, 1.525, 0.074, 0.132, 0.335 + rnd() * 0.082, k)
       }
     }
     for (let [k, b] of names.entries())
@@ -932,25 +924,24 @@ function shift(dx, dz) {
   } else if (allowed(p.x + dx, p.z)) p.x += dx
   else if (allowed(p.x, p.z + dz)) p.z += dz
 }
+// The reader replaces only the selected object. Keep its exact screen-space pose
+// so the closed book can travel to the hands and back without changing rooms.
+export function pickup() {
+  if (!handOff) return null
+  let center = handOff.getWorldPosition(V()).applyMatrix4(cam.matrixWorldInverse)
+  let rotation = cam.quaternion.clone().invert().multiply(handOff.getWorldQuaternion(new T.Quaternion()))
+  let height = handOff.getWorldScale(V()).y / (-2 * center.z * Math.tan((cam.fov * pi) / 360))
+  return { center: center.applyMatrix4(cam.projectionMatrix), height, rotation }
+}
 function activate(o) {
   if (handOff || !enabled) return
   let [k, v] = o.userData.action
-  if (k === 'book' && !reduce.matches) {
-    keys.clear()
-    motion = null
-    walk = [0, 0]
-    let obj = o.clone()
-    o.updateWorldMatrix(true, false)
-    o.matrixWorld.decompose(obj.position, obj.quaternion, obj.scale)
+  if (k === 'book' && o.userData.volume) {
+    handOff = o
     o.visible = false
-    sc.add(obj)
-    let p = obj.position.clone(),
-      q = obj.quaternion.clone(),
-      goal = cam.localToWorld(V(0, -0.015, -0.85)),
-      s = obj.scale.clone()
-    handOff = { obj, o, p, q, s, goal, time: performance.now(), id: v }
-    wake()
-  } else fn(k, v)
+    render()
+  }
+  fn(k, v)
 }
 function hit(x, y) {
   ray.setFromCamera({ x: (x / innerWidth) * 2 - 1, y: 1 - (y / innerHeight) * 2 }, cam)
@@ -963,15 +954,18 @@ function resize() {
   cam.fov = cam.aspect < 1 ? 79 : 62
   cam.updateProjectionMatrix()
   r.setSize(innerWidth, innerHeight, false)
+  if (!enabled) render()
   wake()
 }
 export function performanceMode() {
   showPerf = !showPerf
+  document.body.classList.toggle('metrics', showPerf)
   set('perf', showPerf)
   $('place').textContent = rooms[current]
   wake()
 }
 function render() {
+  sky.position.copy(cam.position)
   cam.rotation.set(pitch, yaw, 0, 'YXZ')
   cam.updateMatrixWorld()
   torch.position.copy(cam.position)
@@ -1011,19 +1005,22 @@ function render() {
       ' tris · ' +
       (samples.length ? Math.round((1000 * samples.length) / samples.reduce((a, b) => a + b, 0)) : '–') +
       ' fps'
+  if (locked() && enabled) hover = hit(innerWidth / 2, innerHeight / 2)
+  document.body.classList.toggle('aim', !!hover)
   let info = hover?.userData.action?.[2]
-  $('hint').textContent = info
+  let hint = info
     ? '↗  ' + info
     : current === 5
       ? tr('Ouvrir l’enquête', 'Open case')
       : tr('Explorer les rayons', 'Browse the shelves')
-  $('world').style.cursor = hover ? 'pointer' : down ? 'grabbing' : 'grab'
+  if ($('hint').textContent !== hint) $('hint').textContent = hint
+  $('world').style.cursor = locked() ? 'none' : down ? 'grabbing' : 'crosshair'
 }
 function tick(t) {
   raf = 0
   if (!enabled || !r) return
-  let dt = Math.min(0.05, (t - last) / 1000)
-  if (t > last && t - last < 180 && (keys.size || motion || walk[0] || walk[1])) {
+  let dt = clamp((t - last) / 1000, 0, 0.05)
+  if (t > last && t - last < 180 && (keys.size || motion || walk[0] || walk[1] || locked())) {
     samples.push(t - last)
     if (samples.length > 60) samples.shift()
     if (samples.length === 60 && samples.reduce((a, b) => a + b, 0) > 1250 && r.getPixelRatio() > 0.81) {
@@ -1036,13 +1033,16 @@ function tick(t) {
     x = has('d') - has('a', 'q') + walk[0],
     z = has('w', 'z', 'arrowup') - has('s', 'arrowdown') - walk[1],
     da = has('arrowleft') - has('arrowright')
-  if (x || z || da) {
-    motion = null
-    yaw += da * dt * 1.65
-    let speed = (dt * 2.7) / Math.max(1, Math.hypot(x, z))
-    shift((Math.cos(yaw) * x - Math.sin(yaw) * z) * speed, (-Math.sin(yaw) * x - Math.cos(yaw) * z) * speed)
-    hover = null
-  }
+  let oldX = cam.position.x,
+    oldZ = cam.position.z
+  if (x || z || da) cancelTravel()
+  yaw += da * dt * 1.65
+  let v = 2.45 / Math.max(1, Math.hypot(x, z))
+  let response = 1 - Math.exp(-dt * (x || z ? 13 : 28))
+  vx = mix(vx, (Math.cos(yaw) * x - Math.sin(yaw) * z) * v, response)
+  vz = mix(vz, (-Math.sin(yaw) * x - Math.cos(yaw) * z) * v, response)
+  if (Math.hypot(vx, vz) < 0.015) vx = vz = 0
+  if (vx || vz) shift(vx * dt, vz * dt)
   if (motion) {
     let u = smooth((t - motion.time) / motion.d)
     cam.position.lerpVectors(motion.from, motion.to, u)
@@ -1050,31 +1050,22 @@ function tick(t) {
     pitch = mix(motion.c, motion.e, u)
     if (u === 1) motion = null
   }
-  if (handOff) {
-    let { obj, p, q, s, goal, time, id, returning } = handOff,
-      u = clamp((t - time) / (returning ? 650 : 830))
-    if (returning) u = 1 - u
-    obj.position.lerpVectors(p, goal, smooth(u))
-    obj.position.y += Math.sin(u * pi) * 0.18
-    obj.quaternion.slerpQuaternions(q, cam.quaternion, smooth(u))
-    obj.scale.lerpVectors(s, V(0.478, 0.665, 0.079), smooth(u))
-    if (returning && u <= 0) {
-      sc.remove(obj)
-      handOff.o.visible = true
-      handOff = null
-    } else if (!returning && u >= 1) {
-      render()
-      fn('book', id)
-      return
+  let distance = Math.hypot(cam.position.x - oldX, cam.position.z - oldZ)
+  if (distance > 0 && distance < 0.42) {
+    stride += distance
+    if (stride >= 0.83) {
+      stride %= 0.83
+      sound('step')
     }
   }
   render()
-  if (x || z || da || motion || handOff) wake()
+  if (x || z || da || motion || vx || vz) wake()
 }
 function wake() {
   if (!raf && enabled && r) raf = requestAnimationFrame(tick)
 }
 function glide(to, a, c, d = 750) {
+  vx = vz = 0
   motion = {
     time: performance.now(),
     from: cam.position.clone(),
@@ -1109,20 +1100,77 @@ function clickRoom(x, y) {
       return
     }
   }
-  fn('catalog', current)
+}
+let vx = 0,
+  vz = 0,
+  pending = false,
+  freeLook = false,
+  resumeLook = false
+function refused() {
+  if (!pending || !enabled) return
+  freeLook = true
+  updateCapture()
+}
+function capture() {
+  if (pending || locked() || !enabled) return
+  pending = true
+  document.activeElement?.blur()
+  try {
+    $('world').requestPointerLock()?.catch(refused)
+  } catch {
+    refused()
+  }
+}
+const locked = () => freeLook || document.pointerLockElement === $('world')
+function updateCapture() {
+  pending = false
+  if (!locked()) resetInput()
+  torch.aim = null
+  hover = null
+  document.body.classList.toggle('exploring', locked())
+  $('ui').inert = locked() || !$('reader').hidden || !$('map').hidden || !$('atlas').hidden
+  wake()
+}
+function clearStick() {
+  stick = null
+  walk = [0, 0]
+  $('stick').hidden = true
+}
+function cancelTravel() {
+  // A cancelled stairs animation must leave us at eye level.
+  if (motion && motion.from.y !== motion.to.y) cam.position.y = motion.to.y
+  motion = null
+}
+function resetInput() {
+  keys.clear()
+  down = null
+  clearStick()
+  cancelTravel()
+  vx = vz = 0
+  last = performance.now()
+}
+function release() {
+  resetInput()
+  pending = false
+  if (freeLook) {
+    freeLook = false
+    updateCapture()
+  } else if (locked()) document.exitPointerLock()
 }
 export function pause(flag) {
+  if (flag && enabled && locked()) resumeLook = true
+  if (flag && yearTimer) $('timeplay').click()
   enabled = !flag
-  keys.clear()
-  walk = [0, 0]
-  down = null
-  $('stick').hidden = true
-  if (enabled && handOff && !handOff.returning) {
-    handOff.returning = true
-    handOff.time = performance.now()
-  }
+  if (flag) release()
   if (enabled) {
-    hover = null
+    if (handOff) handOff.visible = true
+    handOff = hover = null
+    if (resumeLook)
+      requestAnimationFrame(() => {
+        if (!enabled || !resumeLook || document.hidden) return
+        resumeLook = false
+        capture()
+      })
     wake()
   }
 }
@@ -1155,9 +1203,11 @@ export function world(callback) {
   fn = callback
   let c = $('world')
   r = new T.WebGLRenderer({ canvas: c, antialias: true, powerPreference: 'high-performance' })
-  r.setPixelRatio(Math.min(1.55, devicePixelRatio))
-  cam = new T.PerspectiveCamera(62, 1, 0.045, 48)
+  r.setPixelRatio(Math.min(matchMedia('(pointer: coarse)').matches ? 1.25 : 1.55, devicePixelRatio))
+  cam = new T.PerspectiveCamera(62, 1, 0.045, 255)
+  document.body.classList.toggle('metrics', showPerf)
   build(get('room', 0))
+  render()
   addEventListener('resize', resize)
   $('torch').onclick = () => {
     torch.intensity = torch.intensity ? 0 : 21
@@ -1165,69 +1215,114 @@ export function world(callback) {
     wake()
   }
   $('hint').onclick = () => (hover ? activate(hover) : fn(current === 5 ? 'case' : 'catalog', current))
-  c.onpointerdown = (e) => {
-    if (!enabled || handOff) return
-    motion = null
-    c.setPointerCapture(e.pointerId)
-    down = {
-      id: e.pointerId,
-      x: e.clientX,
-      y: e.clientY,
-      a: yaw,
-      b: pitch,
-      touch: e.pointerType === 'touch' && e.clientX < innerWidth * 0.37 && e.clientY > innerHeight * 0.49,
+  document.addEventListener('pointerlockchange', () => {
+    if (document.pointerLockElement === c && (!enabled || !pending)) return document.exitPointerLock()
+    updateCapture()
+  })
+  // Embedded browsers sometimes deny pointer lock. Keep the same aiming and
+  // click rules until the pointer leaves the viewport or Escape is pressed.
+  c.onpointerleave = () => {
+    if (freeLook) release()
+  }
+  document.addEventListener('mouseleave', () => {
+    if (!locked()) resetInput()
+  })
+  addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Escape' && locked()) {
+        e.stopImmediatePropagation()
+        release()
+      }
+    },
+    true,
+  )
+  document.addEventListener('pointerlockerror', refused)
+  document.addEventListener('mousemove', (e) => {
+    if (!locked() || !enabled) return
+    yaw -= e.movementX * 0.00225
+    pitch = clamp(pitch - e.movementY * 0.00225, -1.34, 1.46)
+    wake()
+  })
+  c.oncontextmenu = (e) => e.preventDefault()
+  c.onmousedown = (e) => {
+    if (e.button !== 0) {
+      e.preventDefault()
+      resetInput()
     }
   }
+  c.onpointerdown = (e) => {
+    if (!enabled || handOff || e.button !== 0) return
+    if (locked()) {
+      cancelTravel()
+      if (e.shiftKey) clickRoom(innerWidth / 2, innerHeight / 2)
+      else {
+        let o = hit(innerWidth / 2, innerHeight / 2)
+        if (o) activate(o)
+      }
+      return
+    }
+    if (e.pointerType === 'mouse' && !e.shiftKey) {
+      capture()
+      return
+    }
+    // One pointer per thumb. Lifting the view finger must not stop walking.
+    const move = e.pointerType === 'touch' && e.clientX < innerWidth * 0.37 && e.clientY > innerHeight * 0.49
+    if (move ? stick : down) return
+    cancelTravel()
+    c.setPointerCapture(e.pointerId)
+    let start = { id: e.pointerId, x: e.clientX, y: e.clientY, a: yaw, b: pitch }
+    if (move) stick = start
+    else down = start
+    if (stick && down) stick.moved = down.moved = true
+  }
   c.onpointermove = (e) => {
-    if (!enabled || handOff) return
-    if (torch.intensity) {
+    if (!enabled || handOff || locked()) return
+    let start = stick?.id === e.pointerId ? stick : down?.id === e.pointerId ? down : null
+    if (torch.intensity && (!stick || start !== stick)) {
       let v = V((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2, 0.4).unproject(cam)
       torch.aim = cam.worldToLocal(v).toArray()
     }
-    if (down && down.id === e.pointerId) {
-      let dx = e.clientX - down.x,
-        dy = e.clientY - down.y
-      down.moved ||= Math.hypot(dx, dy) > 6
-      if (down.touch) {
+    if (start) {
+      let dx = e.clientX - start.x,
+        dy = e.clientY - start.y
+      start.moved ||= Math.hypot(dx, dy) > 6
+      if (!start.moved) return
+      if (start === stick) {
         walk = [clamp(dx / 52, -1, 1), clamp(dy / 52, -1, 1)]
         let s = $('stick')
         s.hidden = false
-        s.style.cssText =
-          'left:' +
-          down.x +
-          'px;top:' +
-          down.y +
-          'px;--x:' +
-          (46 + walk[0] * 32) +
-          'px;--y:' +
-          (46 + walk[1] * 32) +
-          'px'
+        s.style.left = start.x + 'px'
+        s.style.top = start.y + 'px'
+        s.style.setProperty('--x', 46 + walk[0] * 32 + 'px')
+        s.style.setProperty('--y', 46 + walk[1] * 32 + 'px')
       } else {
-        yaw = down.a - dx * 0.005
-        pitch = clamp(down.b - dy * 0.004, -1.34, 1.26)
+        yaw = start.a - dx * 0.005
+        pitch = clamp(start.b - dy * 0.004, -1.34, 1.46)
       }
       hover = null
-    } else hover = hit(e.clientX, e.clientY)
+    } else if (e.pointerType === 'mouse') hover = hit(e.clientX, e.clientY)
+    else return
     wake()
   }
   c.onpointerup = (e) => {
-    if (!down || down.id !== e.pointerId) return
-    let tap = !down.moved
-    down = null
-    walk = [0, 0]
-    $('stick').hidden = true
-    if (tap) clickRoom(e.clientX, e.clientY)
+    let move = stick?.id === e.pointerId
+    let start = move ? stick : down
+    if (!start || start.id !== e.pointerId) return
+    if (move) clearStick()
+    else down = null
+    if (!start.moved && e.button === 0 && enabled && !locked()) clickRoom(e.clientX, e.clientY)
     wake()
   }
-  c.onpointercancel = () => {
-    down = null
-    walk = [0, 0]
-    $('stick').hidden = true
+  c.onpointercancel = c.onlostpointercapture = (e) => {
+    if (down?.id === e.pointerId || stick?.id === e.pointerId) resetInput()
   }
   c.onwheel = (e) => {
-    if (enabled && !handOff) {
-      let d = clamp(e.deltaY * 0.003, -0.44, 0.44)
-      shift(Math.sin(yaw) * d, Math.cos(yaw) * d)
+    if (enabled && !handOff && !e.ctrlKey) {
+      cancelTravel()
+      let d = clamp(e.deltaY * 0.008, -2.7, 2.7)
+      vx = Math.sin(yaw) * d * 4
+      vz = Math.cos(yaw) * d * 4
       wake()
     }
   }
@@ -1235,18 +1330,29 @@ export function world(callback) {
     if (e.target.tagName === 'INPUT' || !enabled || handOff || e.ctrlKey || e.metaKey || e.altKey) return
     let k = e.key.toLowerCase()
     if (k === 'e') {
+      if (e.repeat) return
       let o = hit(innerWidth / 2, innerHeight / 2)
       if (o) activate(o)
       else fn('catalog', current)
       return
     }
+    if (!['a', 'q', 's', 'w', 'z', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) return
+    if (e.repeat && !keys.has(k)) return
+    e.preventDefault()
+    if (!raf) last = performance.now()
     keys.add(k)
     wake()
   })
   addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()))
-  addEventListener('blur', () => {
-    keys.clear()
-    walk = [0, 0]
+  function unfocus() {
+    resumeLook = false
+    release()
+  }
+  addEventListener('blur', unfocus)
+  screen.orientation?.addEventListener('change', resetInput)
+  addEventListener('pagehide', unfocus)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) unfocus()
   })
 }
 export const roomId = () => current

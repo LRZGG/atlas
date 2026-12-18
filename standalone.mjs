@@ -8,6 +8,15 @@ const read = (p) => fs.readFileSync(p, 'utf8'),
 const embed = (s) => s.replace(/url\(\.\.\/fonts\/([\w-]+\.woff2)\)/g, font)
 let js = buildSync({ entryPoints: [dir + 'app.js'], bundle: true, minify: true, write: false }).outputFiles[0]
   .text
+const audio = Object.fromEntries(
+  fs
+    .readdirSync(dir + 'audio')
+    .filter((n) => n.endsWith('.mp3'))
+    .map((n) => [
+      'audio/' + n,
+      'data:audio/mpeg;base64,' + fs.readFileSync(dir + 'audio/' + n).toString('base64'),
+    ]),
+)
 let page = read(dir + 'index.html')
   .replace(
     '<link rel="stylesheet" href="style.css">',
@@ -15,8 +24,18 @@ let page = read(dir + 'index.html')
   )
   .replace(
     /<script src="data.js".*?<\/script><script type="module".*?<\/script>/,
-    () => '<script>' + (embed(read(dir + 'data.js')) + js).replace(/<\/script/gi, '<\\/script') + '</script>',
+    () =>
+      '<script>window.obsAudio=' +
+      JSON.stringify(audio) +
+      ';' +
+      (embed(read(dir + 'data.js')) + js).replace(/<\/script/gi, '<\\/script') +
+      '</script>',
   )
-for (let l of ['labo/vendor/LICENSE-three.txt', 'fonts/OFL-archivo-narrow.txt', 'fonts/OFL-im-fell.txt'])
+for (let l of [
+  'observatoire/audio/CREDITS.md',
+  'labo/vendor/LICENSE-three.txt',
+  'fonts/OFL-archivo-narrow.txt',
+  'fonts/OFL-im-fell.txt',
+])
   page += '\n<!--' + read('docs/' + l) + '-->'
 fs.writeFileSync(process.argv[2] || 'Observatoire.html', page)
