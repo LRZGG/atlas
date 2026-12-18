@@ -29,7 +29,7 @@ let page = read(dir + 'index.html')
     () => '<style>' + embed(read(dir + 'style.css')) + '</style>',
   )
   .replace(
-    /<script src="data.js".*?<\/script><script type="module".*?<\/script>/,
+    /<script src="data\.js(?:\?[^"]*)?".*?<\/script><script type="module".*?<\/script>/,
     () =>
       '<script>window.obsAudio=' +
       JSON.stringify(audio) +

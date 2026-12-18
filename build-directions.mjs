@@ -192,7 +192,7 @@ const DATA = {
 // The map is output as three pages for GitHub Pages: the root, which detects the browser language (English by default), then /fr/ and /en/ which fix it
 // (a shared link keeps its language, and each page declares its language for search engines). The envelope-free fragment serves as a preview.
 // The comparison page of the three directions keeps the old data shape (French names).
-const BASE = process.env.BASE || 'https://lorenzo1208.github.io/atlas';
+const BASE = process.env.BASE || 'https://unknownpedia.org';
 const esc = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const STYLE = '<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>';
 function head(lang, path, forced) {
@@ -205,11 +205,11 @@ writeFileSync('docs/forecasts.json', JSON.stringify(Object.fromEntries(IA.filter
 const titre = lang => carte.replace(/<title>[^<]*<\/title>/, `<title>${esc(DATA.TXT[lang].titre)}</title>`);
 const LEG = { ...DATA, D: DATA.D.map(d => d.fr), F: DATA.F.map(f => ({ n: f.nn.fr, d: f.d })) };
 const dirs = readFileSync('directions.tpl.html', 'utf8').replace('/*DATA*/null', () => JSON.stringify(LEG));
-for (const d of ['docs', 'docs/fr', 'docs/en']) mkdirSync(d, { recursive: true });
+for (const d of ['docs', 'docs/atlas', 'docs/fr', 'docs/en']) mkdirSync(d, { recursive: true });
 writeFileSync('carte-de-l-inconnu.html', titre('en'));
 writeFileSync('directions.html', dirs);
 writeFileSync('docs/directions.html', '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' + STYLE + dirs);
-writeFileSync('docs/index.html', head('en', '/', false) + titre('en'));
+writeFileSync('docs/atlas/index.html', head('en', '/atlas/', false) + titre('en').trimEnd() + '\n');
 writeFileSync('docs/fr/index.html', head('fr', '/fr/', true) + titre('fr'));
 writeFileSync('docs/en/index.html', head('en', '/en/', true) + titre('en'));
 // One HTML page per question and per language: readable without JavaScript, with its address, description and provenance. Questions without a fiche get a short page.
@@ -320,8 +320,8 @@ for (const lang of ['fr', 'en']) for (const q of Q) {
   }
 }
 writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
-writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/fr/', '/en/', ...PAGES].map(p => `  <url><loc>${BASE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/atlas/', '/fr/', '/en/', ...PAGES].map(p => `  <url><loc>${BASE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`plafond ${cap} articles, ${links.length} liens gardés, ${T.length / 5} sujets placés, ${Q.filter(q => !q.adv).length} questions, ${Q.filter(q => q.adv).length} advances`);
 
-// Keep the optional 3D edition aligned with the published map.
-if (existsSync('docs/observatoire/index.html')) await import('./build-observatory.mjs');
+// Generate the homepage from the Observatory once the 2D map is ready.
+await import('./build-observatory.mjs');

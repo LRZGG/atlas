@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
 const read = (p) => fs.readFileSync(p, 'utf8')
-const source = read('docs/index.html')
+const source = read('docs/atlas/index.html')
 const match = source.match(/const DATA = (.+);\r?\n/)
 if (!match) throw Error('Build the atlas first')
 const d = JSON.parse(match[1]),
@@ -73,7 +73,7 @@ let plate = source
   .replace(
     'applyLang(); resize(); openHash();',
     `applyLang(); resize(); window.navigateObs = (kind,item) => {
- if(kind==='q')openQ(item);else if(kind==='t')openT(item);else if(kind==='s'||kind==='f')sGoObs(kind,item);else if(kind==='claims')openClaims(item);else if(kind==='daily')openDaily('daily');else if(kind==='stats'||kind==='pr')openStats(kind==='pr'?'pr':'y');
+ if(kind==='submit')openSubmit('question');else if(kind==='q')openQ(item);else if(kind==='t')openT(item);else if(kind==='s'||kind==='f')sGoObs(kind,item);else if(kind==='claims')openClaims(item);else if(kind==='daily')openDaily('daily');else if(kind==='stats'||kind==='pr')openStats(kind==='pr'?'pr':'y');
  };function sGoObs(k,i){let p=k==='f'?FC[i]:S[i];flyTo(p.x,p.y,3)}`,
   )
   .replaceAll('url(/fonts/', 'url(../fonts/')
@@ -84,3 +84,19 @@ fs.writeFileSync(
   'docs/observatoire/data.js',
   'window.library=' + JSON.stringify(d) + ';\nwindow.plate=' + JSON.stringify(plate) + ';\n',
 )
+
+// Serve the same application at both URLs. Resolve scripts, the import map,
+// audio, and install icons from the original directory on the homepage.
+const home = read('docs/observatoire/index.html').replace(
+  '<meta charset="utf-8">',
+  `<meta charset="utf-8"><base href="./observatoire/">
+<meta name="description" content="Explore les grandes questions de la science dans la bibliothèque 3D d’Unknownpedia.">
+<link rel="canonical" href="https://unknownpedia.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unknownpedia • L’Observatoire">
+<meta property="og:description" content="Explore les grandes questions de la science dans la bibliothèque 3D d’Unknownpedia.">
+<meta property="og:url" content="https://unknownpedia.org/">
+<meta property="og:image" content="https://unknownpedia.org/partage/carte.png">
+<meta name="twitter:card" content="summary_large_image">`,
+)
+fs.writeFileSync('docs/index.html', home)

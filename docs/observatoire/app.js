@@ -450,7 +450,7 @@ function read(id, txt, anchor) {
   pause(true)
   $('ui').inert = true
   try {
-    history.replaceState(null, '', '#' + id)
+    history.replaceState(null, '', location.href.split('#')[0] + '#' + id)
   } catch {}
   readBook(
     b,
@@ -922,6 +922,9 @@ function help() {
           'Sources • Unknownpedia, OpenAlex, Wikipedia and Wikidata. AI drafts without expert review unless noted. Folklore is presented separately.',
         ),
       ) +
+      '<a target="_blank" rel="noopener" href="https://unknownpedia.org/atlas/">' +
+      tr('Atlas 2D', '2D atlas') +
+      '</a> · ' +
       '<a target="_blank" rel="noopener" href="https://github.com/LRZGG/atlas/blob/main/METHOD.md">' +
       tr('Méthode', 'Methods') +
       '</a> · <a target="_blank" rel="noopener" href="https://github.com/LRZGG/atlas/blob/main/LICENSES.md">Licences</a>',
@@ -1005,6 +1008,7 @@ async function boot() {
     plate(
       { defi: 'daily', annonces: 'claims', statistiques: 'stats', priorites: 'pr', priorities: 'pr' }[h] || h,
     )
+  else if (h === 'proposer' || h === 'submit') plate('submit')
   else if (h.startsWith('claim=')) plate('claims', h.slice(6))
   else if (!fallback && mobile.enabled()) mobile.welcome()
   else if (!fallback && !get('intro', false)) {

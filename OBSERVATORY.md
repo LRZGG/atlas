@@ -1,6 +1,6 @@
 # The Observatory
 
-The preview lives at /observatoire/ under the existing docs root. The current public homepage, language routes and permanent article URLs remain available. No account is necessary.
+The Observatory is the homepage at / and is also available at /observatoire/. The original interactive map lives at /atlas/. The language routes and permanent article URLs remain available. No account is necessary.
 
 ## Run locally
 
@@ -10,11 +10,11 @@ Use Node 24 for the checks. The committed website can be served directly.
 python -m http.server 8349 --bind 127.0.0.1 --directory docs
 ```
 
-Open http://127.0.0.1:8349/observatoire/?lang=fr or try /observatoire/?lang=en#wow-e.
+Open http://127.0.0.1:8349/?lang=fr or try /observatoire/?lang=en#wow-e.
 
 ## Data and build
 
-The repository's normal build-directions.mjs build also refreshes the 3D catalogue. To refresh just the preview from an already built docs/index.html and labo-data.json, use the commands below.
+The repository's normal build-directions.mjs build also refreshes the 3D catalogue. To refresh the homepage and catalogue from docs/observatoire/index.html, an already built docs/atlas/index.html and labo-data.json, use the commands below.
 
 ```sh
 node build-observatory.mjs
