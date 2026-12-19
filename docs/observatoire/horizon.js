@@ -2,7 +2,10 @@ import { T, pi, rng } from './common.js'
 
 // The sky moves with the eye, the terrain stays in world coordinates.
 // All windows share the same horizon, even at the joins between bays.
-export function night(scene) {
+export function night(scene, outer = 20) {
+  // Leave the distant skyline fixed. Move the lower slopes and tree line
+  // out with the walls so they cannot intrude into the transparent well.
+  const expansion = Math.max(0, outer - 20)
   const rand = rng(8702),
     sky = new T.Group()
   scene.add(sky)
@@ -90,42 +93,135 @@ export function night(scene) {
     vertices = [],
     colors = [],
     indices = []
-  // Ridged, irregular slopes in three depth bands, with snow on the high flanks.
-  for (let [layer, radius] of [144, 78, 35].entries()) {
-    let count = 768,
-      rows = 9,
-      start = vertices.length / 3
-    let tint = new T.Color([0x36557c, 0x1b3555, 0x0b1c34][layer])
-    let peaks = Array.from({ length: count }, (_, j) => {
-      let a = (2 * pi * j) / count
-      let ridge =
-        0.037 * Math.abs(Math.sin(13 * a + layer + 0.4)) +
-        0.022 * Math.abs(Math.sin(29 * a + 0.63)) +
-        0.009 * Math.sin(61 * a + layer) +
-        0.006 * Math.sin(123 * a) +
-        0.012 * rand()
-      return ridge + [0.021, -0.012, -0.061][layer]
+  // Each ridge has its own valley line. The foreground meets a continuous
+  // cloud deck below the observatory, including directly under the viewer.
+  const count = 640,
+    rows = 16
+  const stone = new T.Color(),
+    snow = new T.Color(0xacc5da)
+  for (const [layer, radius] of [144, 81, 40].entries()) {
+    const start = vertices.length / 3
+    const tint = new T.Color([0x405e81, 0x243f61, 0x0d253f][layer])
+    const offset = rand() * 6.28
+    const profile = Array.from({ length: count }, (_, j) => {
+      const a = (j * 2 * pi) / count + offset
+      return (
+        [0.037, 0.003, -0.062][layer] +
+        0.024 * Math.sin(5 * a) +
+        0.019 * Math.sin(9 * a + 2) +
+        0.015 * Math.sin(17 * a) +
+        0.018 * Math.abs(Math.sin(29 * a)) +
+        0.009 * Math.sin(47 * a) +
+        0.004 * Math.sin(83 * a + 0.7) +
+        0.008 * (rand() - 0.5)
+      )
     })
     for (let k = 0; k <= rows; k++) {
-      let t = k / rows
+      const t = k / rows
       for (let j = 0; j < count; j++) {
-        let a = (2 * pi * j) / count + 0.022 * t * Math.sin(j / 9 + layer)
-        let r = radius * (1 - 0.42 * t + 0.032 * rand())
-        let elevation = peaks[j] - t * 0.25 + 0.016 * rand()
-        vertices.push(r * Math.sin(a), 1.6 + radius * elevation, -r * Math.cos(a))
-        let c = tint.clone().multiplyScalar(0.8 + 0.34 * Math.sin(j * 0.45) + 0.29 * rand())
-        if (!layer && elevation > 0.072 + rand() * 0.02) c.lerp(new T.Color(0x9ab8cf), rand() * 0.69)
-        colors.push(c.r, c.g, c.b)
+        const a = (2 * pi * j) / count
+        const flank = a + offset
+        const fold =
+          Math.sin(21 * flank + 3 * t) +
+          0.47 * Math.sin(43 * flank - 2 * t) +
+          0.18 * Math.sin(81 * flank + 4 * t)
+        const r =
+          (expansion * layer) / 2 + radius * (1 - 0.66 * t + 0.06 * Math.sin(6 * flank + t) + 0.028 * fold)
+        const crest = 1.6 + radius * profile[j]
+        const y = crest * (1 - t) + (-13 - layer) * t + radius * 0.025 * Math.sin(pi * t) * fold
+        vertices.push(r * Math.sin(a), y, -r * Math.cos(a))
+        const grade = profile[j] - profile[(j + count - 1) % count]
+        const value =
+          0.84 + 0.16 * Math.cos(21 * flank + 3 * t) + 0.12 * Math.sin(43 * flank - 2 * t) + 0.06 * rand()
+        stone.copy(tint).multiplyScalar(value)
+        const frost = Math.min(1, Math.max(0, (y / radius - 0.048 + 0.007 * fold) * 22))
+        stone.lerp(snow, frost * (grade > 0 ? 0.66 : 0.24))
+        colors.push(stone.r, stone.g, stone.b)
         if (k === rows) continue
-        let n = start + k * count + j,
+        const n = start + k * count + j,
           m = start + k * count + ((j + 1) % count)
         indices.push(n, m, n + count, m, m + count, n + count)
+      }
+    }
+  }
+  // Below the snow line, two wooded shoulders overlap the valley mist.
+  // The tree tips and the slopes share the same world-space haze.
+  for (const [layer, radius] of [28, 19].entries()) {
+    const n = 900
+    const start = vertices.length / 3
+    for (let j = 0; j < n; j++) {
+      const a = (j * 2 * pi) / n,
+        phase = a + layer * 1.3
+      const r = expansion + radius + 1.6 * Math.cos(4 * phase) + 0.55 * Math.cos(11 * phase)
+      const crest =
+        -2.9 -
+        layer * 1.75 +
+        1.32 * Math.sin(5 * phase) +
+        0.5 * Math.sin(12 * phase) +
+        0.15 * Math.sin(31 * phase)
+      const x = r * Math.sin(a),
+        z = -r * Math.cos(a)
+      vertices.push(x, crest, z, x * 0.76, -12, z * 0.76)
+      colors.push(0.002, 0.009, 0.023, 0.005, 0.012, 0.02)
+      const i = start + 2 * j,
+        next = start + 2 * ((j + 1) % n)
+      indices.push(i, next, i + 1, i + 1, next, next + 1)
+    }
+    for (let j = 0; j < n; j++) {
+      const a = (j * 2 * pi) / n,
+        k = 3 * (start + j * 2)
+      const x = vertices[k],
+        y = vertices[k + 1] - 0.14,
+        z = vertices[k + 2]
+      const h = 0.29 + rand() ** 2 * 0.77,
+        w = h * 0.21
+      for (let b = 0; b < 3; b++) {
+        const tip = vertices.length / 3
+        const dx = w * (1 - 0.18 * b) * Math.cos(a),
+          dz = w * (1 - 0.18 * b) * Math.sin(a)
+        const foot = y + b * h * 0.24
+        vertices.push(x - dx, foot, z - dz, x + dx, foot, z + dz, x, foot + h * 0.55, z)
+        for (let l = 0; l < 3; l++) colors.push(0.002, 0.009, 0.023)
+        indices.push(tip, tip + 1, tip + 2)
       }
     }
   }
   geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3))
   geo.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
   geo.setIndex(indices)
-  scene.add(new T.Mesh(geo, new T.MeshBasicMaterial({ side: T.DoubleSide, vertexColors: true, fog: false })))
+  const mist = new T.ShaderMaterial({
+    side: T.DoubleSide,
+    vertexColors: true,
+    vertexShader: `
+      varying vec3 p,rock;
+      void main(){
+        p=(modelMatrix*vec4(position,1.)).xyz;
+        rock=color;
+        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+      }`,
+    fragmentShader: `
+      varying vec3 p,rock;
+      void main(){
+        vec2 uv=p.xz*.19;
+        float vapor=.5+.23*sin(uv.x+.64*sin(uv.y*1.6))+.17*cos(uv.y+.6*sin(uv.x*2.))+.1*sin(uv.x*3.+uv.y);
+        float depth=distance(cameraPosition,p);
+        float floorFog=1.-smoothstep(-10.,-1.,p.y);
+        float fog=mix(floorFog*.52,floorFog,max(smoothstep(8.,36.,depth),1.-smoothstep(-10.,-6.,p.y)));
+        fog+=.34*exp(-abs(p.y+3.4+1.9*vapor)*1.3)*smoothstep(8.,25.,depth);
+        fog=clamp(fog,0.,1.);
+        vec3 cloud=mix(vec3(.033,.066,.123),vec3(.105,.175,.273),vapor);
+        vec3 c=mix(rock,cloud,fog);
+        c=mix(c,vec3(.09,.16,.28),.3*smoothstep(18.,154.,depth));
+        gl_FragColor=vec4(c,1.);
+        #include <colorspace_fragment>
+      }`,
+  })
+  scene.add(new T.Mesh(geo, mist))
+  const valley = new T.PlaneGeometry(200, 200)
+  valley.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(12), 3))
+  const deck = new T.Mesh(valley, mist)
+  deck.rotation.x = -pi / 2
+  deck.position.y = -10.2
+  scene.add(deck)
   return sky
 }

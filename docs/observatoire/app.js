@@ -1,9 +1,22 @@
+import { exhibit, experiments } from './phenomena.js'
 import { displayControls } from './display.js'
 import { mobileControls } from './mobile.js'
 import { openAtlas } from './atlas.js'
 import { $, get, set, D, tr, loc, esc, lang, audioButton, toggleMusic, sound, reduce } from './common.js'
-import { world, travel, pause, roomId, performanceMode } from './world.js'
-import { readBook } from './book.js'
+import { regions, questions, engraving, placement, palette, domainOf } from './regions.js'
+import { plans } from './galleries.js'
+import {
+  hallPlan,
+  changeHall,
+  canApproach,
+  approach,
+  world,
+  travel,
+  pause,
+  roomId,
+  performanceMode,
+} from './world.js'
+import { readBook, renderSections } from './book.js'
 import { books, byId, rooms, instruments, norm, index, forRoom } from './catalog.js'
 const dlg = $('panel'),
   out = $('content'),
@@ -42,6 +55,7 @@ const line = (...a) => '<div class="line">' + a.join('') + '</div>'
 const head = (x) => '<h1>' + esc(x) + '</h1>',
   sub = (x) => '<p class="sub">' + esc(x) + '</p>'
 function notify(s, duration = 2900) {
+  $('toast').classList.remove('hallSize')
   clearTimeout(toastId)
   $('toast').textContent = s
   toastId = setTimeout(() => ($('toast').textContent = ''), duration)
@@ -89,8 +103,8 @@ function places() {
     head(tr('Les huit salles', 'Eight rooms')) +
       sub(
         tr(
-          'Choisis une destination ou marche vers une porte dans la rotonde.',
-          'Choose a room or walk to a door in the rotunda.',
+          'Choisis une destination ou marche vers une porte dans la salle « La Carte ».',
+          'Choose a room or walk to a door in The Map room.',
         ),
       ) +
       '<div class="grid">' +
@@ -121,6 +135,7 @@ function showCatalog(id = 0) {
       '" placeholder="' +
       tr('Matière noire, conscience, Kraken…', 'Dark matter, consciousness, Kraken…') +
       '">' +
+      button('textMap', 0, mapText) +
       '<div class="line"><select id="category" aria-label="' +
       tr('Salle', 'Room') +
       '">' +
@@ -346,7 +361,7 @@ function field(i) {
     loc(D.D[D.F[i].d]),
     head(loc(D.F[i].nn)) +
       line(
-        button('showField', i, tr('Voir le relief', 'View map')),
+        button('showField', i, tr('Voir la carte', 'View map')),
         button('fields', D.F[i].d, tr('← Disciplines', '← Fields')),
       ) +
       '<div class="grid">' +
@@ -443,30 +458,39 @@ $('return').onclick = () => {
   frame.removeAttribute('srcdoc')
   pause(false)
 }
+function setReadingLink(id = '') {
+  try {
+    history.replaceState(null, '', location.href.split('#')[0] + (id ? '#' + id : ''))
+  } catch {}
+}
 function read(id, txt, anchor) {
+  discovery.hidden = true
   let b = byId(id)
   if (!b) return
   if (dlg.open) dlg.close()
   pause(true)
   $('ui').inert = true
-  try {
-    history.replaceState(null, '', location.href.split('#')[0] + '#' + id)
-  } catch {}
+  setReadingLink(id)
   readBook(
     b,
     (k) => {
       if (k === 'leave') {
         $('ui').inert = false
         pause(false)
-        try {
-          history.replaceState(null, '', location.href.split('#')[0])
-        } catch {}
+        setReadingLink()
         if (fallback) showCatalog()
       }
     },
     txt || fallback,
     anchor,
   )
+  const link = document.createElement('button')
+  link.textContent = mapText
+  link.onclick = () => {
+    $('back').click()
+    textMap()
+  }
+  $('plain').prepend(link)
 }
 // Each table offers a different way into the same referenced records.
 function instrument(i, choice = 0) {
@@ -527,8 +551,8 @@ function instrument(i, choice = 0) {
       ) +
       sub(
         tr(
-          'Une même question peut relever de plusieurs disciplines. Le relief mesure le nombre de publications.',
-          'Questions may span fields. Height represents publication counts.',
+          'Une même question peut relever de plusieurs disciplines. Sur le plan détaillé, la hauteur indique le volume de publications.',
+          'Questions may span fields. On the detailed map, height shows publication volume.',
         ),
       ) +
       list(matches)
@@ -705,11 +729,199 @@ function investigation(n = 0) {
       sub(tr('Brouillon IA • sans relecture experte', 'AI draft • no expert review')),
   )
 }
-function dispatch(k, id) {
+$('exhibitTag').textContent = tr('Illustration 3D', '3D illustration')
+const swatch = (i) => '<i aria-hidden="true" style="--ink:' + palette[i] + '"></i>'
+$('sprint').textContent = tr('Sprint', 'Sprint')
+$('jump').textContent = tr('Sauter', 'Jump')
+const mapText = tr('Carte en texte', 'Text map')
+function textMap() {
+  const lists = regions
+    .map(
+      ({ name }, i) =>
+        '<details><summary>' +
+        swatch(i) +
+        name +
+        ' · ' +
+        questions[i].length +
+        '</summary>' +
+        (!fallback && roomId() === 0
+          ? line(
+              mobile.enabled() && canApproach()
+                ? button('visitRegion', i, tr('Voir cette région', 'View this region'))
+                : '',
+              button('surprise', i, tr('Surprenez-moi', 'Surprise me')),
+            )
+          : '') +
+        '<div class="list">' +
+        questions[i].map((q) => button('text', q.id, esc(loc(q.qq)))).join('') +
+        '</div></details>',
+    )
+    .join('')
+  panel(
+    mapText,
+    head(rooms[0]) +
+      sub(engraving + ' ' + placement) +
+      (fallback
+        ? ''
+        : head(tr('Illustrations 3D', '3D illustrations')) +
+          line(...experiments.map((id) => button('record', id, '✧ ' + esc(byId(id).title))))) +
+      '<div class="regionList">' +
+      lists +
+      '</div>' +
+      line(button('catalog', 0, tr('Catalogue', 'Catalogue')), button('adv', 0, tr('Avancées', 'Advances'))),
+  )
+}
+const discovery = $('discovery')
+function discover(i) {
+  const area = regions[i]
+  discovery.dataset.region = i
+  discovery.innerHTML =
+    '<header><strong>' +
+    swatch(i) +
+    esc(area.name) +
+    '</strong>' +
+    button('dismissMap', 0, tr('Fermer', 'Close')) +
+    '</header>' +
+    area.picks
+      .map((id, j) => button('record', id, '<kbd>' + (j + 1) + '</kbd>' + esc(byId(id).title)))
+      .join('') +
+    line(button('surprise', i, '<kbd>4</kbd>' + tr('Surprenez-moi', 'Surprise me')))
+  discovery.hidden = false
+}
+
+// Map pins reveal records in place. Only physical volumes use the 3D reader.
+const record = $('record'),
+  article = $('recordBody')
+let closeExhibit
+function showRecord(id, point) {
+  const b = byId(id),
+    q = D.Q[b.i]
+  const region = point?.region ?? domainOf(q.subs[0])
+  if (dlg.open) dlg.close()
+  discovery.hidden = true
+  pause(true)
+  document.body.classList.add('inspecting')
+  record.style.setProperty('--origin-x', (point?.sx ?? innerWidth / 2) - innerWidth / 2 + 'px')
+  record.style.setProperty('--origin-y', (point?.sy ?? innerHeight / 2) - innerHeight / 2 + 'px')
+  record.classList.toggle('advance', !!q.adv)
+  $('recordMark').textContent = q.adv ? '!' : '?'
+  $('recordType').innerHTML = swatch(region) + esc(regions[region].name)
+  $('recordClose').setAttribute('aria-label', tr('Retour à la carte', 'Back to the map'))
+  const status = q.k || q.adv ? b.status : b.status.replace(b.kind, tr('Question ouverte', 'Open question'))
+  article.innerHTML =
+    '<div class="recordMeta">' + esc(status) + '</div><h1 id="recordTitle">' + esc(b.title) + '</h1>'
+  renderSections(article, b, 'map-')
+  const save = $('recordSave')
+  function saved() {
+    save.textContent = pin(b) ? tr('★ Suivi', '★ Saved') : tr('☆ Suivre', '☆ Save')
+    save.setAttribute('aria-pressed', String(pin(b)))
+  }
+  save.onclick = () => {
+    set('pin:' + id, !pin(b))
+    saved()
+  }
+  saved()
+  $('recordRefs').textContent = tr('Sources ↓', 'Sources ↓')
+  record.showModal()
+  closeExhibit = exhibit(id, article)
+  setReadingLink(id)
+  article.scrollTop = 0
+  article.focus({ preventScroll: true })
+}
+function closeRecord() {
+  if (!record.open) return
+  closeExhibit?.()
+  closeExhibit = null
+  record.close()
+  setReadingLink()
+  document.body.classList.remove('inspecting')
+  pause(false)
+}
+$('recordRefs').onclick = () => {
+  const sources = $('map-citations')
+  sources.tabIndex = -1
+  sources.focus({ preventScroll: true })
+  sources.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'instant' : 'smooth' })
+}
+$('recordClose').onclick = closeRecord
+record.oncancel = (e) => {
+  e.preventDefault()
+  closeRecord()
+}
+record.oncontextmenu = (e) => {
+  if (e.target.closest('a')) return
+  e.preventDefault()
+  closeRecord()
+}
+record.onclick = (e) => {
+  if (e.target !== record) return
+  const b = record.getBoundingClientRect()
+  if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) closeRecord()
+}
+$('textMap').textContent = mapText
+$('textMap').onclick = textMap
+
+function dispatch(k, id, point) {
   let n = Number(id)
   switch (k) {
+    case 'hallSize': {
+      const next = plans[n]
+      if (!next || !changeHall(next)) return
+      notify(
+        n +
+          1 +
+          tr(' · Salle Ø ', ' · Hall Ø ') +
+          next.diameter +
+          tr(' m / Carte Ø ', ' m / Map Ø ') +
+          next.disc.toLocaleString(lang) +
+          ' m',
+        1500,
+      )
+      $('toast').classList.add('hallSize')
+      break
+    }
     case 'instrument':
       instrument(...String(id).split('-').map(Number))
+      break
+    case 'record':
+      showRecord(id, point)
+      break
+    case 'textMap':
+      textMap()
+      break
+    case 'sight':
+      $('sight').hidden = n < 0
+      if (n >= 0) $('sight').textContent = regions[n].name
+      $('pinPreview').style.setProperty('--tone', palette[n] || '#e4bd7a')
+      break
+    case 'visitRegion':
+      hide()
+      approach(n, () => {
+        discover(n)
+        discovery.querySelector('button').focus()
+      })
+      break
+    case 'region':
+      if (!discovery.hidden && +discovery.dataset.region === n) discovery.hidden = true
+      else discover(n)
+      break
+    case 'dismissMap':
+      discovery.hidden = true
+      break
+    case 'surprise': {
+      const pool = questions[n]
+      showRecord(pool[Math.floor(Math.random() * pool.length)].id)
+      break
+    }
+    case 'crank':
+      $('years').classList.add('visible')
+      if (!document.pointerLockElement && !mobile.enabled()) $('year').focus({ preventScroll: true })
+      notify(
+        tr(
+          'Maintiens le clic sur la poignée en bois et suis son cercle.',
+          'Hold the wooden grip and trace its circle.',
+        ),
+      )
       break
     case 'rooms':
       places()
@@ -870,11 +1082,19 @@ function help() {
   panel(
     tr('Mode d’emploi', 'Visitor guide'),
     head(tr('Visiter l’Observatoire', 'Visiting the Observatory')) +
+      sub(
+        tr(
+          'Marche sur le verre pour faire apparaître les repères. Choisis une région ou vise un anneau doré ou un point scintillant pour ouvrir une fiche. Maintiens la poignée et suis son cercle pour changer d’année. Les deux grands anneaux ouvrent des illustrations 3D. La hauteur indique le volume de publications. Emprunte les escaliers ou vise une échelle pour changer d’étage.',
+          'Step onto the glass to reveal the markers. Choose a region or aim at a gold ring or a glimmering point to open its record. Hold the grip and follow its circle to change years. The two large rings open 3D illustrations. Height shows publication volume. Use the stairs or aim at a ladder to change floors.',
+        ) +
+          ' ' +
+          placement,
+      ) +
       (mobile.enabled()
         ? sub(
             tr(
-              'Glisse en bas à gauche pour marcher et à droite pour regarder. Touche un losange doré pour interagir. Dans le menu, ouvre Réglages pour changer l’affichage ou Revoir le guide pour retrouver les gestes.',
-              'Drag at bottom left to walk and on the right to look around. Tap a gold diamond to interact. In the menu, open Settings to change the display or Replay guide to review the gestures.',
+              'Glisse en bas à gauche pour marcher et à droite pour regarder. Touche Sprint pour courir. Touche un losange doré pour interagir. Dans le menu, ouvre Réglages pour changer l’affichage ou Revoir le guide pour retrouver les gestes.',
+              'Drag at bottom left to walk and on the right to look around. Tap Sprint to run. Tap a gold diamond to interact. In the menu, open Settings to change the display or Replay guide to review the gestures.',
             ),
           )
         : sub(
@@ -885,8 +1105,8 @@ function help() {
           ) +
           '<p>' +
           tr(
-            'Clique dans la salle pour capturer la souris. Vise et clique ou appuie sur E pour interagir. Échap libère la souris. Marche avec ZQSD, WASD ou les flèches. Maj + clic au sol lance un trajet.',
-            'Click the room to capture the mouse. Aim and click or press E. Escape releases the mouse. Walk with WASD, ZQSD or arrows. Shift-click the floor to walk there.',
+            'Clique dans la salle pour capturer la souris. Vise et clique ou appuie sur E pour interagir. Échap met la visite en pause. Marche avec ZQSD ou les flèches. Maintiens Maj pour sprinter. Espace pour sauter.',
+            'Click the room to capture the mouse. Aim and click or press E. Escape pauses the visit. Walk with WASD or arrows. Hold Shift to sprint. Press Space to jump.',
           ) +
           '</p>') +
       '<p>' +
@@ -896,19 +1116,19 @@ function help() {
             'Tap a book on a stand. Drag a page corner or use the arrows. Tap Return to go back.',
           )
         : tr(
-            'Prends un livre sur un pupitre. Tire un coin vers la page opposée ou utilise les flèches. Échap pour ranger.',
-            'Take a book from a stand. Pull a corner across or use the arrow keys. Escape to put it back.',
+            'Prends un livre sur un pupitre. Tire un coin vers la page opposée ou utilise les flèches. Clic droit pour ranger immédiatement.',
+            'Take a book from a stand. Pull a corner across or use the arrow keys. Right-click to put it back immediately.',
           )) +
       '</p>' +
       sub(
         mobile.enabled()
           ? tr(
-              'Le relief représente les publications, pas le degré de certitude.',
-              'Relief measures publications, not certainty.',
+              'La hauteur du relief représente les publications, pas le degré de certitude.',
+              'Height represents publications, not certainty.',
             )
           : tr(
-              'L ouvre le catalogue, M la carte, F la lampe, C le carnet. Le relief représente les publications, pas le degré de certitude.',
-              'L opens search, M the map, F the light, C the notebook. Relief measures publications, not certainty.',
+              'Compare les tailles de la salle avec les touches 1 à 5. La taille 2 est celle par défaut. Après un clic sur une région, les touches 1 à 4 choisissent une fiche. G ouvre la carte en texte, L le catalogue, M la carte, F la lampe, C le carnet. La hauteur du relief représente les publications, pas le degré de certitude.',
+              'Compare hall sizes with 1–5. The default is 2. After clicking a region, keys 1–4 choose a record. G opens the text map, L search, M the map, F the light, C the notebook. Height represents publications, not certainty.',
             ),
       ) +
       line(
@@ -964,9 +1184,19 @@ $('lang').onclick = () => {
 $('help').onclick = help
 $('torch').title = tr('Lampe torche', 'Torch')
 audioButton()
-const mobile = mobileControls(displayControls(notify), pause)
+const mobile = mobileControls(displayControls(notify), pause, hallPlan)
 addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.altKey || e.metaKey || !$('reader').hidden || dlg.open || $('mobile').open) return
+  if (
+    e.ctrlKey ||
+    e.altKey ||
+    e.metaKey ||
+    record.open ||
+    !$('resumeVisit').hidden ||
+    !$('reader').hidden ||
+    dlg.open ||
+    $('mobile').open
+  )
+    return
   if (!$('atlas').hidden) {
     if (e.key === 'Escape') $('exitAtlas').click()
     return
@@ -977,14 +1207,30 @@ addEventListener('keydown', (e) => {
   }
   let k = e.key.toLowerCase()
   if (e.repeat) return
+  const digit = /^Digit[1-5]$/.test(e.code) ? e.code.slice(-1) : k
+  if (!discovery.hidden && /^[1-4]$/.test(digit)) {
+    const choice = discovery.querySelectorAll('[data-do=record],[data-do=surprise]')[Number(digit) - 1]
+    if (choice) dispatch(choice.dataset.do, choice.dataset.id)
+    return
+  }
+  if (!fallback && hallPlan() && /^[1-5]$/.test(digit)) {
+    e.preventDefault()
+    dispatch('hallSize', Number(digit) - 1)
+    return
+  }
   if (k === 'l' || k === '/') {
     e.preventDefault()
     dispatch('catalog', 0)
   }
+  if (k === 'g') textMap()
+  if (k === 'Escape' && !discovery.hidden) {
+    discovery.hidden = true
+    return
+  }
   if (k === 'm') atlas()
   if (k === 'f') $('torch').click()
   if (k === 'c') study()
-  if (k === '?' || (k === 'Escape' && !document.pointerLockElement)) help()
+  if (k === '?') help()
 })
 async function boot() {
   await Promise.all(['20px Fell', '18px Narrow'].map((f) => document.fonts.load(f).catch(() => {})))
@@ -1014,8 +1260,8 @@ async function boot() {
   else if (!fallback && !get('intro', false)) {
     notify(
       tr(
-        'Clic pour entrer • ZQSD pour marcher • Échap pour libérer la souris',
-        'Click to enter • WASD to walk • Esc to release the mouse',
+        'Clique pour entrer • Maj pour sprinter • Espace pour sauter',
+        'Click to enter • Shift to sprint • Space to jump',
       ),
     )
     set('intro', true)

@@ -1,5 +1,7 @@
 import { view } from './display.js'
-import { dial, publications, tableStars } from './atlas.js'
+import { createWell, mapAngle } from './relief.js'
+import { galleries, galleryHeight, ladderDepth, defaultPlan, onGlass, storey, highest } from './galleries.js'
+import { engraving } from './regions.js'
 import { bindings, coverTexture } from './bindings.js'
 import { night } from './horizon.js'
 import {
@@ -211,8 +213,17 @@ function shelf(p, n = 5) {
     B(p, metal, x, 0.36 + n * 0.255, 0.54, 0.016, n * 0.51, 0.014)
   }
 }
+// Reuse the same canvas textures across floors and size changes.
+const textures = new Map()
+function texture(key, create) {
+  if (!textures.has(key)) textures.set(key, create())
+  return textures.get(key)
+}
 function volume(p, x, y, z, b, scale = 1, show = false) {
-  let m = mat(0xffffff, coverTexture(b, show ? 520 : 280))
+  const m = mat(
+    0xffffff,
+    texture('cover:' + b.id + ':' + show, () => coverTexture(b, show ? 520 : 280)),
+  )
   // One mesh per selectable book. Extrude around the rounded binding,
   // recess the page block between the two slightly overhanging boards.
   let edge = [
@@ -299,106 +310,242 @@ function portal(p, i) {
   target(door, 'room', i, rooms[i], 1.28, false)
   plaque(p, 0, 2.65, 0.43, rooms[i], 2, 0.33)
 }
-function floorMat() {
-  return mat(
-    0xffffff,
-    tex(1536, 1536, (g, w, h) => {
-      g.fillStyle = '#281813'
-      g.fillRect(0, 0, w, h)
-      for (let j = 0; j < 36; j++)
-        for (let i = -1; i < 8; i++) {
-          let x = i * 219 + (j % 3) * 73,
-            y = j * 43
-          g.fillStyle = 'hsl(' + (current === 5 ? 205 : 24) + ' 28% ' + (18 + rnd() * 13) + '%)'
-          g.fillRect(x + 1, y + 1, 217, 41)
-          for (let k = 0; k < 37; k++) {
-            g.fillStyle = rnd() > 0.5 ? '#ffcd7a0e' : '#07020419'
-            g.fillRect(x + rnd() * 40, y + 1 + rnd() * 40, 135 + rnd() * 40, 1)
-          }
+function floorTexture() {
+  return tex(1536, 1536, (g, w, h) => {
+    g.fillStyle = '#281813'
+    g.fillRect(0, 0, w, h)
+    for (let j = 0; j < 36; j++)
+      for (let i = -1; i < 8; i++) {
+        let x = i * 219 + (j % 3) * 73,
+          y = j * 43
+        g.fillStyle = 'hsl(' + (current === 5 ? 205 : 24) + ' 28% ' + (18 + rnd() * 13) + '%)'
+        g.fillRect(x + 1, y + 1, 217, 41)
+        for (let k = 0; k < 37; k++) {
+          g.fillStyle = rnd() > 0.5 ? '#ffcd7a0e' : '#07020419'
+          g.fillRect(x + rnd() * 40, y + 1 + rnd() * 40, 135 + rnd() * 40, 1)
         }
-      g.translate(w / 2, h / 2)
-      g.strokeStyle = '#b48b55'
-      g.lineWidth = 3
-      for (let r of [302, 309, 509, 515, 673]) {
-        g.beginPath()
-        g.arc(0, 0, r, 0, 2 * pi)
-        g.stroke()
       }
-      for (let i = 0; i < 12; i++) {
-        g.rotate(pi / 6)
-        g.fillStyle = '#591e19'
-        g.fillRect(-53, 311, 106, 362)
-        g.fillStyle = '#bb9155'
-        for (let x of [-48, 48]) g.fillRect(x, 311, 3, 362)
-        ornament(g, 0, 411, 34, 8)
-      }
-      let a = g.createRadialGradient(0, 0, 150, 0, 0, 740)
-      a.addColorStop(0, '#0009')
-      a.addColorStop(0.35, '#0b000011')
-      a.addColorStop(1, '#090101bd')
-      g.fillStyle = a
-      g.fillRect(-768, -768, w, h)
-      grain(g, w, h, 18)
-    }),
-  )
+    g.translate(w / 2, h / 2)
+    g.strokeStyle = '#b48b55'
+    g.lineWidth = 3
+    for (let r of [302, 309, 509, 515, 673]) {
+      g.beginPath()
+      g.arc(0, 0, r, 0, 2 * pi)
+      g.stroke()
+    }
+    for (let i = 0; i < 12; i++) {
+      g.rotate(pi / 6)
+      g.fillStyle = '#591e19'
+      g.fillRect(-53, 311, 106, 362)
+      g.fillStyle = '#bb9155'
+      for (let x of [-48, 48]) g.fillRect(x, 311, 3, 362)
+      ornament(g, 0, 411, 34, 8)
+    }
+    let a = g.createRadialGradient(0, 0, 150, 0, 0, 740)
+    a.addColorStop(0, '#0009')
+    a.addColorStop(0.35, '#0b000011')
+    a.addColorStop(1, '#090101bd')
+    g.fillStyle = a
+    g.fillRect(-768, -768, w, h)
+    grain(g, w, h, 18)
+  })
 }
-let historyBars, yearTimer
-function yearView() {
-  if (!historyBars || !D.Y) return
-  let y = Number($('year').value)
+let well,
+  crank,
+  grip,
+  handle,
+  yearTimer,
+  crankDrag,
+  sight = -1
+function yearView(tick = false) {
+  if (!well || !D.Y) return
+  const y = Number($('year').value)
   $('yearlabel').textContent =
     tr('Publications · ', 'Publications · ') + (y === 2026 ? tr('Cumul', 'All') : y)
   $('year').setAttribute('aria-valuetext', $('yearlabel').textContent)
-  let g = historyBars,
-    j = 0,
-    m = new T.Matrix4(),
-    v = V(),
-    s = V(),
-    identity = new T.Quaternion()
-  for (let star of tableStars) {
-    let t = publications(star.id, y)
-    let h = t ? Math.min(0.175, 0.003 + 0.122 * Math.pow(t / (y === 2026 ? 820000 : 73000), 0.73)) : 0
-    m.compose(
-      v.set((star.x * 1.945) / 400, 0.979 + h / 2, (star.y * 1.945) / 400),
-      identity,
-      s.set(0.005, h, 0.005),
-    )
-    g.setMatrixAt(j++, m)
-  }
-  g.count = j
-  g.instanceMatrix.needsUpdate = true
+  well.setYear(y)
+  handle.rotation.z = -(y - 1990) * detent
+  if (tick) sound('ratchet')
   wake()
 }
-function hub() {
-  C(sc, woodMat, 0, 0.39, 0, 1.72, 0.78)
-  C(sc, metal, 0, 0.1, 0, 1.84, 0.12)
-  C(sc, woodMat, 0, 0.85, 0, 2.02, 0.16)
-  for (let j = 0; j < 32; j++) {
-    let p = group(sc, 0, 0, 0, (j * pi) / 16)
-    B(p, oldgold, 0, 0.39, 1.714, 0.03, 0.6, 0.03)
-    E(p, metal, 0, 0.85, 2.036, 0.025, 0.025, 0.018)
+let plan = defaultPlan
+export const hallPlan = () => (well ? plan : null)
+export function changeHall(next) {
+  if (!well || motion?.ladder || handOff || crankDrag) return false
+  if (plan === next) return true
+  const previous = plan
+  const { x, z } = cam.position
+  const dist = Math.hypot(x, z)
+  // Keep visitors on the same side of the glass boundary, even at the rim.
+  const onStairs = Math.abs(Math.abs(x) - plan.center) < 1.17 && Math.abs(z) < 6.13
+  const offset =
+    dist <= previous.radius
+      ? (dist * next.radius) / previous.radius
+      : dist < previous.inner
+        ? next.radius +
+          ((dist - previous.radius) * (next.inner - next.radius)) / (previous.inner - previous.radius)
+        : dist + next.inner - previous.inner
+  const factor = offset / (dist || 1)
+  const px = onStairs ? x + Math.sign(x) * (next.center - previous.center) : x * factor
+  const pz = onStairs ? z : z * factor
+  const heading = yaw,
+    tilt = pitch,
+    floor = ground,
+    torchLevel = torch.intensity
+  plan = next
+  build(0, null, true)
+  ground = floor
+  cam.position.y = eye + floor
+  if (allowed(px, pz)) {
+    cam.position.x = px
+    cam.position.z = pz
+  } else {
+    // Posts and landings can change bay when the circumference changes.
+    const safe = plan.inner + 1.5
+    const a = Math.atan2(x, z)
+    cam.position.set(Math.sin(a) * safe, eye + ground, Math.cos(a) * safe)
   }
-  for (let y of [0.73, 0.87, 0.934]) C(sc, metal, 0, y, 0, 2.03, 0.026)
-  let a = mesh(sc, new T.CylinderGeometry(1.945, 1.945, 0.042, 96), mat(0xffffff, dial(), false), 0, 0.957, 0)
-  target(a, 'map', 0, tr('Atlas de la recherche', 'Research atlas'), 0.04)
-  let g = new T.CylinderGeometry(0.82, 1, 1, 5, 2),
-    m = mat(0xffffff, null, false)
-  let colors = []
-  for (let n = 0; n < g.attributes.position.count; n++) {
-    let v = g.attributes.position.getY(n)
-    let l = v > 0 ? 1 : v < 0 ? 0.026 : 0.15
-    colors.push(l, l, l)
+  yaw = heading
+  pitch = tilt
+  torch.intensity = torchLevel
+  $('torch').classList.toggle('active', !!torchLevel)
+  wake()
+  return true
+}
+function hub(resizing) {
+  const { radius, railRadius, gate } = plan
+  well = createWell(sc, plan, resizing)
+  for (const [r, h] of [
+    [radius, 0.02],
+    [railRadius, 0.029],
+  ]) {
+    mesh(sc, new T.TorusGeometry(r, h, 6, 192), metal, 0, 0, 0).rotation.x = pi / 2
   }
-  g.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
-  m.vertexColors = true
-  historyBars = new T.InstancedMesh(g, m, D.T.length / 5)
-  tableStars.forEach(({ domain }, j) =>
-    historyBars.setColorAt(j, new T.Color([0x7addbf, 0xffbc75, 0x8bbdff, 0xf19499][domain])),
+  for (let i = 0; i < 4; i++) {
+    const p = group(sc, 0, 0, 0, (i * pi) / 2)
+    for (const [y, width] of [
+      [0.14, 0.018],
+      [0.62, 0.016],
+      [0.68, 0.041],
+    ]) {
+      const arc = new T.TorusGeometry(railRadius, width, 8, 40, pi / 2 - 2 * gate)
+      arc.rotateZ(gate)
+      mesh(p, arc, y > 0.65 ? woodMat : metal, 0, y, 0).rotation.x = pi / 2
+    }
+    for (let j = 0; j <= 18; j++) {
+      const post = group(p, 0, 0, 0, gate + (j * (pi / 2 - 2 * gate)) / 18)
+      const end = j === 0 || j === 18
+      C(post, oldgold, 0, 0.34, railRadius, end ? 0.047 : 0.018, 0.68)
+      for (const y of [0.12, 0.59, 0.65]) C(post, metal, 0, y, railRadius, 0.046, 0.048)
+      if (end) E(post, metal, 0, 0.724, railRadius, 0.075, 0.082, 0.075)
+    }
+  }
+  const sign = group(sc, 0, 0, 0, -Math.asin(2.17 / railRadius))
+  const plate = mesh(
+    sign,
+    new T.PlaneGeometry(1.31, 0.242),
+    mat(
+      0xffffff,
+      tex(1536, 284, (g, w, h) => {
+        g.fillStyle = '#372215'
+        g.fillRect(0, 0, w, h)
+        g.fillStyle = g.strokeStyle = '#ffdf98'
+        g.lineWidth = 5
+        g.strokeRect(7, 7, w - 14, h - 14)
+        g.textAlign = 'center'
+        g.font = '85px Fell'
+        const [first, second] = engraving.split(', ')
+        g.fillText(first + ',', w / 2, 115, w - 72)
+        g.fillText(second, w / 2, 218, w - 72)
+      }),
+      false,
+    ),
+    0,
+    0.81,
+    railRadius + 0.065,
   )
-  historyBars.frustumCulled = false
-  sc.add(historyBars)
+  plate.rotation.x = -0.46
+  plate.rotation.y = 0.14
+  const mount = group(sc, 1.86, 1.01, Math.sqrt(railRadius ** 2 - 1.86 ** 2), -0.41)
+  C(mount, oldgold, 0, -0.5, 0, 0.068, 1)
+  mount.rotation.x = -0.24
+  mount.scale.setScalar(1.22)
+  crank = mesh(mount, new T.CylinderGeometry(0.24, 0.24, 0.085, 48), metal, 0, 0, 0)
+  crank.rotation.x = pi / 2
+  target(
+    crank,
+    'crank',
+    0,
+    tr(
+      'Vise la poignée et suis son cercle · P pour défiler',
+      'Aim at the grip and trace its circle · P to play',
+    ),
+    0,
+    false,
+  )
+  mesh(
+    mount,
+    new T.CircleGeometry(0.214, 64),
+    mat(
+      0xffffff,
+      tex(512, 512, (g) => {
+        g.translate(256, 256)
+        g.fillStyle = '#12202d'
+        g.fillRect(-256, -256, 512, 512)
+        g.fillStyle = '#ffd98b'
+        g.strokeStyle = '#c39858'
+        for (const radius of [160, 169, 250]) {
+          g.beginPath()
+          g.arc(0, 0, radius, 0, pi * 2)
+          g.lineWidth = radius === 160 ? 2 : 6
+          g.stroke()
+        }
+        for (let i = 0; i < 36; i++) {
+          g.rotate(pi / 18)
+          g.fillRect(-3, -241, 6, i % 3 ? 22 : 47)
+        }
+        g.textAlign = 'center'
+        g.font = '54px Fell'
+        g.fillText('1990', 0, -93)
+        g.fillText('2025', 0, 135)
+      }),
+      false,
+    ),
+    0,
+    0,
+    0.046,
+  )
+  handle = group(mount, 0, 0, 0.06)
+  const brass = mat(0xe4b163)
+  brass.emissive.set(0x4a2d0b)
+  brass.metalness = 0.16
+  brass.roughness = 0.28
+  mesh(mount, new T.TorusGeometry(0.221, 0.01, 8, 64), brass, 0, 0, 0.045)
+  grip = mesh(handle, new T.SphereGeometry(0.044, 16, 12), woodMat, 0.193, 0, 0.11)
+  grip.scale.z = 1.52
+  mesh(handle, new T.SphereGeometry(0.024, 12, 8), brass, 0, 0, 0.032)
+  const arm = mesh(handle, box, brass, 0.093, 0, 0)
+  arm.scale.set(0.24, 0.039, 0.037)
+  arm.userData.action = grip.userData.action = crank.userData.action
+  targets.push(arm, grip)
+  for (const x of [0, 0.193]) {
+    const bolt = mesh(
+      handle,
+      new T.CylinderGeometry(0.039, 0.039, x ? 0.085 : 0.06, 20),
+      x ? brass : metal,
+      x,
+      0,
+      x ? 0.042 : 0,
+    )
+    bolt.rotation.x = pi / 2
+    bolt.userData.action = crank.userData.action
+    targets.push(bolt)
+  }
   yearView()
-  $('year').oninput = yearView
+  $('year').oninput = () => {
+    if (yearTimer) $('timeplay').click()
+    yearView(true)
+  }
   $('timeplay').onclick = () => {
     if (yearTimer) {
       clearInterval(yearTimer)
@@ -407,19 +554,89 @@ function hub() {
       return
     }
     $('timeplay').textContent = 'Ⅱ'
-    let el = $('year')
+    const el = $('year')
     if (el.value >= 2025) el.value = 1990
-    yearView()
+    yearView(true)
     yearTimer = setInterval(() => {
       if (!enabled) return
       if (el.value >= 2025) {
         $('timeplay').click()
         return
       }
-      el.value = Number(el.value) + 1
-      yearView()
+      el.stepUp()
+      yearView(true)
     }, 510)
   }
+}
+// Twelve detents per turn. The cumulative view is outside the annual range.
+const detent = pi / 6
+function manualYear(y) {
+  if (yearTimer) $('timeplay').click()
+  const slider = $('year')
+  if (Number(slider.value) !== y) {
+    slider.value = y
+    yearView(true)
+  }
+  $('years').classList.add('visible')
+  wake()
+}
+// Intersect the live sight line with the plane of the wooden grip. One
+// detent is a twelfth of a revolution in the mechanism's own coordinates.
+const crankRay = new T.Ray(),
+  inverseMount = new T.Matrix4()
+function crankPoint(x, y) {
+  ray.setFromCamera({ x: (x / view.width) * 2 - 1, y: 1 - (y / view.height) * 2 }, cam)
+  inverseMount.copy(crank.parent.matrixWorld).invert()
+  crankRay.copy(ray.ray).applyMatrix4(inverseMount)
+  if (Math.abs(crankRay.direction.z) < 0.001) return
+  const t = (0.17 - crankRay.origin.z) / crankRay.direction.z
+  if (t > 0) return crankRay.at(t, V())
+}
+function dragCrank(x, y) {
+  const d = crankDrag
+  const point = crankPoint(x, y)
+  if (!point || Math.abs(Math.hypot(point.x, point.y) - grip.position.x) > 0.113) return
+  if (!turnCrank(d, Math.atan2(point.y, point.x))) return
+  manualYear(Math.min(2025, Math.round(d.value)))
+  handle.rotation.z = -(d.value - 1990) * detent
+}
+// Unwrap angles incrementally, including across the -pi/pi seam. The first
+// clockwise turn from the cumulative setting starts a new timeline at 1990.
+export function turnCrank(d, angle) {
+  const diff = Math.atan2(Math.sin(d.last - angle), Math.cos(d.last - angle))
+  if (Math.abs(diff) > 0.8) return false
+  d.last = angle
+  d.value += diff / detent
+  if (!d.moved && Math.abs(d.value - d.first) < 0.12) return false
+  if (!d.moved && d.first === 2026 && d.value > 2026) d.value -= 36
+  d.moved = true
+  // Backing off the cumulative stop takes a full detent to seat at 2025.
+  if (d.value <= 2025) d.annual = true
+  const stop = clamp(d.value, 1990, d.first === 2026 && !d.annual ? 2026 : 2025)
+  if (d.value !== stop) d.last = -(stop - 1990) * detent
+  d.value = stop
+  return true
+}
+function finishCrank() {
+  if (!crankDrag) return
+  crankDrag = null
+  handle.rotation.z = -(Number($('year').value) - 1990) * detent
+  wake()
+}
+export function canApproach() {
+  return !!well && ground === 0
+}
+export function approach(i, arrived) {
+  if (!canApproach()) return
+  const a = [2.27, -0.38, -2.16, 1.37][i] + mapAngle,
+    r = plan.radius - 1.7
+  const from = Math.atan2(cam.position.x, cam.position.z)
+  const radius = Math.hypot(cam.position.x, cam.position.z)
+  // Enter through the nearest gap before following the inner rim.
+  const gate = radius >= plan.railRadius ? Math.round(from / (pi / 2)) * (pi / 2) : from
+  const turn = Math.atan2(Math.sin(a - gate), Math.cos(a - gate))
+  glide(V(Math.sin(a) * r, eye, Math.cos(a) * r), a, -0.44, 1100 + Math.abs(turn) * 280)
+  motion.arc = { arrived, from, turn, radius, gate }
 }
 function orrery() {
   E(sc, hotMat, 0, 1.72, 0, 0.137, 0.137, 0.137)
@@ -579,17 +796,32 @@ function drawers(p) {
       B(p, paper, s * 0.54, 0.185 + j * 0.293, 0.309, 0.163, 0.047, 0.01, 0xd7b886)
     }
 }
-function build(i, focus) {
+function build(i, focus, resizing = false) {
+  const { radius, outer } = plan
   clearInterval(yearTimer)
   yearTimer = null
-  historyBars = null
+  well?.dispose()
+  well = crank = grip = handle = crankDrag = null
+  jumping = false
+  ground = 0
+  vertical = 0
+  sight = -1
+  $('sight').hidden = true
+  $('discovery').hidden = true
+  $('years').classList.remove('visible')
+  document.body.classList.toggle('gallery', i === 0)
   $('year').oninput = null
   $('timeplay').onclick = null
   $('years').hidden = i !== 0 || !D.Y
   $('timeplay').textContent = '▷'
   $('timeplay').title = tr('Lecture / Pause', 'Play / Pause')
   if (sc) {
-    dispose(sc)
+    dispose(sc, new Set(textures.values()))
+    if (!resizing) {
+      // A smaller floor plan may no longer reference every cached book.
+      for (const map of textures.values()) map.dispose()
+      textures.clear()
+    }
     sc.clear()
   }
   $('marks').replaceChildren()
@@ -606,11 +838,14 @@ function build(i, focus) {
   batches = new Map()
   sc = new T.Scene()
   sc.background = new T.Color(tints[i])
-  sc.fog = new T.FogExp2(i === 5 ? 0x120c11 : 0x111623, i === 5 ? 0.079 : 0.035)
+  sc.fog = new T.FogExp2(
+    i === 5 ? 0x120c11 : i ? 0x526786 : 0x182439,
+    i === 5 ? 0.079 : i ? 0.035 : (0.022 * 20) / outer,
+  )
   box = new T.BoxGeometry()
   cyl = new T.CylinderGeometry(1, 1, 1, 48)
   ball = new T.SphereGeometry(1, 14, 10)
-  woodMat = mat(i === 5 ? 0x7d777a : 0xa29387, wood())
+  woodMat = mat(i === 5 ? 0x7d777a : i ? 0xa29387 : 0x987963, texture('wood', wood))
   dark = mat(0x1d1816)
   metal = mat(0xb98a53)
   metal.metalness = 0.45
@@ -620,8 +855,8 @@ function build(i, focus) {
   back = mat(0xffffff)
   paper = mat(0xffffff)
   hotMat = mat(i === 5 ? 0xff6549 : 0xffdf96, null, false)
-  sky = night(sc)
-  leather = bindings(i === 5)
+  sky = night(sc, i ? 20 : outer)
+  leather = i ? bindings(i === 5) : null
   shade = new T.LatheGeometry(
     [
       [0, -0.14],
@@ -654,6 +889,7 @@ function build(i, focus) {
     }),
     false,
   )
+  if (!i) opal.color.setScalar(0.76)
   glow = new T.SpriteMaterial({
     map: tex(128, 128, (g) => {
       let a = g.createRadialGradient(64, 64, 5, 64, 64, 64)
@@ -671,16 +907,17 @@ function build(i, focus) {
   ambient = new T.HemisphereLight(
     i === 1 ? 0xe1ffe7 : 0xd3ddff,
     0x806454,
-    i === 5 ? 0.68 : i === 6 ? 1.12 : 1.36,
+    i === 5 ? 0.68 : i === 6 ? 1.12 : i ? 1.36 : 1.04,
   )
   sc.add(ambient)
-  let moon = new T.DirectionalLight(i === 1 ? 0xc1ffcf : 0xaccdff, i === 5 ? 0.34 : 1.06)
+  let moon = new T.DirectionalLight(i === 1 ? 0xc1ffcf : 0xaccdff, i === 5 ? 0.34 : i ? 1.06 : 1.35)
   moon.position.set(1, 6, -3)
   sc.add(moon)
+  const lightRadius = i ? 4.95 : outer * 0.75
   for (let j = 0; j < 4; j++) {
     let ang = ((j + 0.5) * pi) / 2,
-      l = new T.PointLight(i === 5 ? 0xff4625 : 0xffbf78, i === 5 ? 6 : 8.5, 7, 1.8)
-    l.position.set(4.95 * Math.sin(ang), 2.65, 4.95 * Math.cos(ang))
+      l = new T.PointLight(i === 5 ? 0xff4625 : 0xffbf78, i === 5 ? 6 : i ? 8.5 : 20, i ? 7 : 10, 1.8)
+    l.position.set(lightRadius * Math.sin(ang), 2.65, lightRadius * Math.cos(ang))
     sc.add(l)
   }
   torch = new T.SpotLight(0xffefcb, 0, 13, 0.44, 0.72, 1.3)
@@ -698,76 +935,115 @@ function build(i, focus) {
       g.fillRect(0, 0, 256, 256)
     }),
   })
-  floorShadow(0, 0, i ? 4.65 : 5.7, i ? 4.65 : 5.7)
-  let floor = mesh(sc, new T.PlaneGeometry(14, 14), floorMat(), 0, 0, 0)
+  if (i) floorShadow(0, 0, 4.65, 4.65)
+  let floor = mesh(
+    sc,
+    i ? new T.PlaneGeometry(14, 14) : new T.RingGeometry(radius, outer + 0.25, 192),
+    mat(0xffffff, texture('floor', floorTexture)),
+    0,
+    0,
+    0,
+  )
   floor.rotation.x = -pi / 2
-  for (let j = 0; j < 12; j++) {
-    let ang = (j * 2 * pi) / 12,
-      p = group(sc, -6.8 * Math.sin(ang), 0, -6.8 * Math.cos(ang), ang)
-    let windowBay = j === 0 && [0, 1, 3].includes(i)
-    if (!windowBay) B(p, wall, 0, 2.1, -0.28, 3.77, 4.2, 0.38)
-    else {
-      B(p, woodMat, 0, 0.48, 0, 3.7, 0.96, 0.25)
-      B(p, metal, 0, 0.99, 0, 3.7, 0.06, 0.39)
+  if (!i) {
+    for (const level of [0, highest]) {
+      telescope(group(sc, 0, level * storey, -outer + 1.06))
+      solids.push([0, -outer + 1.94, 0.76, level * storey])
     }
-    B(p, woodMat, 0, 0.14, 0.08, 3.72, 0.28, 0.59)
-    for (let k of [-1, 1]) {
-      B(p, woodMat, 1.77 * k, 3.68, 0.17, 0.14, 7.36, 0.41)
-      B(p, metal, 1.77 * k, 2.03, 0.389, 0.036, 3.92, 0.025)
-      for (let y of [0.29, 3.25, 3.41, 4.64, 6.93]) B(p, oldgold, k * 1.77, y, 0.2, 0.24, 0.084, 0.51)
-    }
-    let id =
-      j === 3 ? 3 : j === 2 ? 1 : j === 4 ? 4 : j === 6 ? 7 : j === 8 ? 6 : j === 10 ? 5 : j === 9 ? 2 : 0
-    if ((i === 0 && id) || (i !== 0 && j === 6)) {
-      portal(p, i ? 0 : id)
-    } else if (windowBay) {
-      telescope(p)
-      tracery(p)
-    } else {
-      shelf(p, 6)
-      let section = mesh(p, box, new T.MeshBasicMaterial({ visible: false }), 0, 1.75, 0.477)
-      section.scale.set(3.21, 3.2, 0.02)
-      target(section, 'catalog', i, tr('Parcourir ce rayon', 'Browse shelf'), 0, false)
-    }
-    if (i === 5 || i === 6 || i === 2) tracery(p)
-    for (let y of [3.51, 3.62, 4.56, 7.06]) B(p, y === 3.62 ? metal : woodMat, 0, y, 0.19, 3.8, 0.112, 0.68)
-    B(p, woodMat, 0, 3.5, 0.58, 3.4, 0.15, 1.06)
-    B(p, metal, 0, 4.32, 1.01, 3.18, 0.06, 0.065)
-    for (let k = -8; k <= 8; k++) B(p, oldgold, k * 0.19, 3.932, 1.01, 0.026, 0.78, 0.024)
-    for (let k = -1; k <= 1; k++) {
-      if (i === 5) B(p, dark, k * 1.101, 5.75, -0.1, 1.099, 2.64, 0.12)
-      B(p, woodMat, k * 1.1 - 0.55, 5.75, 0.036, 0.088, 2.74, 0.22)
-      B(p, oldgold, k * 1.1, 5.75, 0.06, 0.026, 2.74, 0.035)
-      B(p, oldgold, k * 1.1, 5.49, 0.06, 1.1, 0.03, 0.044)
-    }
-    B(p, woodMat, 0, 8.2, 3.39, 0.17, 0.21, 7.26, null, 0, -0.331)
-    B(p, metal, 0, 8.082, 3.39, 0.045, 0.06, 7.26, null, 0, -0.331)
-    if (j % 3 === 1) lantern(p, 1.73, 2.32, 0.76)
-    if (i === 1 || i === 6) {
-      for (let side of [-1, 1]) {
-        C(p, woodMat, side * 1.47, 0.36, 1.08, 0.23, 0.69)
-        for (let k = 0; k < 14; k++) {
-          let g = group(p, side * 1.47, 0.67, 1.08, rnd() * pi * 2)
-          instance(
-            g,
-            ball,
-            back,
-            0.18,
-            rnd() * 0.56 + 0.15,
-            0,
-            0.078,
-            rnd() * 0.42 + 0.25,
-            0.032,
-            i === 1 ? 0x467043 : 0x504337,
-            -rnd() * 1.35,
-          )
+    galleries(
+      sc,
+      {
+        texture,
+        B,
+        C,
+        E,
+        group,
+        mesh,
+        mat,
+        instance,
+        target,
+        portal,
+        wood: woodMat,
+        brass: metal,
+        bronze: oldgold,
+        dark,
+        paper,
+        solids,
+        halo,
+        lantern,
+        volume,
+        box,
+        plane: new T.PlaneGeometry(1, 1),
+      },
+      plan,
+    )
+  } else {
+    for (let j = 0; j < 12; j++) {
+      let ang = (j * 2 * pi) / 12,
+        p = group(sc, -6.8 * Math.sin(ang), 0, -6.8 * Math.cos(ang), ang)
+      let windowBay = j === 0 && [1, 3].includes(i)
+      if (!windowBay) B(p, wall, 0, 2.1, -0.28, 3.77, 4.2, 0.38)
+      else {
+        B(p, woodMat, 0, 0.48, 0, 3.7, 0.96, 0.25)
+        B(p, metal, 0, 0.99, 0, 3.7, 0.06, 0.39)
+      }
+      B(p, woodMat, 0, 0.14, 0.08, 3.72, 0.28, 0.59)
+      for (let k of [-1, 1]) {
+        B(p, woodMat, 1.77 * k, 3.68, 0.17, 0.14, 7.36, 0.41)
+        B(p, metal, 1.77 * k, 2.03, 0.389, 0.036, 3.92, 0.025)
+        for (let y of [0.29, 3.25, 3.41, 4.64, 6.93]) B(p, oldgold, k * 1.77, y, 0.2, 0.24, 0.084, 0.51)
+      }
+      if (j === 6) portal(p, 0)
+      else if (windowBay) {
+        telescope(p)
+        tracery(p)
+      } else {
+        shelf(p, 6)
+        let section = mesh(p, box, new T.MeshBasicMaterial({ visible: false }), 0, 1.75, 0.477)
+        section.scale.set(3.21, 3.2, 0.02)
+        target(section, 'catalog', i, tr('Parcourir ce rayon', 'Browse shelf'), 0, false)
+      }
+      if (i === 5 || i === 6 || i === 2) tracery(p)
+      for (let y of [3.51, 3.62, 4.56, 7.06]) B(p, y === 3.62 ? metal : woodMat, 0, y, 0.19, 3.8, 0.112, 0.68)
+      B(p, woodMat, 0, 3.5, 0.58, 3.4, 0.15, 1.06)
+      B(p, metal, 0, 4.32, 1.01, 3.18, 0.06, 0.065)
+      for (let k = -8; k <= 8; k++) B(p, oldgold, k * 0.19, 3.932, 1.01, 0.026, 0.78, 0.024)
+      for (let k = -1; k <= 1; k++) {
+        if (i === 5) B(p, dark, k * 1.101, 5.75, -0.1, 1.099, 2.64, 0.12)
+        B(p, woodMat, k * 1.1 - 0.55, 5.75, 0.036, 0.088, 2.74, 0.22)
+        B(p, oldgold, k * 1.1, 5.75, 0.06, 0.026, 2.74, 0.035)
+        B(p, oldgold, k * 1.1, 5.49, 0.06, 1.1, 0.03, 0.044)
+      }
+      const roof = group(p, 0, 0, 0)
+      B(roof, woodMat, 0, 8.2, 3.39, 0.17, 0.21, 7.26, null, 0, -0.331)
+      B(roof, metal, 0, 8.082, 3.39, 0.045, 0.06, 7.26, null, 0, -0.331)
+      if (j % 3 === 1) lantern(p, 1.73, 2.32, 0.76)
+      if (i === 1 || i === 6) {
+        for (let side of [-1, 1]) {
+          C(p, woodMat, side * 1.47, 0.36, 1.08, 0.23, 0.69)
+          for (let k = 0; k < 14; k++) {
+            let g = group(p, side * 1.47, 0.67, 1.08, rnd() * pi * 2)
+            instance(
+              g,
+              ball,
+              back,
+              0.18,
+              rnd() * 0.56 + 0.15,
+              0,
+              0.078,
+              rnd() * 0.42 + 0.25,
+              0.032,
+              i === 1 ? 0x467043 : 0x504337,
+              -rnd() * 1.35,
+            )
+          }
         }
       }
     }
-  }
-  for (let y of [8.44, 8.8]) {
-    let ring = mesh(sc, new T.TorusGeometry(y === 8.44 ? 2.54 : 1.54, 0.07, 8, 64), metal, 0, y, 0)
-    ring.rotation.x = pi / 2
+    for (let y of [8.44, 8.8]) {
+      let ring = mesh(sc, new T.TorusGeometry(y === 8.44 ? 2.54 : 1.54, 0.07, 8, 64), metal, 0, y, 0)
+      ring.rotation.x = pi / 2
+    }
   }
   let list = forRoom(i)
   if (i === 7) {
@@ -778,7 +1054,7 @@ function build(i, focus) {
     let b = byId(focus)
     if (b) list = [b, ...list.filter((a) => a !== b)]
   }
-  if (i === 0) hub()
+  if (i === 0) hub(resizing)
   else {
     C(sc, woodMat, 0, 0.52, 0, 1.34, 0.92)
     C(sc, metal, 0, 0.93, 0, 1.48, 0.06)
@@ -849,72 +1125,112 @@ function build(i, focus) {
     }
   }
   // Feature lecterns. Movable volumes are separate from the instanced spines.
-  for (let k of [-1, 1]) {
-    let a = group(sc, k * 2.35, 0, 1.42, -k * 0.46)
-    solids.push([a.position.x, a.position.z, 0.68])
-    floorShadow(a.position.x, a.position.z, 2.27, 1.62)
-    plaqueCase(a, 0, 0.311)
-    for (let x of [-0.51, 0.51]) {
-      C(a, woodMat, x, 0.57, 0.265, 0.06, 1.1)
-      for (let y of [0.09, 0.19, 1, 1.09]) C(a, metal, x, y, 0.265, 0.069, 0.038)
-    }
-    B(a, woodMat, 0, 0.59, 0, 0.98, 1.18, 0.58)
-    B(a, metal, 0, 1.14, 0, 1.21, 0.04, 0.68)
-    B(a, woodMat, 0, 1.21, 0, 1.29, 0.1, 0.8)
-    B(a, woodMat, 0, 1.39, -0.21, 1.07, 0.27, 0.14)
+  if (i)
+    for (let k of [-1, 1]) {
+      let a = group(sc, k * 2.35, 0, 1.42, -k * 0.46)
+      solids.push([a.position.x, a.position.z, 0.68])
+      floorShadow(a.position.x, a.position.z, 2.27, 1.62)
+      plaqueCase(a, 0, 0.311)
+      for (let x of [-0.51, 0.51]) {
+        C(a, woodMat, x, 0.57, 0.265, 0.06, 1.1)
+        for (let y of [0.09, 0.19, 1, 1.09]) C(a, metal, x, y, 0.265, 0.069, 0.038)
+      }
+      B(a, woodMat, 0, 0.59, 0, 0.98, 1.18, 0.58)
+      B(a, metal, 0, 1.14, 0, 1.21, 0.04, 0.68)
+      B(a, woodMat, 0, 1.21, 0, 1.29, 0.1, 0.8)
+      B(a, woodMat, 0, 1.39, -0.21, 1.07, 0.27, 0.14)
 
-    let b = list[k === -1 ? 0 : 1] || list[0]
-    if (b) {
-      let v = volume(a, -k * 0.09, 1.574, 0.045, b, 1.44, true)
-      v.rotation.x = -0.44
-    }
-  }
-  for (let j of [0, 5, 1, 4, 2, 3]) {
-    let p = group(sc, 0, 0, 0, pi / 6 + (j * pi) / 3),
-      u = group(p, 0, 0, -5.24)
-    let column = [0, 2, 4, 5, 3, 1][j],
-      rows = list.length > 62 ? 4 : 2,
-      slots = rows * 5
-    if ((!i && j === 4) || column * slots + 2 >= list.length) continue
-    drawers(u)
-    B(u, woodMat, 0, 0.48, 0, 2.32, 0.96, 0.49)
-    B(u, metal, 0, 0.91, 0.27, 2.32, 0.035, 0.06)
-    B(u, woodMat, 0, 1.45, -0.18, 2.26, 1.08, 0.19)
-    for (let y of [1, 1.5, 2]) B(u, woodMat, 0, y, 0.03, 2.34, 0.046, 0.53)
-    if (rows > 2) {
-      B(u, woodMat, 0, 2.52, -0.18, 2.26, 1.08, 0.19)
-      for (let y of [2.5, 3]) B(u, woodMat, 0, y, 0.03, 2.34, 0.046, 0.53)
-    }
-    let names = list.slice(2 + slots * column, 2 + slots * (column + 1))
-    if (names.length <= 5) {
-      for (let k = 0; k < 15; k++) {
-        spine(u, (k - 7) * 0.14, 1.525, 0.074, 0.132, 0.335 + rnd() * 0.082, k)
+      let b = list[k === -1 ? 0 : 1] || list[0]
+      if (b) {
+        let v = volume(a, -k * 0.09, 1.574, 0.045, b, 1.44, true)
+        v.rotation.x = -0.44
       }
     }
-    for (let [k, b] of names.entries())
-      volume(u, ((k % 5) - 2) * 0.423, 1.26 + Math.floor(k / 5) * 0.505, 0.155, b, 0.96)
-    let tip = plaque(u, 0, rows === 2 ? 2.206 : 3.206, 0, rooms[i])
-    target(tip, 'catalog', i, tr('Voir le rayon', 'View shelf'), 0, false)
-    solids.push([u.getWorldPosition(V()).x, u.getWorldPosition(V()).z, 1.21])
-  }
+  if (i)
+    for (let j of [0, 5, 1, 4, 2, 3]) {
+      let p = group(sc, 0, 0, 0, pi / 6 + (j * pi) / 3),
+        u = group(p, 0, 0, -5.24)
+      let column = [0, 2, 4, 5, 3, 1][j],
+        rows = list.length > 62 ? 4 : 2,
+        slots = rows * 5
+      if (column * slots + 2 >= list.length) continue
+      drawers(u)
+      B(u, woodMat, 0, 0.48, 0, 2.32, 0.96, 0.49)
+      B(u, metal, 0, 0.91, 0.27, 2.32, 0.035, 0.06)
+      B(u, woodMat, 0, 1.45, -0.18, 2.26, 1.08, 0.19)
+      for (let y of [1, 1.5, 2]) B(u, woodMat, 0, y, 0.03, 2.34, 0.046, 0.53)
+      if (rows > 2) {
+        B(u, woodMat, 0, 2.52, -0.18, 2.26, 1.08, 0.19)
+        for (let y of [2.5, 3]) B(u, woodMat, 0, y, 0.03, 2.34, 0.046, 0.53)
+      }
+      let names = list.slice(2 + slots * column, 2 + slots * (column + 1))
+      if (names.length <= 5) {
+        for (let k = 0; k < 15; k++) {
+          spine(u, (k - 7) * 0.14, 1.525, 0.074, 0.132, 0.335 + rnd() * 0.082, k)
+        }
+      }
+      for (let [k, b] of names.entries())
+        volume(u, ((k % 5) - 2) * 0.423, 1.26 + Math.floor(k / 5) * 0.505, 0.155, b, 0.96)
+      let tip = plaque(u, 0, rows === 2 ? 2.206 : 3.206, 0, rooms[i])
+      target(tip, 'catalog', i, tr('Voir le rayon', 'View shelf'), 0, false)
+      solids.push([u.getWorldPosition(V()).x, u.getWorldPosition(V()).z, 1.21])
+    }
   flush()
-  cam.position.set(0, 1.71, view.width / view.height < 0.95 ? 5.06 : 4.48)
-  yaw = view.width / view.height < 0.83 ? 0.475 : 0
-  pitch = -0.156
+  cam.position.set(0, eye, i ? (view.width / view.height < 0.95 ? 5.06 : 4.48) : plan.entry)
+  yaw = i && view.width / view.height < 0.83 ? 0.475 : 0
+  pitch = i ? -0.156 : -0.118
   if (i === 5) torch.intensity = 17
   $('place').textContent = rooms[i]
   $('torch').classList.toggle('active', !!torch.intensity)
-  $('room').textContent = i ? tr('↖ Rotonde', '↖ Rotunda') : tr('◇  Toutes les salles', '◇  All rooms')
+  $('room').textContent = i ? tr('↖ La Carte', '↖ The Map') : tr('◇  Toutes les salles', '◇  All rooms')
   $('room').onclick = () => fn(i ? 'room' : 'rooms', 0)
   set('room', i)
   resize()
   wake()
 }
-function allowed(x, z) {
+const eye = 1.71
+let ground = 0,
+  jumping = false,
+  vertical = 0
+function onRail(x, z) {
+  const { railRadius, gate } = plan
   return (
-    Math.hypot(x, z) < 6.01 &&
-    Math.hypot(x, z) > (current ? 1.77 : 2.27) &&
-    !solids.some(([a, b, r]) => Math.hypot(x - a, z - b) < r)
+    Math.abs(Math.hypot(x, z) - railRadius) < 0.125 &&
+    Math.min(Math.abs(x), Math.abs(z)) > railRadius * Math.sin(gate) - 0.11
+  )
+}
+function floorAt(x, z) {
+  if (!well) return 0
+  if (onRail(x, z) && !motion?.arc) return 0.724
+  return ground
+}
+function jump() {
+  if (!enabled || jumping || crankDrag || handOff || motion?.ladder) return
+  cancelTravel()
+  jumping = true
+  vertical = 5.55
+  if (!raf) last = performance.now()
+  wake()
+}
+function stand(dt) {
+  const p = cam.position
+  const y = eye + floorAt(p.x, p.z)
+  if (well && !motion && !jumping && p.y - y > 0.38 && !reduce.matches) jumping = true
+  if (jumping) {
+    p.y += vertical * dt - 7 * dt * dt
+    vertical -= 14 * dt
+    if (p.y > y || vertical > 0) return
+    jumping = false
+    vertical = 0
+  }
+  p.y = y
+}
+function allowed(x, z) {
+  const r = Math.hypot(x, z)
+  if (current ? r >= 6.01 || r <= 1.77 : galleryHeight(x, z, ground, plan) === null) return false
+  if (well && onRail(x, z) && cam.position.y < eye + 0.72) return false
+  return !solids.some(
+    ([a, b, r, level]) => (level == null || Math.abs(ground - level) < 1) && Math.hypot(x - a, z - b) < r,
   )
 }
 function shift(dx, dz) {
@@ -924,9 +1240,10 @@ function shift(dx, dz) {
     p.z += dz
   } else if (allowed(p.x + dx, p.z)) p.x += dx
   else if (allowed(p.x, p.z + dz)) p.z += dz
+  if (well) ground = galleryHeight(p.x, p.z, ground, plan) ?? ground
 }
 // The reader replaces only the selected object. Keep its exact screen-space pose
-// so the closed book can travel to the hands and back without changing rooms.
+// so the closed book can travel to the reader and back without changing rooms.
 export function pickup() {
   if (!handOff) return null
   let center = handOff.getWorldPosition(V()).applyMatrix4(cam.matrixWorldInverse)
@@ -937,17 +1254,39 @@ export function pickup() {
 function activate(o) {
   if (handOff || !enabled) return
   let [k, v] = o.userData.action
+  if (k === 'ladder') {
+    if (jumping || motion?.ladder) return
+    resetInput()
+    const { up, a, level } = o.userData.route
+    const toLevel = level + (up ? 1 : -1)
+    const r = up ? plan.inner + 1.06 : plan.inner - 1.96
+    glide(V(-Math.sin(a) * r, toLevel * storey + eye, -Math.cos(a) * r), a, -0.25, 1750)
+    motion.ladder = { a, up, toLevel }
+    return
+  }
   if (k === 'book' && o.userData.volume) {
     handOff = o
     o.visible = false
     render()
   }
-  fn(k, v)
+  fn(k, v, o)
 }
-function hit(x, y) {
+function hit(x, y, touch = false) {
   ray.setFromCamera({ x: (x / view.width) * 2 - 1, y: 1 - (y / view.height) * 2 }, cam)
   let hits = ray.intersectObjects(targets, false)
-  return hits.find((h) => h.object.visible)?.object
+  const near = hits.find(({ object, distance }) => {
+    if (!object.visible) return false
+    const route = object.userData.route
+    if (route) return Math.abs(ground - route.level * storey) < 0.12 && distance < 5.7
+    return !well || (distance < 6.2 && Math.abs(object.getWorldPosition(V()).y - cam.position.y) < 3)
+  })
+  if (crank && ground === 0) {
+    const c = crank.getWorldPosition(V())
+    if (ray.ray.distanceSqToPoint(c) < 0.38 ** 2) return crank
+  }
+  if (near?.object.userData.action[0] === 'crank') return crank
+  if (near?.distance < 2.1 || near?.object.userData.route) return near.object
+  return well?.pick(ray.ray, x, y, touch) || near?.object
 }
 function resize() {
   if (!r || !cam) return
@@ -965,12 +1304,34 @@ export function performanceMode() {
   $('place').textContent = rooms[current]
   wake()
 }
+function markRegion(id) {
+  if (sight === id) return
+  sight = id
+  fn('sight', id)
+}
 function render() {
   sky.position.copy(cam.position)
   cam.rotation.set(pitch, yaw, 0, 'YXZ')
   cam.updateMatrixWorld()
   torch.position.copy(cam.position)
   torch.target.position.copy(cam.localToWorld(V(...(torch.aim || [0, 0, -1]))))
+  const inside = well && onGlass(cam.position.x, cam.position.z, ground, plan)
+  well?.project(cam, view.width, view.height, r.getPixelRatio(), inside)
+  if (crankDrag) hover = crank
+  else if (enabled && !suspended && (locked() || document.body.classList.contains('mobile')))
+    hover = hit(view.width / 2, view.height / 2)
+  else hover = null
+  // Touch selection is explicit. Never open a preview just because a point
+  // happens to sit under the middle of a phone screen.
+  if (!locked() && hover?.userData.action[0] === 'record') hover = null
+  const action = hover?.userData.action
+  if (well) {
+    const area = action?.[0] === 'region' ? action[1] : (hover?.region ?? -1)
+    markRegion(area)
+    const panel = $('discovery')
+    if (!panel.hidden && (!inside || (locked() && area !== +panel.dataset.region))) panel.hidden = true
+    well.highlight(panel.hidden ? -1 : panel.dataset.region, hover)
+  }
   r.render(sc, cam)
   let used = []
   for (let [o, b, dy] of markers) {
@@ -983,7 +1344,7 @@ function render() {
     b.hidden =
       v.z > 1 ||
       v.z < 0 ||
-      reach > 7 ||
+      reach > (well ? 3.8 : 7) ||
       y < 110 ||
       y > view.height - 85 ||
       x < 56 ||
@@ -1006,20 +1367,35 @@ function render() {
       ' tris · ' +
       (samples.length ? Math.round((1000 * samples.length) / samples.reduce((a, b) => a + b, 0)) : '–') +
       ' fps'
-  if (locked() && enabled) hover = hit(view.width / 2, view.height / 2)
   document.body.classList.toggle('aim', !!hover)
-  let info = hover?.userData.action?.[2]
+  const info =
+    hover === crank && crank
+      ? $('yearlabel').textContent + (crankDrag || yearTimer ? '' : ' · ' + action[2])
+      : action?.[2]
+  const preview = $('pinPreview'),
+    caption = $('aimLabel')
+  const showPreview =
+    enabled &&
+    !suspended &&
+    action &&
+    action[0] !== 'region' &&
+    (locked() || ['record', 'crank', 'ladder'].includes(action[0]))
+  const label = showPreview ? info : ''
+  if (caption.textContent !== label) $('exhibitTag').hidden = !showPreview || !hover?.demo
+  preview.hidden = false
+  if (caption.textContent !== label) caption.textContent = label
+  preview.classList.toggle('visible', !!label || sight >= 0)
   let hint = info
     ? '↗  ' + info
     : current === 5
       ? tr('Ouvrir l’enquête', 'Open case')
       : tr('Explorer les rayons', 'Browse the shelves')
   if ($('hint').textContent !== hint) $('hint').textContent = hint
-  $('world').style.cursor = locked() ? 'none' : down ? 'grabbing' : 'crosshair'
+  $('world').style.cursor = 'none'
 }
 function tick(t) {
   raf = 0
-  if (!enabled || !r) return
+  if (!enabled || !r || suspended) return
   let dt = clamp((t - last) / 1000, 0, 0.05)
   if (t > last && t - last < 180 && (keys.size || motion || walk[0] || walk[1] || locked())) {
     samples.push(t - last)
@@ -1038,7 +1414,7 @@ function tick(t) {
     oldZ = cam.position.z
   if (x || z || da) cancelTravel()
   yaw += da * dt * 1.65
-  let v = 2.45 / Math.max(1, Math.hypot(x, z))
+  let v = (keys.has('shift') || sprint ? 4.7 : 2.45) / Math.max(1, Math.hypot(x, z))
   let response = 1 - Math.exp(-dt * (x || z ? 13 : 28))
   vx = mix(vx, (Math.cos(yaw) * x - Math.sin(yaw) * z) * v, response)
   vz = mix(vz, (-Math.sin(yaw) * x - Math.cos(yaw) * z) * v, response)
@@ -1047,25 +1423,52 @@ function tick(t) {
   if (motion) {
     let u = smooth((t - motion.time) / motion.d)
     cam.position.lerpVectors(motion.from, motion.to, u)
+    if (motion.ladder) {
+      const { a, up, toLevel } = motion.ladder
+      const first = motion.from.clone(),
+        last = motion.to.clone()
+      const f = clamp((u - 0.2) / 0.58)
+      const r = plan.inner - ladderDepth(storey * (up ? f : 1 - f)) - 0.5
+      const rung = V(-Math.sin(a) * r, mix(first.y, last.y, f), -Math.cos(a) * r)
+      if (u < 0.2) cam.position.lerpVectors(first, rung, smooth(u / 0.2))
+      else cam.position.lerpVectors(rung, last, smooth((u - 0.78) / 0.22))
+      if (u === 1) ground = toLevel * storey
+    }
+    if (motion.arc) {
+      const { from, turn, radius, gate } = motion.arc
+      const outside = radius >= plan.railRadius
+      const align = outside && Math.abs(gate - from) > 0.01 ? 0.24 : 0
+      const enter = outside ? align + 0.26 : 0
+      const a = (align ? mix(from, gate, smooth(u / align)) : gate) + turn * smooth((u - enter) / (1 - enter))
+      const r = mix(radius, Math.hypot(motion.to.x, motion.to.z), outside ? smooth((u - align) / 0.26) : u)
+      cam.position.x = Math.sin(a) * r
+      cam.position.z = Math.cos(a) * r
+    }
     if (!motion.manualLook) {
       yaw = mix(motion.a, motion.b, u)
       pitch = mix(motion.c, motion.e, u)
     }
-    if (u === 1) motion = null
+    if (u === 1) {
+      const arrived = motion.arc?.arrived
+      motion = null
+      arrived?.()
+    }
   }
   let distance = Math.hypot(cam.position.x - oldX, cam.position.z - oldZ)
-  if (distance > 0 && distance < 0.42) {
+  if (!jumping && distance > 0 && distance < 0.42) {
     stride += distance
     if (stride >= 0.83) {
       stride %= 0.83
       sound('step')
     }
   }
+  const animated = well?.animate(t)
+  if ((well || jumping) && !motion?.ladder) stand(dt)
   render()
-  if (x || z || da || motion || vx || vz) wake()
+  if (x || z || da || motion || vx || vz || animated || jumping) wake()
 }
 function wake() {
-  if (!raf && enabled && r) raf = requestAnimationFrame(tick)
+  if (!raf && enabled && !suspended && r) raf = requestAnimationFrame(tick)
 }
 function glide(to, a, c, d = 750) {
   vx = vz = 0
@@ -1083,12 +1486,13 @@ function glide(to, a, c, d = 750) {
   wake()
 }
 function clickRoom(x, y, touch = false) {
-  let o = hit(x, y)
+  let o = hit(x, y, touch)
   if (o) {
     activate(o)
     return
   }
   if (touch) $('world').dispatchEvent(new Event('roomtap'))
+  if (well) return
   let p = ray.ray.intersectPlane(new T.Plane(V(0, 1, 0), 0), V())
   if (p) {
     let start = cam.position.clone()
@@ -1109,6 +1513,9 @@ let vx = 0,
   vz = 0,
   pending = null,
   freeLook = false,
+  suspended = false,
+  retryCapture = false,
+  sprint = false,
   resumeLook = false,
   guideLook
 
@@ -1141,6 +1548,12 @@ let mouseX = relativeAxis(),
   mouseY = relativeAxis()
 function refused(request) {
   if (pending !== request || !enabled) return
+  if (suspended && document.pointerLockElement === null && $('world').requestPointerLock && !request.retry) {
+    pending = null
+    $('resumeVisit').textContent = tr('Clique à nouveau pour reprendre', 'Click again to resume')
+    retryCapture = true
+    return
+  }
   freeLook = true
   updateCapture()
   guideLook(
@@ -1153,7 +1566,7 @@ function refused(request) {
 }
 function capture(raw = true) {
   if (pending || locked() || !enabled) return
-  const request = (pending = { legacy: false })
+  const request = (pending = { legacy: false, retry: retryCapture })
   document.activeElement?.blur()
   function failed(error) {
     if (pending !== request) return
@@ -1174,16 +1587,29 @@ function capture(raw = true) {
   }
 }
 const locked = () => freeLook || document.pointerLockElement === $('world')
+function suspend(value) {
+  suspended = value
+  $('resumeVisit').hidden = !value
+  document.body.classList.toggle('suspended', value)
+  if (value) {
+    resetInput()
+    $('resumeVisit').textContent = tr('Cliquer pour reprendre', 'Click to resume')
+    $('discovery').hidden = true
+    if (yearTimer) $('timeplay').click()
+  }
+}
 function updateCapture() {
+  retryCapture = false
+  suspend(!locked() && enabled)
   pending = null
   mouseX = relativeAxis()
   mouseY = relativeAxis()
-  if (!locked()) resetInput()
+  if (!locked() && !motion?.arc) resetInput()
   torch.aim = null
   hover = null
   document.body.classList.toggle('exploring', locked())
   document.body.classList.toggle('drag-look', freeLook)
-  $('ui').inert = locked() || !$('reader').hidden || !$('map').hidden || !$('atlas').hidden
+  $('ui').inert = suspended || locked() || !$('reader').hidden || !$('map').hidden || !$('atlas').hidden
   wake()
 }
 function clearStick() {
@@ -1192,11 +1618,18 @@ function clearStick() {
   $('stick').hidden = true
 }
 function cancelTravel() {
+  if (motion?.ladder) {
+    cam.position.copy(motion.from)
+    cam.position.y = ground + eye
+  }
   // A cancelled stairs animation must leave us at eye level.
-  if (motion && motion.from.y !== motion.to.y) cam.position.y = motion.to.y
+  if (!well && motion && motion.from.y !== motion.to.y) cam.position.y = motion.to.y
   motion = null
 }
 function resetInput() {
+  finishCrank()
+  sprint = false
+  $('sprint').setAttribute('aria-pressed', 'false')
   keys.clear()
   down = null
   clearStick()
@@ -1214,6 +1647,10 @@ function release() {
   } else if (locked()) document.exitPointerLock()
 }
 export function pause(flag) {
+  if (flag && suspended) {
+    suspend(false)
+    resumeLook = true
+  }
   if (flag && enabled && locked()) resumeLook = true
   if (flag && yearTimer) $('timeplay').click()
   enabled = !flag
@@ -1221,12 +1658,11 @@ export function pause(flag) {
   if (enabled) {
     if (handOff) handOff.visible = true
     handOff = hover = null
-    if (resumeLook)
-      requestAnimationFrame(() => {
-        if (!enabled || !resumeLook || document.hidden) return
-        resumeLook = false
-        capture()
-      })
+    if (resumeLook) {
+      resumeLook = false
+      if (!document.hidden) capture()
+      else suspend(true)
+    }
     wake()
   }
 }
@@ -1246,7 +1682,7 @@ export function travel(i, b, guide = false) {
         pitch = -0.48
         glide(goal, yaw, -0.156, 1350)
       }
-      if (b) {
+      if (b && i) {
         let goal = V(-1.59, 1.63, 2.77)
         if (guide) glide(goal, 0.48, -0.056, 1120)
         else glide(goal, 0.48, -0.056, 1)
@@ -1266,9 +1702,26 @@ export function world(callback, notify) {
   build(get('room', 0))
   render()
   addEventListener('resize', () => {
-    if (stick || down) resetInput()
+    if (stick || down || crankDrag) resetInput()
     resize()
   })
+  $('resumeVisit').onclick = () => capture()
+  $('sprint').onclick = () => {
+    sprint = !sprint
+    $('sprint').setAttribute('aria-pressed', String(sprint))
+    $('sprint').blur()
+  }
+  new MutationObserver(wake).observe($('discovery'), {
+    attributes: true,
+    attributeFilter: ['hidden', 'data-region'],
+  })
+  $('jump').onpointerdown = (e) => {
+    if (e.pointerType === 'touch') jump()
+  }
+  $('jump').onclick = (e) => {
+    if (e.pointerType !== 'touch') jump()
+    $('jump').blur()
+  }
   $('torch').onclick = () => {
     torch.intensity = torch.intensity ? 0 : 21
     $('torch').classList.toggle('active', !!torch.intensity)
@@ -1283,6 +1736,10 @@ export function world(callback, notify) {
   // trip across a finite window must leave the camera where it was.
   c.onpointerleave = () => {
     if (freeLook) release()
+    if (!locked()) {
+      hover = null
+      wake()
+    }
   }
   document.addEventListener('mouseleave', () => {
     if (!locked()) resetInput()
@@ -1290,7 +1747,7 @@ export function world(callback, notify) {
   addEventListener(
     'keydown',
     (e) => {
-      if (e.key === 'Escape' && locked()) {
+      if (e.key === 'Escape' && (locked() || suspended)) {
         e.stopImmediatePropagation()
         release()
       }
@@ -1308,6 +1765,11 @@ export function world(callback, notify) {
     if (motion) motion.manualLook = true
     yaw -= dx * 0.00225
     pitch = clamp(pitch - dy * 0.00225, -1.34, 1.46)
+    if (crankDrag) {
+      cam.rotation.set(pitch, yaw, 0, 'YXZ')
+      cam.updateMatrixWorld()
+      dragCrank(view.width / 2, view.height / 2)
+    }
     wake()
   })
   c.oncontextmenu = (e) => e.preventDefault()
@@ -1319,18 +1781,39 @@ export function world(callback, notify) {
   }
   c.onpointerdown = (e) => {
     const point = view.point(e)
-    if (!enabled || handOff || e.button !== 0) return
-    if (locked() && (!freeLook || e.shiftKey)) {
-      cancelTravel()
-      if (e.shiftKey) clickRoom(view.width / 2, view.height / 2)
-      else {
-        let o = hit(view.width / 2, view.height / 2)
-        if (o) activate(o)
-      }
+    if (!enabled || suspended || handOff || motion?.ladder || e.button !== 0) return
+    if (e.pointerType === 'mouse' && !locked()) {
+      capture()
       return
     }
-    if (e.pointerType === 'mouse' && !e.shiftKey && !freeLook) {
-      capture()
+    const aimed = !well ? null : locked() ? hit(view.width / 2, view.height / 2) : hit(point.x, point.y)
+    if (crankDrag) return
+    if (aimed === crank && crank) {
+      resetInput()
+      if (yearTimer) $('timeplay').click()
+      const pos = crankPoint(locked() ? view.width / 2 : point.x, locked() ? view.height / 2 : point.y)
+      const reach = e.pointerType === 'touch' ? 0.145 : 0.088
+      const angle = handle.rotation.z
+      if (
+        !pos ||
+        Math.hypot(pos.x - grip.position.x * Math.cos(angle), pos.y - grip.position.x * Math.sin(angle)) >
+          reach
+      ) {
+        activate(crank)
+        return
+      }
+      if (document.pointerLockElement !== c) c.setPointerCapture(e.pointerId)
+      const first = Number($('year').value)
+      crankDrag = { id: e.pointerId, first, value: first, last: Math.atan2(pos.y, pos.x), moved: false }
+      $('discovery').hidden = true
+      $('years').classList.add('visible')
+      wake()
+      return
+    }
+    if (locked() && !freeLook) {
+      cancelTravel()
+      const target = aimed || hit(view.width / 2, view.height / 2)
+      if (target) activate(target)
       return
     }
     // One pointer per thumb. Lifting the view finger must not stop walking.
@@ -1346,6 +1829,17 @@ export function world(callback, notify) {
   c.onpointermove = (e) => {
     const point = view.point(e)
     if (!enabled || handOff || document.pointerLockElement === c) return
+    if (crankDrag?.id === e.pointerId) {
+      if (freeLook) {
+        yaw -= e.movementX * 0.00225
+        pitch = clamp(pitch - e.movementY * 0.00225, -1.34, 1.46)
+        cam.rotation.set(pitch, yaw, 0, 'YXZ')
+        cam.updateMatrixWorld()
+        dragCrank(view.width / 2, view.height / 2)
+        wake()
+      } else dragCrank(point.x, point.y)
+      return
+    }
     if (freeLook && !down) return
     let start = stick?.id === e.pointerId ? stick : down?.id === e.pointerId ? down : null
     if (torch.intensity && (!stick || start !== stick)) {
@@ -1370,12 +1864,17 @@ export function world(callback, notify) {
         pitch = clamp(start.b - dy * 0.004, -1.34, 1.46)
       }
       hover = null
-    } else if (e.pointerType === 'mouse') hover = hit(point.x, point.y)
-    else return
+    } else return
     wake()
   }
   c.onpointerup = (e) => {
     const point = view.point(e)
+    if (crankDrag?.id === e.pointerId) {
+      const tapped = !crankDrag.moved
+      finishCrank()
+      if (tapped) activate(crank)
+      return
+    }
     let move = stick?.id === e.pointerId
     let start = move ? stick : down
     if (!start || start.id !== e.pointerId) return
@@ -1390,10 +1889,16 @@ export function world(callback, notify) {
     wake()
   }
   c.onpointercancel = c.onlostpointercapture = (e) => {
-    if (down?.id === e.pointerId || stick?.id === e.pointerId) resetInput()
+    if (crankDrag?.id === e.pointerId || down?.id === e.pointerId || stick?.id === e.pointerId) resetInput()
   }
   c.onwheel = (e) => {
-    if (enabled && !handOff && !e.ctrlKey) {
+    if (enabled && !suspended && !handOff && !motion?.ladder && !e.ctrlKey) {
+      if (crankDrag) return
+      if (crank && hover === crank) {
+        e.preventDefault()
+        manualYear(clamp(Number($('year').value) - Math.sign(e.deltaY), 1990, 2025))
+        return
+      }
       cancelTravel()
       let d = clamp(e.deltaY * 0.008, -2.7, 2.7)
       vx = Math.sin(yaw) * d * 4
@@ -1402,8 +1907,28 @@ export function world(callback, notify) {
     }
   }
   addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || !enabled || handOff || e.ctrlKey || e.metaKey || e.altKey) return
+    if (!enabled || suspended || handOff || motion?.ladder || e.ctrlKey || e.metaKey || e.altKey) return
     let k = e.key.toLowerCase()
+    if (e.target.tagName === 'INPUT') {
+      if (e.target !== $('year') || !['a', 'q', 's', 'w', 'z', 'd', ' '].includes(k)) return
+      e.target.blur()
+    }
+    if (e.target.matches?.('button') && ['a', 'q', 's', 'w', 'z', 'd'].includes(k)) e.target.blur()
+    if (e.code === 'Space' && !e.target.closest?.('button,select,summary,a,textarea')) {
+      e.preventDefault()
+      if (!e.repeat) jump()
+      return
+    }
+    if (crankDrag) return
+    if (crank && hover === crank && locked() && ['arrowleft', 'arrowright'].includes(k)) {
+      e.preventDefault()
+      manualYear(clamp(Number($('year').value) + (k === 'arrowright' ? 1 : -1), 1990, 2025))
+      return
+    }
+    if (crank && locked() && hover === crank && k === 'p') {
+      if (!e.repeat) $('timeplay').click()
+      return
+    }
     if (k === 'e') {
       if (e.repeat) return
       let o = hit(view.width / 2, view.height / 2)
@@ -1411,7 +1936,14 @@ export function world(callback, notify) {
       else fn('catalog', current)
       return
     }
-    if (!['a', 'q', 's', 'w', 'z', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) return
+    if (
+      !['a', 'q', 's', 'w', 'z', 'd', 'shift', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)
+    )
+      return
+    if (k === 'shift') {
+      keys.add(k)
+      return
+    }
     if (e.repeat && !keys.has(k)) return
     e.preventDefault()
     if (!raf) last = performance.now()

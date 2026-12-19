@@ -1,6 +1,6 @@
 import { tr, loc, D, lang } from './common.js'
 export const rooms = [
-  tr('La Rotonde', 'Rotunda'),
+  tr('La Carte', 'The Map'),
   tr('La Serre', 'Conservatory'),
   tr('Le Salon des cartes', 'Map Room'),
   tr('La Coupole', 'The Dome'),

@@ -1,3 +1,4 @@
+import { plans } from './galleries.js'
 import { $, esc, get, set, tr } from './common.js'
 
 const tourKey = 'mobileTour2'
@@ -20,7 +21,7 @@ function row(icon, text) {
 function action(id, text, cls = '') {
   return `<button data-mobile="${id}" class="${cls}">${esc(text)}</button>`
 }
-export function mobileControls(display, pause) {
+export function mobileControls(display, pause, hallPlan) {
   const dialog = $('mobile')
   const compact = matchMedia(
     '(pointer: coarse), (max-width: 760px), (max-width: 1050px) and (max-height: 520px)',
@@ -246,8 +247,8 @@ export function mobileControls(display, pause) {
         row(
           'gem',
           tr(
-            'Touche un <b>losange doré</b> pour interagir. Tire le coin d’une page pour la tourner.',
-            'Tap a <b>gold diamond</b> to interact. In a book, drag a page corner.',
+            'Avance sur le verre, puis touche une <b>région</b> ou un <b>anneau doré</b>. Touche une échelle pour changer d’étage.',
+            'Walk onto the glass, then tap a <b>region</b> or a <b>gold ring</b>. Tap a ladder to change floors.',
           ),
         ) +
         '</ol>' +
@@ -265,6 +266,37 @@ export function mobileControls(display, pause) {
     if (needsInstall) install(true)
     else gestures()
   }
+  function sizeControls() {
+    const current = hallPlan()
+    if (!current) return ''
+    const label = tr('Taille de la salle', 'Hall size')
+    return (
+      '<fieldset class="hallSizes"><legend>' +
+      label +
+      ' · ' +
+      current.diameter +
+      ' m</legend><div>' +
+      plans
+        .map(
+          (option, i) =>
+            '<button data-do="hallSize" data-id="' +
+            i +
+            '" aria-pressed="' +
+            (current === option) +
+            '" aria-label="' +
+            label +
+            ' ' +
+            (i + 1) +
+            ', ' +
+            option.diameter +
+            ' m">' +
+            (i + 1) +
+            '</button>',
+        )
+        .join('') +
+      '</div></fieldset>'
+    )
+  }
   function menu() {
     show(
       'menu',
@@ -272,7 +304,8 @@ export function mobileControls(display, pause) {
       '<div class="mobileGrid">' +
         $('menu').innerHTML +
         action('settings', tr('Réglages', 'Settings')) +
-        '</div>',
+        '</div>' +
+        sizeControls(),
       action('tour', tr('Revoir le guide', 'Replay guide'), 'primary') + action('help', tr('Aide', 'Help')),
     )
   }
