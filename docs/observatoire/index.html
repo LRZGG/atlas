@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131d2b'/%3E%3Ctext x='6' y='24' font-family='serif' font-size='24' fill='%23efca90'%3EU%3C/text%3E%3C/svg%3E"><title>Unknownpedia • L’Observatoire</title>
-<link rel="stylesheet" href="style.css?v=camera1"></head>
+<link rel="stylesheet" href="style.css?v=well1"></head>
 <body><noscript><style>#stage{display:none}</style><a style="color:inherit" href="../fr/">Unknownpedia en français</a> · <a style="color:inherit" href="../en/">Unknownpedia in English</a></noscript><div id="stage">
 <canvas id="world" aria-label="Observatoire"></canvas>
 <main id="ui">
@@ -21,9 +21,16 @@
 <button id="sound" aria-label="Son">♪</button><button id="lang">EN</button><button id="help">?</button></header>
 <div id="years" hidden><label id="yearlabel" for="year"></label><input id="year" type="range" min="1990" max="2026" value="2026"><button id="timeplay">▷</button><button id="closeYears">Fermer</button></div><div id="marks"></div>
 <div id="bottom"><button id="room"></button><button id="hint"></button><button id="torch">☼</button></div>
+<button id="sprint" aria-pressed="false"></button><button id="jump"></button>
+<aside id="discovery" hidden aria-live="polite"></aside><div id="pinPreview" hidden><span id="sight" hidden></span><span id="exhibitTag" hidden></span><span id="aimLabel"></span></div><button id="textMap"></button>
 <div id="stick" hidden></div></main>
-<div id="reticle" aria-hidden="true"></div><div id="veil"></div>
+<button id="resumeVisit" hidden></button><div id="reticle" aria-hidden="true"></div><div id="veil"></div>
 <dialog id="mobile" aria-labelledby="mobileTitle"></dialog>
+<dialog id="record" aria-labelledby="recordTitle">
+<header><span id="recordMark" aria-hidden="true"></span><span id="recordType"></span><button id="recordClose">×</button></header>
+<article id="recordBody" tabindex="0"></article>
+<footer><button id="recordSave"></button><button id="recordRefs"></button></footer>
+</dialog>
 <dialog id="panel"><div class="bar"><span id="label"></span><button id="close" aria-label="Fermer">×</button></div><div id="content"></div></dialog>
 <section id="atlas" hidden>
 <div class="bar"><strong>Unknownpedia</strong><button id="exitAtlas"></button></div>
@@ -42,5 +49,5 @@
 </section>
 <div id="toast" role="status"></div><div id="loading">Unknownpedia</div>
 </div>
-<script type="importmap">{"imports":{"./mobile.js":"./mobile.js?v=visit2","./display.js":"./display.js?v=visit2","./world.js":"./world.js?v=camera1","./book.js":"./book.js?v=visit2","./atlas.js":"./atlas.js?v=visit2"}}</script>
-<script src="data.js?v=home1"></script><script type="module" src="app.js?v=camera1"></script></body></html>
+<script type="importmap">{"imports":{"./density.js":"./density.js?v=well1","./holograms.js":"./holograms.js?v=well1","./galleries.js":"./galleries.js?v=well1","./phenomena.js":"./phenomena.js?v=well1","./relief.js":"./relief.js?v=well1","./regions.js":"./regions.js?v=well1","./horizon.js":"./horizon.js?v=well1","./catalog.js":"./catalog.js?v=well1","./common.js":"./common.js?v=well1","./mobile.js":"./mobile.js?v=well1","./display.js":"./display.js?v=visit2","./world.js":"./world.js?v=well1","./book.js":"./book.js?v=well1","./atlas.js":"./atlas.js?v=visit2"}}</script>
+<script src="data.js?v=home1"></script><script type="module" src="app.js?v=well1"></script></body></html>

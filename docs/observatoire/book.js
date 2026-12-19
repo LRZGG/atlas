@@ -132,7 +132,6 @@ let R,
   closedFace,
   caseL,
   caseR,
-  limbs,
   leaves,
   carrier,
   light,
@@ -174,115 +173,6 @@ function block(p, w, d, t, m, x, y, z) {
 }
 function skin(p, w, d, m, x, y, z) {
   return mesh(p, new T.PlaneGeometry(w, d), m, x, y, z)
-}
-function ell(p, m, x, y, z, sx, sy, sz) {
-  let a = mesh(p, new T.SphereGeometry(1, 28, 18), m, x, y, z)
-  a.scale.set(sx, sy, sz)
-  return a
-}
-function gloves(side) {
-  let hand = obj(root),
-    cloth = mat(0x483739, 0.63),
-    cuff = mat(0x172437),
-    stitch = mat(0xab8252)
-  cloth.map = tex(192, 192, (g, w, h) => {
-    g.fillStyle = '#ece4db'
-    g.fillRect(0, 0, w, h)
-    grain(g, w, h, 54)
-  })
-  // Tapered cross-sections form a continuous wrist and thumb, with fingers
-  // curled behind the boards. Mirror the whole grip for the opposite side.
-  hand.scale.x = side
-  function form(parent, material, profile, depth) {
-    let geo = new T.LatheGeometry(
-      profile.map(([r, y]) => new T.Vector2(r, y)),
-      28,
-    )
-    let o = mesh(parent, geo, material)
-    o.scale.z = depth
-    return o
-  }
-  let wrist = obj(hand, 0.075, -0.24, -0.077)
-  wrist.rotation.z = 0.34
-  form(
-    wrist,
-    cuff,
-    [
-      [0.203, -1.7],
-      [0.18, -0.26],
-      [0.169, -0.18],
-      [0.176, -0.14],
-      [0.156, -0.113],
-      [0.164, -0.102],
-      [0.162, -0.017],
-      [0.148, 0],
-      [0, 0],
-    ],
-    0.91,
-  )
-  for (let dy of [-0.088, -0.03]) {
-    let trim = mesh(wrist, new T.TorusGeometry(0.163, 0.004, 6, 36), stitch, 0, dy)
-    trim.rotation.x = pi / 2
-    trim.scale.y = 0.91
-  }
-  let palm = form(
-    hand,
-    cloth,
-    [
-      [0, -0.33],
-      [0.124, -0.24],
-      [0.14, -0.16],
-      [0.151, -0.05],
-      [0.144, 0.046],
-      [0.118, 0.134],
-      [0.08, 0.18],
-      [0, 0.203],
-    ],
-    0.78,
-  )
-  palm.position.set(0.009, -0.01, -0.08)
-  palm.rotation.z = 0.18
-  for (let k = 0; k < 4; k++) {
-    let digit = obj(hand, 0.025, 0.13 - k * 0.083, -0.093)
-    digit.rotation.z = 0.066 + k * 0.066
-    ell(digit, cloth, -0.135, 0, 0, 0.196 - k * 0.011, 0.048, 0.05)
-    ell(digit, cloth, 0.015, 0, 0, 0.057, 0.046, 0.054)
-  }
-  let thumb = obj(hand, 0.074, -0.107, 0.058)
-  thumb.rotation.z = 0.63
-  thumb.rotation.x = 0.39
-  form(
-    thumb,
-    cloth,
-    [
-      [0, -0.114],
-      [0.064, -0.077],
-      [0.082, -0.019],
-      [0.081, 0.052],
-      [0.059, 0.12],
-      [0.058, 0.151],
-      [0.054, 0.166],
-      [0.057, 0.177],
-      [0.055, 0.217],
-      [0.047, 0.251],
-      [0.031, 0.27],
-      [0.017, 0.276],
-      [0, 0.279],
-    ],
-    0.86,
-  )
-  let seam = new T.CatmullRomCurve3(
-    [
-      [0.068, 0, 0.034],
-      [0.047, 0.12, 0.028],
-      [0.047, 0.19, 0.027],
-      [0.038, 0.249, 0.022],
-      [0, 0.277, 0],
-    ].map((v) => new T.Vector3(...v)),
-  )
-  mesh(thumb, new T.TubeGeometry(seam, 18, 0.002, 5, false), stitch)
-  hand.userData.thumb = thumb
-  return hand
 }
 function leaf(parent, back = false) {
   let g = new T.PlaneGeometry(1, h, 64, 16)
@@ -396,7 +286,6 @@ function setup() {
   let silk = mat(0x9a201b)
   let ribbon = block(Rt, 0.052, 0.25, 0.006, silk, 0.68, -0.688, 0.024)
   ribbon.rotation.z = -0.072
-  limbs = [gloves(-1), gloves(1)]
 }
 let slip = [],
   spineCover,
@@ -435,9 +324,9 @@ function draw() {
   if (view.height <= 520 && !port) scale = Math.max(scale, 2.12)
   let axis = port ? ((mode ? 1 - turn : pan) - 0.5) * smooth(opening) : 0
   let angle = 1 - opening,
-    u = mode ? turn : 0,
+    u = mode ? clamp((turn - 0.055) / 0.89) : 0,
     swing = Math.sin(opening * pi)
-  let frame = scale * (1 + 0.16 * swing)
+  let frame = scale * (1 + 0.21 * swing)
   cam.position.set(axis, 0, frame / (2 * Math.tan(pi / 10)) + 0.12)
   let pose = reach < 1 && pickup(),
     size = pose ? (pose.height * frame) / 1.417 : 0.84
@@ -447,11 +336,12 @@ function draw() {
   carrier.position.copy(from).lerp(new T.Vector3(0, 0, 0.12), reach)
   carrier.scale.setScalar(mix(size, 1, reach))
   carrier.quaternion.copy(pose?.rotation || new T.Quaternion()).slerp(new T.Quaternion(), reach)
-  root.position.set(-angle * 0.518, -0.054 * Math.sin(reach * pi), -0.1235)
+  // Leave headroom for the near corner as the cover swings toward the camera.
+  root.position.set(-angle * 0.518, -0.054 * Math.sin(reach * pi) - 0.089 * swing, -0.1235)
   root.rotation.set(
-    -0.109 * reach + swing * 0.08,
+    -0.092 * reach - swing * 0.042,
     -0.074 * angle * reach,
-    -0.018 * reach - 0.061 * swing,
+    -0.012 * reach - 0.036 * swing,
     'ZYX',
   )
   L.rotation.y = angle * pi
@@ -477,20 +367,6 @@ function draw() {
   if (mode) {
     deform(front, u, 1, b + 0.022, a + 0.022)
     deform(verso, u, 1, b + 0.022, a + 0.022)
-  }
-  for (let [i, m] of limbs.entries()) {
-    let release = mode ? Math.sin(pi * turn) ** 0.6 : Math.abs(peek) * 6
-    let grasp = smooth(reach * 2.5),
-      side = i ? 1 : -1
-    let support = i ? 1 : smooth((opening - 0.31) / 0.69)
-    m.position.x = side * (0.052 + 0.989 * support + (1 - grasp) * 0.28 + 0.042 * release)
-    m.position.y = -0.54 - (1 - grasp) * 1.32 - (1 - support) * 0.096 - 0.028 * release
-    m.position.z = -0.038 - (1 - support) * 0.135
-    m.rotation.z = side * (0.16 * release + (1 - support) * 0.36)
-    let thumb = m.userData.thumb
-    thumb.position.z = (i ? mix(0.24, b, smooth(opening * 4)) : a) + 0.013 + 0.04 * release
-    thumb.rotation.z = 0.63 - 0.41 * release - (1 - support) * 0.58
-    m.visible = reach > 0
   }
   R.render(scene, cam)
 }
@@ -658,7 +534,7 @@ function leave() {
   animate(
     850,
     (t) => {
-      opening = 1 - smooth(t / 0.64)
+      opening = 1 - smooth((t - 0.16) / 0.54)
       reach = 1 - smooth((t - 0.62) / 0.38)
     },
     cleanup,
@@ -691,6 +567,67 @@ function textOnly(sources = false) {
         : 0
   } else resize()
 }
+// The text reader and map records share the same content and passage anchors.
+export function renderSections(target, book, prefix = '') {
+  target.insertAdjacentHTML(
+    'beforeend',
+    book.sections
+      .map(
+        ([t, ...p], section) =>
+          '<h3>' +
+          esc(t) +
+          '</h3>' +
+          p
+            .map(
+              (s, n) =>
+                '<p id="' +
+                prefix +
+                'para-' +
+                section +
+                '-' +
+                n +
+                '"><button class="bookmark" data-anchor="' +
+                section +
+                '-' +
+                n +
+                '"></button>' +
+                esc(s) +
+                '</p>',
+            )
+            .join(''),
+      )
+      .join('') +
+      '<h3 id="' +
+      prefix +
+      'citations">' +
+      tr('Sources', 'Sources') +
+      '</h3>' +
+      book.refs
+        .map((a) => '<p><a target="_blank" rel="noopener" href="' + esc(a.u) + '">' + esc(a.t) + '</a></p>')
+        .join('') +
+      '<p class="sub">Unknownpedia · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>',
+  )
+  const key = 'passages:' + book.id
+  for (let button of target.querySelectorAll('.bookmark')) {
+    let a = button.dataset.anchor
+    function update() {
+      let saved = !!get(key, {})[a]
+      button.textContent = saved ? '★' : '☆'
+      button.setAttribute('aria-pressed', String(saved))
+      button.title = tr('Marquer le passage', 'Bookmark passage')
+      button.setAttribute('aria-label', button.title)
+    }
+    button.onclick = () => {
+      let saved = get(key, {}),
+        [section, n] = a.split('-').map(Number)
+      if (saved[a]) delete saved[a]
+      else saved[a] = { excerpt: book.sections[section][1 + n].slice(0, 125), version: book.version }
+      set(key, saved)
+      update()
+    }
+    update()
+  }
+}
 export function readBook(data, fn, text = false, anchor = '') {
   listener = fn
   book = data
@@ -714,60 +651,8 @@ export function readBook(data, fn, text = false, anchor = '') {
     focus = pan = jump % 2
   }
   plain.innerHTML =
-    '<p class="sub">' +
-    esc(book.room + ' / ' + book.status) +
-    '</p><h1>' +
-    esc(book.title) +
-    '</h1>' +
-    book.sections
-      .map(
-        ([t, ...p], section) =>
-          '<h3>' +
-          esc(t) +
-          '</h3>' +
-          p
-            .map(
-              (s, n) =>
-                '<p id="para-' +
-                section +
-                '-' +
-                n +
-                '"><button class="bookmark" data-anchor="' +
-                section +
-                '-' +
-                n +
-                '"></button>' +
-                esc(s) +
-                '</p>',
-            )
-            .join(''),
-      )
-      .join('') +
-    '<h3 id="citations">Sources</h3>' +
-    book.refs
-      .map((a) => '<p><a target="_blank" rel="noopener" href="' + esc(a.u) + '">' + esc(a.t) + '</a></p>')
-      .join('') +
-    '<p class="sub">Unknownpedia · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>'
-  const key = 'passages:' + book.id
-  for (let button of plain.querySelectorAll('.bookmark')) {
-    let a = button.dataset.anchor
-    function update() {
-      let saved = !!get(key, {})[a]
-      button.textContent = saved ? '★' : '☆'
-      button.setAttribute('aria-pressed', String(saved))
-      button.title = tr('Marquer le passage', 'Bookmark passage')
-      button.setAttribute('aria-label', button.title)
-    }
-    button.onclick = () => {
-      let saved = get(key, {}),
-        [section, n] = a.split('-').map(Number)
-      if (saved[a]) delete saved[a]
-      else saved[a] = { excerpt: book.sections[section][1 + n].slice(0, 125), version: book.version }
-      set(key, saved)
-      update()
-    }
-    update()
-  }
+    '<p class="sub">' + esc(book.room + ' / ' + book.status) + '</p><h1>' + esc(book.title) + '</h1>'
+  renderSections(plain, book)
   $('chapters').hidden = true
   $('count').onclick = () => {
     if (working || drag) return
@@ -834,9 +719,9 @@ export function readBook(data, fn, text = false, anchor = '') {
     }
     sound('cover')
     let sounded = false
-    animate(1320, (t) => {
+    animate(1290, (t) => {
       reach = smooth(t / 0.44)
-      opening = smooth((t - 0.39) / 0.61)
+      opening = smooth((t - 0.25) / 0.59)
       if (!sounded && t > 0.4) {
         sounded = true
         sound('open')
@@ -886,7 +771,19 @@ desk.onpointerup = (e) => {
     if (single() || Math.abs(u - 0.5) > 0.045) flip(u < 0.5 ? -1 : 1)
   }
 }
-desk.oncontextmenu = (e) => e.preventDefault()
+// The shortcut also interrupts pickup, a page turn or a pending close.
+reader.addEventListener(
+  'pointerdown',
+  (e) => {
+    if (e.button !== 2 || reader.hidden || closed || e.pointerType !== 'mouse') return
+    e.preventDefault()
+    e.stopPropagation()
+    sound('close')
+    cleanup()
+  },
+  true,
+)
+reader.oncontextmenu = (e) => e.preventDefault()
 desk.onpointercancel = desk.onlostpointercapture = () => {
   if (!drag) return
   drag = null

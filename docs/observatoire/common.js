@@ -170,8 +170,36 @@ function score() {
   }
   nextChord = setTimeout(score, 6800)
 }
+// A pawl striking a tooth, a quieter return stroke and a short brass ring.
+let lastClick = -1
+function ratchet() {
+  const time = ctx.currentTime
+  if (time - lastClick < 0.029) return
+  lastClick = time
+  for (const [delay, hz, level, decay] of [
+    [0, 172, 0.32, 0.048],
+    [0, 1570, 0.19, 0.021],
+    [0.023, 835, 0.13, 0.035],
+    [0.004, 2860, 0.06, 0.105],
+  ]) {
+    const t = time + delay,
+      o = ctx.createOscillator(),
+      gain = ctx.createGain()
+    o.type = hz === 2860 ? 'sine' : 'triangle'
+    o.frequency.setValueAtTime(hz * (0.98 + Math.random() * 0.04), t)
+    o.frequency.exponentialRampToValueAtTime(hz * 0.79, t + decay)
+    gain.gain.setValueAtTime(0, t)
+    gain.gain.linearRampToValueAtTime(level, t + 0.001)
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + decay)
+    o.connect(gain).connect(master)
+    gain.connect(echo)
+    o.start(t)
+    o.stop(t + decay)
+  }
+}
 export async function sound(k = 'page') {
   if (!on || !ctx || document.hidden) return
+  if (k === 'ratchet') return ratchet()
   let step = k === 'step'
   if (step) lastStep = (lastStep + 1 + Math.floor(Math.random() * 4)) % 5
   let name = step
@@ -238,7 +266,7 @@ export function audioButton() {
     }
   })
 }
-export function dispose(root) {
+export function dispose(root, retained) {
   let items = new Set()
   root.traverse((o) => {
     if (o.isInstancedMesh) items.add(o)
@@ -246,7 +274,7 @@ export function dispose(root) {
     for (let m of [o.material].flat())
       if (m) {
         items.add(m)
-        for (let k of Object.values(m)) if (k?.isTexture) items.add(k)
+        for (let k of Object.values(m)) if (k?.isTexture && !retained?.has(k)) items.add(k)
       }
   })
   items.forEach((x) => x.dispose())
